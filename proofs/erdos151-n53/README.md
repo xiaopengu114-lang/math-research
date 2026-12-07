@@ -1,5 +1,7 @@
 # Partial progress on the K₄-free case of Erdős Problem 151 (including n = 53)
 
+> **Archive only; no priority claim.** Earlier public work exists on the restricted $K_4$-free case. The upstream version cited below explicitly excludes $n=53$; it is not a citation for that exact case. This bundle preserves our Lean verification under the four stated premises and does not solve the unrestricted problem.
+
 For every \(K_4\)-free graph \(G\) on \(n\) vertices with \(H(n) \le 12\) — **including the previously excluded order \(n = 53\)** — its clique transversal number satisfies
 \[\tau(G) \le n - H(n),\]
 conditional on four explicit published combinatorial/catalogue premises:
@@ -11,7 +13,7 @@ conditional on four explicit published combinatorial/catalogue premises:
 
 Here \(H(n)\) is the largest independent-set size guaranteed in every triangle-free graph on \(n\) vertices, and a clique transversal meets every inclusion-maximal clique of size at least two.
 
-## What is new over `palomar-erdos151`
+## Differences from the pinned `palomar-erdos151` version
 
 Upstream [SanskarX10/palomar-erdos151](https://github.com/SanskarX10/palomar-erdos151/tree/71e8ad9a24d8239e4a28acc28155cf387be6a9dd) proved \(\tau(G) \le n - H(n)\) for all \(K_4\)-free graphs with \(H(n) \le 12\) and \(n \ne 53\). This repository eliminates the `n ≠ 53` exception:
 
