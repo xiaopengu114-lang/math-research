@@ -16,6 +16,10 @@
 
 - [MO 156457：受限双线性整数约束可判定](prior-art/mo-156457.md)。@gabrielmontufar 已于 2026-12-04 17:48 UTC 在站内公开完整书面证明。
 
+## 研究笔记
+
+- [MO 156846：修正版线性方程组的全维闭式](notes/mo-156846/result.md)。对正确的加权调和常数，给出任意维数下无需矩阵求逆的唯一解；附证明、先行研究和精确验证脚本。未按旧 Lean 题面报解。
+
 ## 阶段成果
 
 [已公开的研究笔记及复核脚本](https://github.com/xiaopengu114-lang/open-math-agents/tree/d672894576a0a63fdbf87b303429b6c13e0caec2/writeups/2026-12-07-short-round)保留在原 fork，不计为整题解。各证明目录保留原始出处、署名和适用许可；此汇总仓库不改变原发布记录。
