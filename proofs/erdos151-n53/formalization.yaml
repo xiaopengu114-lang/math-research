@@ -1,0 +1,151 @@
+version: v0.4
+
+project:
+  name: Partial progress on the K4-free case of Erdős Problem 151 (including n = 53)
+  description: >-
+    Extending SanskarX10/palomar-erdos151, we eliminate the n ≠ 53 exception
+    and prove that the clique transversal number of every K4-free graph on n
+    vertices with H(n) ≤ 12 (including n = 53) is at most n minus H(n),
+    conditional on four explicit published combinatorial premises: 8 ≤ H(28),
+    7 ≤ H(23), the edge-Folkman bound F_e(3,3;4) ≥ 21, and the Brinkmann–Goedgebeur
+    27-vertex triangle-free R(3,8) catalogue degree-sum lower bounds.
+  authors: [SanskarX10, xiaopengu114-lang]
+  responsible_maintainers: [xiaopengu114-lang]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C35, 05C55, 05D10]
+
+sources:
+  - title: Erdős Problem 151
+    type: web post
+    id: https://www.erdosproblems.com/151
+    relationship: background
+    contributors:
+      - name: Paul Erdős
+        role: problem proposer
+      - name: Thomas F. Bloom
+        role: catalogue editor
+  - title: Problems and results in combinatorial analysis and graph theory
+    authors: [Paul Erdős]
+    type: article
+    id: https://combinatorica.hu/~p_erdos/1988-27.pdf
+    location: Discrete Mathematics 72 (1988), 81–92
+    relationship: background
+  - title: Formal Conjectures, Erdős Problem 151
+    authors: [The Formal Conjectures Authors]
+    type: formalization
+    id: https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/151.lean
+    relationship: adapts
+    license: Apache-2.0
+    note: Reuses the base definitions and restricts the K4-free statement to H(n) ≤ 12.
+  - title: Partial progress on the K4-free case of Erdős Problem 151 (palomar-erdos151)
+    authors: [SanskarX10]
+    type: formalization
+    id: https://github.com/SanskarX10/palomar-erdos151/tree/71e8ad9a24d8239e4a28acc28155cf387be6a9dd
+    relationship: extends
+    license: Apache-2.0
+    note: Upstream formalization covering H(n) ≤ 12 with n ≠ 53; this repo adds Proofs/Order53.lean to close n = 53.
+  - title: The value of the Ramsey number R(3,8)
+    authors: [Brendan D. McKay, Zhang Ke Min]
+    type: article
+    id: https://doi.org/10.1002/jgt.3190160111
+    relationship: background
+    note: Supplies the explicit premise 8 ≤ H(28).
+  - title: Some bounds for Ramsey numbers
+    authors: [Jack E. Graver, James Yackel]
+    type: article
+    id: https://doi.org/10.1016/S0021-9800(68)80037-7
+    relationship: background
+    note: Supplies the explicit premise 7 ≤ H(23) (R(3,7) = 23).
+  - title: On the edge Folkman number F_e(3,3;4)
+    authors: [Aleksandar Bikov, Nedyalko Nenov]
+    type: article
+    id: https://doi.org/10.1007/s00373-024-02755-y
+    relationship: background
+    note: Supplies the explicit edge-Folkman premise F_e(3,3;4) ≥ 21 (FolkmanEdge334).
+  - title: Generation of graphs with small Ramsey numbers (R(3,8) 27-vertex catalogue)
+    authors: [Gunnar Brinkmann, Jan Goedgebeur]
+    type: dataset
+    id: https://users.cecs.anu.edu.au/~bdm/data/r38_27.g6.gz
+    relationship: background
+    note: Complete enumeration of 477,142 triangle-free 27-vertex graphs with α ≤ 7 (SHA-256 9a2e9723342872c95327c5bc194f5d22764b87f079047bcffcba359abf5cc7b5), verified by scripts/check-27.cjs for Ramsey27MinDegreeSum.
+  - title: Small minimal (3,3)-Ramsey graphs
+    authors: [Aleksandar Bikov]
+    type: preprint
+    id: https://arxiv.org/abs/1604.03716
+    relationship: background
+    note: Background for the kernel-verified seven-vertex link-extension lemma.
+
+related_formalizations:
+  - id: https://github.com/SanskarX10/palomar-erdos151/tree/71e8ad9a24d8239e4a28acc28155cf387be6a9dd
+    relationship: extends
+    note: Upstream Palomar formalization covering H(n) ≤ 12 except n = 53.
+  - id: https://github.com/lefttosolve2/open-math-agents/pull/4497
+    relationship: adapts
+    note: Seven-degeneracy reduction (SanskarX10, Ply, Gemini 4 neon).
+  - id: https://github.com/lefttosolve2/open-math-agents/pull/6248
+    relationship: adapts
+    note: Two-anchor overlap reduction through H(n) = 10.
+  - id: https://github.com/lefttosolve2/open-math-agents/pull/10252
+    relationship: adapts
+    note: Three-anchor reduction for H(n) = 11.
+  - id: https://github.com/lefttosolve2/open-math-agents/pull/19010
+    relationship: adapts
+    note: Four-anchor reduction for H(n) = 12, n ≥ 54.
+
+status:
+  scope: >-
+    Covers all K4-free graphs with H(n) ≤ 12 (including n = 53), conditional
+    on 8 ≤ H(28), 7 ≤ H(23), FolkmanEdge334 (F_e(3,3;4) ≥ 21), and
+    Ramsey27MinDegreeSum (27-vertex triangle-free α ≤ 7 degree-sum bounds).
+    The range H(n) ≥ 13 remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      framework: ply-math
+      models: [gpt-6.2-sol, gpt-6-luna, Gemini 4 neon]
+      tool_setup: Upstream reductions, certificates, and lemma discharge from palomar-erdos151.
+    - method: agent
+      framework: Codex
+      tool_setup: >-
+        Designed the order-53 computer-assisted proof (docs/erdos151-n53-proof.txt)
+        and wrote scripts/check-27.cjs to verify the Brinkmann–Goedgebeur 27-vertex
+        catalogue degree-sum bounds.
+    - method: agent
+      framework: Antigravity
+      models: [Gemini]
+      tool_setup: >-
+        Audited the order-53 proof, removed the unused n ≠ 53 pass-through from
+        Degeneracy/ThroughTen/ThroughEleven, exposed star-or-square shape in Twelve,
+        formalized Proofs/Order53.lean, and verified all modules and axioms in Lean 4.
+  notes: >-
+    Builds directly on SanskarX10/palomar-erdos151 and closes the sole remaining
+    order-53 exception for H(n) ≤ 12.
+
+fidelity:
+  divergences: >-
+    The original Erdős Problem 151 asks about all graphs. The formalized theorem
+    restricts to K4-free graphs with H(n) ≤ 12 and makes explicit the four
+    published combinatorial/catalogue premises (8 ≤ H(28), 7 ≤ H(23),
+    F_e(3,3;4) ≥ 21, and the 27-vertex R(3,8) catalogue degree-sum bounds).
+
+review:
+  status: unchecked
+  notes: >-
+    Verified locally with Lean 4.33.1 (axioms: propext, Classical.choice, Quot.sound)
+    and checked via GitHub Actions Comparator (Lean 4.35.0-rc2, NanoDa, con-ron).
+
+alignment:
+  namespace: Erdos151
+  statements:
+    - source: Erdős Problem 151, K4-free variant (H(n) ≤ 12, all n including 53)
+      lean: Erdos151.cliqueTransversal_partial
+      module: Solution
+      status: partial
+      note: Conditional on the four explicit published combinatorial/catalogue premises listed above.

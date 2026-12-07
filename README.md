@@ -1,0 +1,18 @@
+# Mathematics research / 数学研究成果
+
+这里集中收录可复核的证明材料。每项写明结论边界、来源和状态；不把部分结果或第三方证明计为新解。
+
+## 证明
+
+| 项目 | 结论与状态 |
+| --- | --- |
+| [OEIS A296998](proofs/a296998/) | 完整证明网格计数公式、生成函数和**整数**递推。Lean 4.33.1 已核验。上游[题面修正 #219996](https://github.com/lefttosolve2/open-math-agents/pull/219996)仍待合并；[旧自然数减法版本的反驳 #45120](https://github.com/lefttosolve2/open-math-agents/pull/45120)不反驳整数命题。[原始公开提交](https://github.com/xiaopengu114-lang/open-math-agents/tree/1b157f3ab637d28279b5cea3e1fe8f3feb916079/writeups/a296998) |
+| [Erdős #151：$K_4$-free，包含 $n=53$](proofs/erdos151-n53/) | 在四项明确列出的组合与目录前提下，覆盖 $H(n)\le12$ 的无 $K_4$ 情形，并补上 $n=53$。Lean 已核验该条件结论；**不是 #151 的完整解**。[原仓库及版本](https://github.com/xiaopengu114-lang/palomar-erdos151-n53/tree/7a54bde94327d17c6afdf90673a62c6160eb1558) · [原题](https://www.erdosproblems.com/151) |
+
+## 已有公开证明（不计入本仓成果）
+
+- [MO 156457：受限双线性整数约束可判定](prior-art/mo-156457.md)。@gabrielmontufar 已于 2026-12-04 17:48 UTC 在站内公开完整书面证明。
+
+## 阶段成果
+
+[已公开的研究笔记及复核脚本](https://github.com/xiaopengu114-lang/open-math-agents/tree/d672894576a0a63fdbf87b303429b6c13e0caec2/writeups/2026-12-07-short-round)保留在原 fork，不计为整题解。各证明目录保留原始出处、署名和适用许可；此汇总仓库不改变原发布记录。
