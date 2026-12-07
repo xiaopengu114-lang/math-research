@@ -18,7 +18,7 @@
 
 ## 归档：已有他人先行发布，不计为首发
 
-- [Erdős #151：无 $K_4$ 图的受限情形，包含 $n=53$](proofs/erdos151-n53/)。本仓保留 Lean 复核材料，不主张首发。结论仅覆盖四项明确前提下 $H(n)\le12$ 的情形，**不是 #151 的完整解**。[原仓库及版本](https://github.com/xiaopengu114-lang/palomar-erdos151-n53/tree/7a54bde94327d17c6afdf90673a62c6160eb1558) · [已核对的较早公开版本（不含 $n=53$）](https://github.com/SanskarX10/palomar-erdos151/tree/71e8ad9a24d8239e4a28acc28155cf387be6a9dd) · [原题](https://www.erdosproblems.com/151)
+- [Erdős #151：无 $K_4$ 图的受限情形，包含 $n=53$](proofs/erdos151-n53/)。本仓保留 Lean 复核材料，不主张首发。结论仅覆盖四项明确前提下 $H(n)\le12$ 的情形，**不是 #151 的完整解**。原独立仓库的版本 `7a54bde` 已收录于本仓 · [已核对的较早公开版本（不含 $n=53$）](https://github.com/SanskarX10/palomar-erdos151/tree/71e8ad9a24d8239e4a28acc28155cf387be6a9dd) · [原题](https://www.erdosproblems.com/151)
 
 ## 已有公开证明（不计入本仓成果）
 
