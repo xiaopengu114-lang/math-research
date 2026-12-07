@@ -7,7 +7,10 @@
 | 项目 | 结论与状态 |
 | --- | --- |
 | [OEIS A296998](proofs/a296998/) | 完整证明网格计数公式、生成函数和**整数**递推。Lean 4.33.1 已核验。上游[题面修正 #219996](https://github.com/lefttosolve2/open-math-agents/pull/219996)仍待合并；[旧自然数减法版本的反驳 #45120](https://github.com/lefttosolve2/open-math-agents/pull/45120)不反驳整数命题。[原始公开提交](https://github.com/xiaopengu114-lang/open-math-agents/tree/1b157f3ab637d28279b5cea3e1fe8f3feb916079/writeups/a296998) |
-| [Erdős #151：$K_4$-free，包含 $n=53$](proofs/erdos151-n53/) | 在四项明确列出的组合与目录前提下，覆盖 $H(n)\le12$ 的无 $K_4$ 情形，并补上 $n=53$。Lean 已核验该条件结论；**不是 #151 的完整解**。[原仓库及版本](https://github.com/xiaopengu114-lang/palomar-erdos151-n53/tree/7a54bde94327d17c6afdf90673a62c6160eb1558) · [原题](https://www.erdosproblems.com/151) |
+
+## 归档：已有他人先行发布，不计为首发
+
+- [Erdős #151：无 $K_4$ 图的受限情形，包含 $n=53$](proofs/erdos151-n53/)。本仓保留 Lean 复核材料，不主张首发。结论仅覆盖四项明确前提下 $H(n)\le12$ 的情形，**不是 #151 的完整解**。[原仓库及版本](https://github.com/xiaopengu114-lang/palomar-erdos151-n53/tree/7a54bde94327d17c6afdf90673a62c6160eb1558) · [已核对的较早公开版本（不含 $n=53$）](https://github.com/SanskarX10/palomar-erdos151/tree/71e8ad9a24d8239e4a28acc28155cf387be6a9dd) · [原题](https://www.erdosproblems.com/151)
 
 ## 已有公开证明（不计入本仓成果）
 
