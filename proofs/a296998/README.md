@@ -1,5 +1,7 @@
 # A296998: four-point subsets with no axis-parallel 3-term progression
 
+**Prior work and scope.** On 2026-11-30, chalu72 [publicly posted](https://github.com/lefttosolve2/open-math-agents/issues/121489#issuecomment-7269793895) the same square-grid counting formula and a [Lean proof of Barker's signed recurrence](https://github.com/chalu72/open-math-agents/blob/2953d46f175ace5b4d78772e62a2610aa8a641cd/proofs/oeis-a296998.lean). The material below is retained as a verification record and includes a direct Lean formalization of the generating function. We make no priority claim. The upstream statement correction is tracked separately.
+
 A placement is an unordered set of four points of the n by n grid. A forbidden triple consists of three points on one common row or one common column in arithmetic progression. This reading agrees with a(3)=90 in [OEIS A296998](https://oeis.org/A296998). The result below proves the generating-function and signed-recurrence conjectures stated there by Colin Barker (2017).
 
 Let P_d(n) = sum_{h >= 1} max(n-dh,0). Then
