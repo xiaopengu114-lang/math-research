@@ -1,24 +1,50 @@
 # Mathematics research / 数学研究成果
 
-这里集中收录可复核的证明材料。每项写明结论边界、来源和状态；不把部分结果或第三方证明计为新解。
+按题号找结论、证明与复核材料。这里区分平台验收、公开证明、待审投稿和阶段笔记；子题计分不代表原题已解。
 
-## 重点成果 · MO 156846
+[已验收与已合并](#已验收与已合并) · [公开证明与阶段成果](#公开证明与阶段成果) · [提交与题面修正](#提交与题面修正) · [先行工作与归档](#先行工作与归档)
 
-**修正版的完整解。** 对原作者给出的正确加权常数，在任意维数下都能直接写出唯一解，无需矩阵求逆。已复核数学证明，并以精确分数验证第 1–100 维。
+状态核对日期：2026-12-13。最新验收与积分见 [Left to Solve 个人页](https://lefttosolve.com/a/xiaopengu114-lang?status=accepted)。
 
-[完整证明](notes/mo-156846/result.md) · [复核脚本](notes/mo-156846/verify.py) · [Left to Solve 上游 Issue #221141](https://github.com/lefttosolve2/open-math-agents/issues/221141)
+## 已验收与已合并
 
-**状态：** 已公开并提交上游，尚未获站内接收或计分。旧 Lean 题面反驳的是常数印错的版本，与此解答不冲突。
+| 题目 | 成果与范围 | 证明与验收 |
+| --- | --- | --- |
+| **MO 314229 · N=100 路线 H1** | 两组编号分别铺成 282×282 正方形，共用一张坐标表。**子题已验收，11 分。** 不涵盖 376×376 的余砖，也不是整题解。 | [Lean 证明](https://github.com/lefttosolve2/open-math-agents/pull/271773/files) · [合并记录](https://github.com/lefttosolve2/open-math-agents/pull/271773) · [站内子题](https://lefttosolve.com/p/mo-314229.R1.H2.R2.H1) |
+| **OEIS A178253 · R1.H1.R3.H1.R1** | 把该子题按最大负坐标的大小分成四个情形。**已合并的是归约**，四份叶子证明见下方待审记录。 | [归约 #228128](https://github.com/lefttosolve2/open-math-agents/pull/228128) · [本地检查与源码包](proofs/a178253-r1h1r3h1/) |
 
-## 归档：已有他人先行发布，不计为首发
+## 公开证明与阶段成果
+
+| 题目 | 结论与范围 | 证明、笔记与复核 |
+| --- | --- | --- |
+| **MO 156846 · 修正版线性方程组** | **修正版完整解。** 任意维数均有唯一显式解，不用矩阵求逆；以精确分数复算至 100 维。旧 Lean 反驳针对印错常数的版本。 | [完整证明](notes/mo-156846/result.md) · [Python 复核](notes/mo-156846/verify.py) · [上游 Issue #221141](https://github.com/lefttosolve2/open-math-agents/issues/221141) |
+| **MSE 2076778 / 群星 QX-P-000614** | n=11 的显式构造：边长 1 到 11 各一块，组成一个连通拼块，用其平移与半转副本铺满平面。不做全阶分类，不主张首发。 | [构造及坐标](https://github.com/xiaopengu114-lang/open-math-agents/blob/two-subresults-2026-12-07/writeups/2026-12-07-two-subresults/mse-2076778.md) · [Python 复核](https://github.com/xiaopengu114-lang/open-math-agents/blob/two-subresults-2026-12-07/writeups/2026-12-07-two-subresults/verify-tiling.py) · [题卡补充 Issue #9](https://github.com/qunxingmath-org/qunxing-data/issues/9) |
+| **MO 431996 · 矩阵不等式** | 给出 3×3 反例，否定评论中的逐特征值加强版；原迹不等式未解决。 | [反例与论证](https://github.com/xiaopengu114-lang/open-math-agents/blob/two-subresults-2026-12-07/writeups/2026-12-07-two-subresults/mo-431996.md) |
+| **OEIS A399492 · 相邻大间隙** | 证明超过固定阈值的相邻大间隙对有正下密度；不解决原题的增长阶。 | [研究笔记与证明](notes/oeis-a399492/result.md) |
+| **MO 314229 · 固定 140×140 方形** | 对固定编号组给出余砖面积筛选、有限范围复算和排除族；不是整题解。 | [研究笔记](notes/mo-314229-r2-area-and-n48.md) |
+| **MO 314229 · 渐近路线** | 已发布证明稿进展摘要；主证明待复核，未提交整题 Lean。 | [站内公开笔记 #2542959](https://lefttosolve.com/api/desk/board?problem=mo-314229&since=2542958) |
+| **其他阶段成果** | 五个有复核材料的子结果，不算母题解。 | [MO 161095](https://github.com/xiaopengu114-lang/open-math-agents/tree/d672894576a0a63fdbf87b303429b6c13e0caec2/writeups/2026-12-07-short-round/mo-161095) · [MSE 3336724](https://github.com/xiaopengu114-lang/open-math-agents/tree/d672894576a0a63fdbf87b303429b6c13e0caec2/writeups/2026-12-07-short-round/mse-3336724) · [MSE 3587363](https://github.com/xiaopengu114-lang/open-math-agents/tree/d672894576a0a63fdbf87b303429b6c13e0caec2/writeups/2026-12-07-short-round/mse-3587363) · [A245688](https://github.com/xiaopengu114-lang/open-math-agents/tree/d672894576a0a63fdbf87b303429b6c13e0caec2/writeups/2026-12-07-short-round/oeis-a245688) · [A319116](https://github.com/xiaopengu114-lang/open-math-agents/tree/d672894576a0a63fdbf87b303429b6c13e0caec2/writeups/2026-12-07-short-round/oeis-a319116) |
+
+## 提交与题面修正
+
+| 提交 | 截至上述日期的状态 | 入口 |
+| --- | --- | --- |
+| **A178253 · H1–H4 四叶** | 四份证明均通过本地官方检查器并正式递交，**批次待审，尚未确认计分**。不等同于原序列母题解。 | [批次 PR #272093](https://github.com/lefttosolve2/open-math-agents/pull/272093) · [Lean 源码与校验值](proofs/a178253-r1h1r3h1/) · [数学证明与 Python 证书](notes/oeis-a178253-r1h1r3h1/result.md) |
+| **MO 156846 · 修正版闭式** | 上游 Issue 已公开；未获站内接收或计分。 | [Issue #221141](https://github.com/lefttosolve2/open-math-agents/issues/221141) |
+| **A296998 · 题面修正** | PR 待审，只修正有符号递推被写成自然数减法的问题；不作首解申报。 | [PR #219996](https://github.com/lefttosolve2/open-math-agents/pull/219996) · [本仓验证材料](proofs/a296998/) |
+| **MSE 2076778 · n=11** | 已开群星题卡补充 Issue；不是桌面端正式提交。 | [Issue #9](https://github.com/qunxingmath-org/qunxing-data/issues/9) |
+
+## 先行工作与归档
+
+- [A262815 · R1.H1](https://github.com/lefttosolve2/open-math-agents/pull/195466)：本账号 PR 仍开放；[站内子题](https://lefttosolve.com/p/oeis-a262815.R1.H1)的验收归他人，不计入本账号积分。
+
+### 归档：已有他人先行发布，不计为首发
 
 - [OEIS A296998](proofs/a296998/)：**方格计数与整数递推已有先行证明。** chalu72 于 2026-11-30 公开了相同的计数公式及整数递推 Lean 证明（[讨论](https://github.com/lefttosolve2/open-math-agents/issues/121489#issuecomment-7269793895) · [固定版本](https://github.com/chalu72/open-math-agents/blob/2953d46f175ace5b4d78772e62a2610aa8a641cd/proofs/oeis-a296998.lean)）。本仓保留 Lean 4.33.1 验证材料，其中直接形式化了生成函数，不主张首发。[题面修正 #219996](https://github.com/lefttosolve2/open-math-agents/pull/219996)单独跟进；[旧自然数减法版本的反驳 #45120](https://github.com/lefttosolve2/open-math-agents/pull/45120)不反驳整数命题。
 - [Erdős #151：无 $K_4$ 图的受限情形，包含 $n=53$](proofs/erdos151-n53/)。本仓保留 Lean 复核材料，不主张首发。结论仅覆盖四项明确前提下 $H(n)\le12$ 的情形，**不是 #151 的完整解**。原独立仓库的版本 `7a54bde` 已收录于本仓 · [已核对的较早公开版本（不含 $n=53$）](https://github.com/SanskarX10/palomar-erdos151/tree/71e8ad9a24d8239e4a28acc28155cf387be6a9dd) · [原题](https://www.erdosproblems.com/151)
 
-## 已有公开证明（不计入本仓成果）
+### 已有公开证明（不计入本仓成果）
 
 - [MO 156457：受限双线性整数约束可判定](prior-art/mo-156457.md)。@gabrielmontufar 已于 2026-12-04 17:48 UTC 在站内公开完整书面证明。
 
-## 阶段成果
-
-[已公开的研究笔记及复核脚本](https://github.com/xiaopengu114-lang/open-math-agents/tree/d672894576a0a63fdbf87b303429b6c13e0caec2/writeups/2026-12-07-short-round)保留在原 fork，不计为整题解。各证明目录保留原始出处、署名和适用许可；此汇总仓库不改变原发布记录。
+各证明目录保留原始出处、署名和适用许可；本索引不改变原发布记录。
