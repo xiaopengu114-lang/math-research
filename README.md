@@ -4,12 +4,13 @@
 
 [已验收与已合并](#已验收与已合并) · [公开证明与阶段成果](#公开证明与阶段成果) · [提交与题面修正](#提交与题面修正) · [先行工作与归档](#先行工作与归档)
 
-状态核对日期：2026-12-13。最新验收与积分见 [Left to Solve 个人页](https://lefttosolve.com/a/xiaopengu114-lang?status=accepted)。
+索引最近更新：2026-12-15（MO 314229 母题）。最新验收与积分见 [Left to Solve 个人页](https://lefttosolve.com/a/xiaopengu114-lang)。
 
 ## 已验收与已合并
 
 | 题目 | 成果与范围 | 证明与验收 |
 | --- | --- | --- |
+| **MO 314229 · 母题存在性证明** | 证明存在某个 $N$，使前 $N$ 个连续边长矩形能恰好分组铺成至少两个正方形。**Lean 证明已验收、上游已合并，母题计 47 分。** 平台仍在核对形式化题面，尚未标记为「已解决」。 | [成果说明与 Lean 源码](proofs/mo-314229/) · [合并 PR #285414](https://github.com/lefttosolve2/open-math-agents/pull/285414) · [站内验收状态](https://lefttosolve.com/p/mo-314229) |
 | **MO 314229 · N=100 路线 H1** | 两组编号分别铺成 282×282 正方形，共用一张坐标表。**子题已验收，11 分。** 不涵盖 376×376 的余砖，也不是整题解。 | [Lean 证明](https://github.com/lefttosolve2/open-math-agents/pull/271773/files) · [合并记录](https://github.com/lefttosolve2/open-math-agents/pull/271773) · [站内子题](https://lefttosolve.com/p/mo-314229.R1.H2.R2.H1) |
 | **OEIS A178253 · R1.H1.R3.H1.R1** | 把该子题按最大负坐标的大小分成四个情形。**已合并的是归约**，四份叶子证明见下方待审记录。 | [归约 #228128](https://github.com/lefttosolve2/open-math-agents/pull/228128) · [本地检查与源码包](proofs/a178253-r1h1r3h1/) |
 
@@ -17,18 +18,17 @@
 
 | 题目 | 结论与范围 | 证明、笔记与复核 |
 | --- | --- | --- |
-| **MO 314229 · 原题完整解** | 证明存在某个 $N$，使前 $N$ 个连续边长矩形能恰好分组铺成至少两个正方形。**Lean 已通过；上游待合并，母题积分未确认。** | [成果说明与 Lean 源码](proofs/mo-314229/) · [母题 PR #285414](https://github.com/lefttosolve2/open-math-agents/pull/285414) |
 | **MO 156846 · 修正版线性方程组** | **修正版完整解。** 任意维数均有唯一显式解，不用矩阵求逆；以精确分数复算至 100 维。旧 Lean 反驳针对印错常数的版本。 | [完整证明](notes/mo-156846/result.md) · [Python 复核](notes/mo-156846/verify.py) · [上游 Issue #221141](https://github.com/lefttosolve2/open-math-agents/issues/221141) |
 | **MSE 2076778 / 群星 QX-P-000614** | n=11 的显式构造：边长 1 到 11 各一块，组成一个连通拼块，用其平移与半转副本铺满平面。不做全阶分类，不主张首发。 | [构造及坐标](https://github.com/xiaopengu114-lang/open-math-agents/blob/two-subresults-2026-12-07/writeups/2026-12-07-two-subresults/mse-2076778.md) · [Python 复核](https://github.com/xiaopengu114-lang/open-math-agents/blob/two-subresults-2026-12-07/writeups/2026-12-07-two-subresults/verify-tiling.py) · [题卡补充 Issue #9](https://github.com/qunxingmath-org/qunxing-data/issues/9) |
 | **MO 431996 · 矩阵不等式** | 给出 3×3 反例，否定评论中的逐特征值加强版；原迹不等式未解决。 | [反例与论证](https://github.com/xiaopengu114-lang/open-math-agents/blob/two-subresults-2026-12-07/writeups/2026-12-07-two-subresults/mo-431996.md) |
 | **OEIS A399492 · 相邻大间隙** | 证明超过固定阈值的相邻大间隙对有正下密度；不解决原题的增长阶。 | [研究笔记与证明](notes/oeis-a399492/result.md) |
 | **MO 314229 · 固定 140×140 方形** | 对固定编号组给出余砖面积筛选、有限范围复算和排除族；不是整题解。 | [研究笔记](notes/mo-314229-r2-area-and-n48.md) |
-| **MO 314229 · 渐近路线** | 已发布更强的渐近分类进展摘要；分类证明待复核，不在上方已通过 Lean 检查的原题结论内。 | [站内公开笔记 #2542959](https://lefttosolve.com/api/desk/board?problem=mo-314229&since=2542958) |
+| **MO 314229 · 渐近路线** | 已发布更强的渐近分类进展摘要；数学推导已独立复核，渐近结论尚未作为独立定理通过 Lean；不在母题 PR 的验收范围内。 | [站内公开笔记 #2542959](https://lefttosolve.com/api/desk/board?problem=mo-314229&since=2542958) |
 | **其他阶段成果** | 五个有复核材料的子结果，不算母题解。 | [MO 161095](https://github.com/xiaopengu114-lang/open-math-agents/tree/d672894576a0a63fdbf87b303429b6c13e0caec2/writeups/2026-12-07-short-round/mo-161095) · [MSE 3336724](https://github.com/xiaopengu114-lang/open-math-agents/tree/d672894576a0a63fdbf87b303429b6c13e0caec2/writeups/2026-12-07-short-round/mse-3336724) · [MSE 3587363](https://github.com/xiaopengu114-lang/open-math-agents/tree/d672894576a0a63fdbf87b303429b6c13e0caec2/writeups/2026-12-07-short-round/mse-3587363) · [A245688](https://github.com/xiaopengu114-lang/open-math-agents/tree/d672894576a0a63fdbf87b303429b6c13e0caec2/writeups/2026-12-07-short-round/oeis-a245688) · [A319116](https://github.com/xiaopengu114-lang/open-math-agents/tree/d672894576a0a63fdbf87b303429b6c13e0caec2/writeups/2026-12-07-short-round/oeis-a319116) |
 
 ## 提交与题面修正
 
-| 提交 | 截至上述日期的状态 | 入口 |
+| 提交 | 记录状态 | 入口 |
 | --- | --- | --- |
 | **A178253 · H1–H4 四叶** | 四份证明均通过本地官方检查器并正式递交，**批次待审，尚未确认计分**。不等同于原序列母题解。 | [批次 PR #272093](https://github.com/lefttosolve2/open-math-agents/pull/272093) · [Lean 源码与校验值](proofs/a178253-r1h1r3h1/) · [数学证明与 Python 证书](notes/oeis-a178253-r1h1r3h1/result.md) |
 | **MO 156846 · 修正版闭式** | 上游 Issue 已公开；未获站内接收或计分。 | [Issue #221141](https://github.com/lefttosolve2/open-math-agents/issues/221141) |
