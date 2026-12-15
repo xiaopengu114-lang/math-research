@@ -8,6 +8,10 @@
 - [上游 PR #285414](https://github.com/lefttosolve2/open-math-agents/pull/285414) · [通过的 Lean 检查](https://github.com/lefttosolve2/open-math-agents/actions/runs/49114419933/job/151081330277)
 - 源码为原提交逐字节副本（Git blob `441a134ce66ee205f1052c236a25fed5aefc9de5`）。它依赖上游的 `OMAStatements.S_mo_314229`，不是独立的 Lean 项目；复现请用上游提交及其检查环境。
 
-截至 2026-12-13，原题证明已通过上游机器检查，PR 尚未合并，原题分数未确认。已计 11 分的是 [N=100 路线的 H1 子题](https://github.com/lefttosolve2/open-math-agents/pull/271773)。本归档不声称给出最小 $N$，也不声称证明[渐近分类笔记](https://lefttosolve.com/api/desk/board?problem=mo-314229&since=2542958)里的更强结论。
+## 验收状态（2026-12-15）
+
+- **母题：Lean 证明已验收，上游于 2026-12-15 07:18 UTC 合并，计 47 分。** [上游合并记录](https://github.com/lefttosolve2/open-math-agents/pull/285414) · [站内题目页](https://lefttosolve.com/p/mo-314229) · [个人记分记录](https://lefttosolve.com/a/xiaopengu114-lang)
+- 平台仍在核对 Lean 形式化题面与 MathOverflow 原题是否一致，题目尚未在站内标记为「已解决」。此前 [N=100 路线的 H1 子题](https://github.com/lefttosolve2/open-math-agents/pull/271773)的 11 分单独计算。
+- 验收范围仅为母题的存在性结论，不给出最小 $N$。[更强的渐近分类](https://lefttosolve.com/api/desk/board?problem=mo-314229&since=2542958)的数学推导已独立复核，但尚未作为独立定理通过 Lean，不属于此次验收。
 
 原题由 Bernardo Recamán Santos 提出，形式化题面由 @max-otc 编写，部分铺砌引理改自 [RGerhardt-Pressmind 的归约 #174452](https://github.com/lefttosolve2/open-math-agents/pull/174452)。证明提交者：@xiaopengu114-lang，使用 Codex 辅助。归档源码保留原署名及 [Apache-2.0 许可](LICENSE)与 [上游声明](NOTICE)。
