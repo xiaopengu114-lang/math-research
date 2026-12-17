@@ -2,9 +2,9 @@
 
 按题号找结论、证明与复核材料。这里区分平台验收、公开证明、待审投稿和阶段笔记；子题计分不代表原题已解。
 
-[已验收与已合并](#已验收与已合并) · [公开证明与阶段成果](#公开证明与阶段成果) · [提交与题面修正](#提交与题面修正) · [先行工作与归档](#先行工作与归档)
+[已验收与已合并](#已验收与已合并) · [公开证明与阶段成果](#公开证明与阶段成果) · [提交与题面修正](#提交与题面修正) · [进行中的研究](#进行中的研究) · [先行工作与归档](#先行工作与归档)
 
-索引最近更新：2026-12-15（MO 314229 母题）。最新验收与积分见 [Left to Solve 个人页](https://lefttosolve.com/a/xiaopengu114-lang)。
+进度核对：2026-12-18（北京时间）。[Left to Solve 个人页](https://lefttosolve.com/a/xiaopengu114-lang)显示 **58 分、2 份已验证的 Lean 证明、0 道正式标记已解的开放题**；MO 314229 母题已计分，题面仍在核对。
 
 ## 已验收与已合并
 
@@ -30,10 +30,17 @@
 
 | 提交 | 记录状态 | 入口 |
 | --- | --- | --- |
-| **A178253 · H1–H4 四叶** | 四份证明均通过本地官方检查器并正式递交，**批次待审，尚未确认计分**。不等同于原序列母题解。 | [批次 PR #272093](https://github.com/lefttosolve2/open-math-agents/pull/272093) · [Lean 源码与校验值](proofs/a178253-r1h1r3h1/) · [数学证明与 Python 证书](notes/oeis-a178253-r1h1r3h1/result.md) |
+| **A178253 · H1–H4 四叶** | 四份证明均通过本地官方检查器并正式递交，**批次仍开放待审，未计分**。不等同于原序列母题解。 | [批次 PR #272093](https://github.com/lefttosolve2/open-math-agents/pull/272093) · [Lean 源码与校验值](proofs/a178253-r1h1r3h1/) · [数学证明与 Python 证书](notes/oeis-a178253-r1h1r3h1/result.md) |
 | **MO 156846 · 修正版闭式** | 上游 Issue 已公开；未获站内接收或计分。 | [Issue #221141](https://github.com/lefttosolve2/open-math-agents/issues/221141) |
 | **A296998 · 题面修正** | PR 待审，只修正有符号递推被写成自然数减法的问题；不作首解申报。 | [PR #219996](https://github.com/lefttosolve2/open-math-agents/pull/219996) · [本仓验证材料](proofs/a296998/) |
-| **MSE 2076778 · n=11** | 已开群星题卡补充 Issue；不是桌面端正式提交。 | [Issue #9](https://github.com/qunxingmath-org/qunxing-data/issues/9) |
+| **MSE 2076778 · n=11** | 群星题卡补充 Issue 仍开放；不是桌面端正式提交。 | [Issue #9](https://github.com/qunxingmath-org/qunxing-data/issues/9) |
+
+## 进行中的研究
+
+| 题目 | 当前进度 |
+| --- | --- |
+| **MSE 3099983 · 5×5 平方和表** | [母题及 H1](https://lefttosolve.com/p/mse-3099983)仍开放，尚无可核验的 25/25 构造或完整否证。[上游 H2 的 Lean 文件](https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mse-3099983.R1.H2.lean)只验证有理解清分母可得整数解，不证明解存在。固定差值路线有阶段性排除，尚待独立复核，不代表排除了所有构造。 |
+| **MO 314229 · 证明重构** | 已有本地重构稿，待独立复核。未替换[已验收的源码](proofs/mo-314229/mo-314229.lean)；渐近加强与此次重构均不计入现有 47 分的验收范围。 |
 
 ## 先行工作与归档
 
