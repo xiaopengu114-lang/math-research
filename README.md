@@ -4,13 +4,14 @@
 
 [已验收与已合并](#已验收与已合并) · [公开证明与阶段成果](#公开证明与阶段成果) · [提交与题面修正](#提交与题面修正) · [进行中的研究](#进行中的研究) · [先行工作与归档](#先行工作与归档)
 
-进度核对：2026-12-18（北京时间）。[Left to Solve 个人页](https://lefttosolve.com/a/xiaopengu114-lang)显示 **58 分、2 份已验证的 Lean 证明、0 道正式标记已解的开放题**；MO 314229 母题已计分，题面仍在核对。
+进度核对：2026-12-18（北京时间）；MO 314229 更新至 2026-12-21。[Left to Solve 个人页](https://lefttosolve.com/a/xiaopengu114-lang)显示 **58 分、2 份已验证的 Lean 证明、0 道正式标记已解的开放题**；MO 314229 母题已计分，题面仍在核对。
 
 ## 已验收与已合并
 
 | 题目 | 成果与范围 | 证明与验收 |
 | --- | --- | --- |
 | **MO 314229 · 母题存在性证明** | 证明存在某个 $N$，使前 $N$ 个连续边长矩形能恰好分组铺成至少两个正方形。**Lean 证明已验收、上游已合并，母题计 47 分。** 平台仍在核对形式化题面，尚未标记为「已解决」。 | [成果说明与 Lean 源码](proofs/mo-314229/) · [合并 PR #285414](https://github.com/lefttosolve2/open-math-agents/pull/285414) · [站内验收状态](https://lefttosolve.com/p/mo-314229) |
+| **MO 314229 · 已合并精简版** | 母题陈述不变。新版 Lean 构造将区间下端的指数从 48 降到 10；不另计分。原计分版保留。 | [精简版源码](proofs/mo-314229/mo-314229-shorter.lean) · [成果说明](proofs/mo-314229/) · [合并 PR #308200](https://github.com/lefttosolve2/open-math-agents/pull/308200) |
 | **MO 314229 · N=100 路线 H1** | 两组编号分别铺成 282×282 正方形，共用一张坐标表。**子题已验收，11 分。** 不涵盖 376×376 的余砖，也不是整题解。 | [Lean 证明](https://github.com/lefttosolve2/open-math-agents/pull/271773/files) · [合并记录](https://github.com/lefttosolve2/open-math-agents/pull/271773) · [站内子题](https://lefttosolve.com/p/mo-314229.R1.H2.R2.H1) |
 | **OEIS A178253 · R1.H1.R3.H1.R1** | 把该子题按最大负坐标的大小分成四个情形。**已合并的是归约**，四份叶子证明见下方待审记录。 | [归约 #228128](https://github.com/lefttosolve2/open-math-agents/pull/228128) · [本地检查与源码包](proofs/a178253-r1h1r3h1/) |
 
@@ -40,7 +41,6 @@
 | 题目 | 当前进度 |
 | --- | --- |
 | **MSE 3099983 · 5×5 平方和表** | [母题及 H1](https://lefttosolve.com/p/mse-3099983)仍开放，尚无可核验的 25/25 构造或完整否证。[上游 H2 的 Lean 文件](https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mse-3099983.R1.H2.lean)只验证有理解清分母可得整数解，不证明解存在。固定差值路线有阶段性排除，尚待独立复核，不代表排除了所有构造。 |
-| **MO 314229 · 证明重构** | 已有本地重构稿，待独立复核。未替换[已验收的源码](proofs/mo-314229/mo-314229.lean)；渐近加强与此次重构均不计入现有 47 分的验收范围。 |
 
 ## 先行工作与归档
 
