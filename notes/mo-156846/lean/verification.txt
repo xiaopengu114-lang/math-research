@@ -1,0 +1,46 @@
+MO 156846 cloud verification (Linux x86-64)
+
+Verified upstream base: af6a4bc091ccb0123cb230a0a7c9fef46356e4cd
+The statement, legacy proof, checker and relevant workflow were unchanged on
+main at c2dde7876f1ea3b672dd46be63c83f6bcb3d5f46, with the same dependency pin.
+Formal Conjectures: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Lean: 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)
+Mathlib: 0df444a360eaa60ab8c11dca51a86af692955474
+
+The preserved Lean 4.24.0 source uses two simp calls whose simplification
+order changed in 4.33.1. In the compatibility copy, both use direct rw.
+The original certificate hash matches the December 21 artifact.
+
+Pinned Lean commands from the Formal Conjectures checkout (paths abbreviated):
+lake exe cache get Mathlib
+lake env lean --root="$review" -DwarningAsError=true -o "$review/MO156846Current.olean" "$review/MO156846Current.lean"
+lake env lean --root="$review" -DautoImplicit=false -DrelaxedAutoImplicit=false -o "$review/MO156846Statement.olean" "$review/MO156846Statement.lean"
+lake env env LEAN_PATH="$review:$(lake env printenv LEAN_PATH)" lean --root="$review" -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -o "$review/MO156846Editorial.olean" "$review/MO156846Editorial.lean"
+
+All three commands producing Lean modules exited 0. The statement check
+warns only on the inherited placeholder in the original upstream main
+(MO156846Statement.lean:23). The explicit closed form and target bridge
+have no proof placeholders, new axioms or native_decide.
+
+Axiom output from the compatibility certificate and the exact-target bridge:
+'MO156846.solution_eq_closedForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO156846.closedForm_solves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO156846.closedForm_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO156846.existsUnique_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO156846.dimension_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO156846Editorial.rowForm_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO156846Editorial.corrected_closed_form_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Upstream checker on the working tree containing the statement append:
+OMA_FC=<pinned Formal Conjectures checkout> OMA_LINT_MERGED=1
+tools/check.sh statements/mo-156846.lean statement-checker.json
+Exit 0. accepted: the statement compiles; it now needs a human review of the translation
+tools/check.sh proofs/mo-156846.lean legacy-disproof-checker.json
+Exit 0. accepted: kernel accepted; axioms within propext, Classical.choice, Quot.sound
+'OMA.disproof' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Diff: 66 insertions, 0 deletions in statements/mo-156846.lean.
+The original statement is a byte-for-byte prefix of the proposed file.
+The merged disproof file is byte-for-byte unchanged.
+This verifies the proposal locally. A modification of a tracked statement
+requires manual review under the upstream PR rules.
