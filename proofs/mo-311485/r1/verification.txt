@@ -1,0 +1,37 @@
+MO 311485 | Compatibility with proposed reduction R1
+Upstream text in lefttosolve2/open-math-agents PR 256383
+Head b29d67a09ba43fa700f3e016d92cdf0324df110b, file reductions/mo-311485.R1.lean
+No official acceptance or change to the platform statement is claimed.
+
+[1] Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+R1Analytic.lean, warnings as errors, exit 0
+R1Check.lean, warnings as errors, autoImplicit=false, relaxedAutoImplicit=false, exit 0
+Single-file full Mathlib import, same strict options, exit 0
+The two checks gave identical output.
+
+'MO311485.ReductionR1.summable_regularized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO311485.ReductionR1.derivative_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO311485.ReductionR1.partial_fractions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO311485.ReductionR1.digamma_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_mo_311485_R1.analytic_step_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_mo_311485_R1.analytic_step_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_mo_311485_R1.arithmetic_step_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[2] Lean 4.34.1 (5045d0056413266e57c625dcd7c365b10e377c52)
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+V2 proof replay from https://github.com/xiaopengu114-lang/math-research/tree/9db032bbd959201434f8dffae04a1a6d175eabc9/proofs/mo-311485/v2
+R1Analytic.lean recompiled, R1Arithmetic.lean compiled against that file and v2
+Warnings as errors, autoImplicit=false, relaxedAutoImplicit=false, exit 0
+
+'MO311485.ReductionR1.reverse_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO311485.ReductionR1.eq_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO311485.ReductionR1.arithmetic_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO311485.ReductionR1.h3_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO311485.ReductionR1.h3_reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO311485.ReductionR1.h3_array_and_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO311485.ReductionR1.algebraic_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO311485.ReductionR1.reflected_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO311485.ReductionR1.remaining_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS proposed H1 and H2, H3 equivalence, and special cases of H3.

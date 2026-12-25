@@ -1,5 +1,7 @@
 # MO 311485 · A quadratic pair theorem for reciprocal polynomial sums
 
+> **[Proposed R1 reduction](r1/)** · Mathlib proofs of H1 and H2, the equivalence of H3 to the original question, and applications of v2 to H3. [兼容性与核验](r1/README.md#中文说明).
+
 > **[Version 2](v2/)** proves each $S_d$ transcendental over $\mathbb Q(\pi)$, treats bilateral sums for all irreducible denominators and gives several algebraic independence results. The general positive-tail question remains open here. [Paper](v2/paper.pdf) · [中文说明](v2/PROOF-zh.md) · [Lean](v2/Results.lean). This page preserves version 1.
 
 [Problem](https://lefttosolve.com/p/mo-311485) · [MathOverflow](https://mathoverflow.net/questions/311485) · [Lean source](MO311485.lean) · [中文证明](PROOF-zh.md) · [Verification log](verification.txt)
