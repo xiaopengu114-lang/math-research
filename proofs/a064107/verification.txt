@@ -1,0 +1,121 @@
+A064107 | Local verification on 2026-12-25 | @xiaopengu114-lang
+Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Upstream proof export from https://math.mit.edu/~drew/schanuel/
+Uncompressed prefix SHA256 d8e2fd36bc8c5c7c614774a4962ec98801169bc0f10c1a8c0ba985288e228c98
+Local export SHA256 48708263408567ff7b2be608303997ff7e6911d19a584bb8af1444aff5328018
+After unique names for reordered lemmas SHA256 d441fcd4b3cd19f21ef50d5cbc54fe20c4c21a0bf1d9ad1aa8add5d49eb67505
+Appended proof SHA256 783b054ae0f0e7bb4e1a3d28733191baa112265f53399643d49fb17e7323afa3
+Combined proof SHA256 d4dd687ba09fd7b90bcac256e3828259762ceefc6852502b786e5466d46d440c
+Fresh reconstruction with node restore.cjs matched that digest.
+Previously an attempt to share incompatible Mathlib order lemmas across versions failed.
+The final link retains the older proof terms under separate names. See rename.cjs.
+This is a local check, not a platform review. WithOAI.lean is illustrative.
+
+Both definitions and both conjuncts match the GitHub statement at 36824b72b1a3fd93c17e1c291b2175d1fcd8d73b.
+Reference blob bded7eae80c0d09ca76c0ca6fc0a8f13fe2ad64f
+
+Lean axiom audit
+----------------
+'A064107.solution_of_expOverLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A064107.no_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A064107.tower_of_expOverLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Local Lean kernel replay
+------------------------
+Replayed ExpInput using LeanChecker.replayFromImports
+Replayed A064107 using LeanChecker.replayFromImports
+Replayed Audit using LeanChecker.replayFromImports
+
+Index
+-----
+local counts [ 144372, 1372, 2155087 ]
+upstream verified SHA256 d8e2fd36bc8c5c7c614774a4962ec98801169bc0f10c1a8c0ba985288e228c98 axioms [ 'Classical.choice', 'Quot.sound', 'propext' ] ExpOverLog {
+  all: [ 912296 ],
+  levelParams: [],
+  name: 912296,
+  type: 2279336,
+  value: 27028050
+} counts 912730 9968 27037045
+
+Link
+----
+Shared declarations 23027 Roots 4 New names before pruning 630
+{ dc: 233, cnt: [ 914449, 9968, 27081600 ], len: 2572795 }
+
+Link audit
+----------
+Identical definition (type and body): OAI.NumberTheory.Transcendence.qbar
+The upstream definition of OAI.NumberTheory.Transcendence.logField is used. See the checked equality witness below.
+The upstream definition of OAI.NumberTheory.Transcendence.Exponential.ExpOverLog is used. See the checked equality witness below.
+Exact type and body match: OMA.S_oeis_a064107.expansion 27038532
+Exact type and body match: OMA.S_oeis_a064107.quotient 27038575
+Included rfl witness for kernel verification: A064107.logField_spec
+Included rfl witness for kernel verification: A064107.expOverLog_spec
+Exact conclusion match: A064107.solution = A064107.solution_of_expOverLog applied to OAI.NumberTheory.Transcendence.Exponential.ExpOverLog.assembled type 27081362
+Exact conclusion match: A064107.transcendence = A064107.tower_of_expOverLog applied to OAI.NumberTheory.Transcendence.Exponential.ExpOverLog.assembled type 27038576
+Checked 233 appended declarations, no new axioms.
+
+Nanoda 0.4.17, complete export using check.json
+-----------------------------------------------
+def OAI.NumberTheory.Transcendence.qbar : IntermediateField Rat Complex := algebraicClosure Rat Complex
+
+def OAI.NumberTheory.Transcendence.logField :
+  IntermediateField (Subtype (fun (x : Complex) => Membership.mem OAI.NumberTheory.Transcendence.qbar x)) Complex :=
+  IntermediateField.adjoin (Subtype (fun (x : Complex) => Membership.mem OAI.NumberTheory.Transcendence.qbar x))
+    (Set.ofPred (fun (z : Complex) => Membership.mem OAI.NumberTheory.Transcendence.qbar (Complex.exp z)))
+
+def OAI.NumberTheory.Transcendence.Exponential.ExpOverLog :
+  Prop :=
+  forall (β : Subtype (fun (x : Complex) => Membership.mem OAI.NumberTheory.Transcendence.qbar x)),
+  Ne β (OfNat.ofNat 0) → Transcendental
+    (Subtype (fun (x : Complex) => Membership.mem OAI.NumberTheory.Transcendence.logField x))
+    (Complex.exp (Subtype.val β))
+
+theorem OAI.NumberTheory.Transcendence.Exponential.ExpOverLog.assembled :
+  OAI.NumberTheory.Transcendence.Exponential.ExpOverLog :=
+  _
+
+theorem A064107.logField_spec :
+  Eq OAI.NumberTheory.Transcendence.logField
+    (IntermediateField.adjoin (Subtype (fun (x : Complex) => Membership.mem OAI.NumberTheory.Transcendence.qbar x))
+      (Set.ofPred (fun (z : Complex) => Membership.mem OAI.NumberTheory.Transcendence.qbar (Complex.exp z)))) :=
+  _
+
+theorem A064107.expOverLog_spec :
+  Eq OAI.NumberTheory.Transcendence.Exponential.ExpOverLog
+    (forall (β : Subtype (fun (x : Complex) => Membership.mem OAI.NumberTheory.Transcendence.qbar x)),
+    Ne β (OfNat.ofNat 0) → Transcendental
+      (Subtype (fun (x : Complex) => Membership.mem OAI.NumberTheory.Transcendence.logField x))
+      (Complex.exp (Subtype.val β))) :=
+  _
+
+def OMA.S_oeis_a064107.expansion : GenContFract Real := GenContFract.of (Real.exp (Real.exp (OfNat.ofNat 1)))
+
+def OMA.S_oeis_a064107.quotient (a._@._internal._hyg.0 : Nat) : Option Real :=
+  OMA.S_oeis_a064107.quotient.match_1
+    (fun (x._@.A064107.2403509443._hygCtx.10.A064107.2403509443._hygCtx._hyg.22 : Nat) => Option Real)
+    a._@._internal._hyg.0 (fun (_ : Unit) => Option.some (GenContFract.h OMA.S_oeis_a064107.expansion))
+    (fun (n : Nat) => Stream'.Seq.get? (GenContFract.partDens OMA.S_oeis_a064107.expansion) n)
+
+theorem A064107.transcendence : Transcendental Rat (Real.exp (Real.exp (OfNat.ofNat 1))) := _
+
+theorem A064107.solution :
+  And (Not (GenContFract.Terminates OMA.S_oeis_a064107.expansion))
+    (Not
+      (Exists
+        (fun (N : Nat) =>
+        Exists
+          (fun (d : Nat) =>
+          And (LT.lt (OfNat.ofNat 0) d)
+            (forall (n : Nat),
+            GE.ge n N → Eq (OMA.S_oeis_a064107.quotient (HAdd.hAdd n d)) (OMA.S_oeis_a064107.quotient n)))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 142677 declarations with no errors

@@ -1,0 +1,59 @@
+A064107 | The continued fraction of exp(exp(1))
+Proof development by @xiaopengu114-lang with OpenAI Codex (GPT-6).
+Distributed under the Apache License, Version 2.0. See LICENSE.txt.
+OEIS A064107, OEIS Foundation, https://oeis.org/A064107
+Lean definitions and target from the Left to Solve statement by @caprest.
+https://github.com/lefttosolve2/open-math-agents/blob/36824b72b1a3fd93c17e1c291b2175d1fcd8d73b/statements/oeis-a064107.lean
+The statement's placeholder is omitted and a new proof is supplied.
+
+ExpInput.lean adapts three definitions from OpenAI's openai/math.
+The checked proof uses the upstream theorem ExpOverLog.assembled in full.
+OpenAI math, revision 0a7d702ba75db81ba09de7600adeefcd637588c1, Apache-2.0.
+https://github.com/openai/math
+The upstream solution prefix is unmodified. The new declarations are
+appended as proof-tail.ndjson. The exports also contain declarations from
+Lean and its mathematical libraries, including the Lean community's Mathlib.
+https://github.com/leanprover/lean4
+https://github.com/leanprover-community/mathlib4
+Source of the upstream export and its published digest
+https://math.mit.edu/~drew/schanuel/
+
+Replay.lean is adapted from src/LeanChecker.lean in Lean v4.33.1.
+Copyright (c) 2023 Kim Morrison. All rights reserved.
+Authors Kim Morrison and Sebastian Ullrich. Apache-2.0.
+The adapted driver runs replayFromImports on three specific modules.
+
+Original Left to Solve NOTICE
+=============================
+
+Left to Solve (https://lefttosolve.com)
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+
+Licensing of this repository
+----------------------------
+- Source code of the site, the desk and the tools, and every Lean file in proofs/,
+  reductions/ and statements/: Apache License 2.0 (see LICENSE). Each Lean proof
+  remains credited to the GitHub account named in its header.
+- Problem texts and metadata in data/ and content/ that are taken from the OEIS,
+  MathOverflow or Mathematics Stack Exchange: Creative Commons Attribution-ShareAlike
+  4.0 International (CC BY-SA 4.0), the licence of those sources. Each problem keeps a
+  link to its source page.
+- Formal statements imported from google-deepmind/formal-conjectures: Apache License 2.0,
+  Copyright The Formal Conjectures Authors.
+- Problem descriptions from erdosproblems.com, the Open Problem Garden, arXiv papers and
+  other sources remain the property of their authors; this repository quotes them with a
+  link to the source.
+- app/fonts/cert/serif.ttf (cut from Newsreader) and app/fonts/cert/sans.ttf, sansbold.ttf (cut from Inter): SIL Open Font
+  License 1.1, app/fonts/cert/LICENSE-OFL.txt.
+- app/fonts/*.woff2, the site's own fonts (cut from Newsreader, Inter and JetBrains Mono, scripts/site_fonts.py): SIL Open Font
+  License 1.1, app/fonts/LICENSE-OFL.txt.
+- app/fonts/cert/math.ttf (Greek and mathematical signs of the PDF certificate) is cut from DejaVu Serif and DejaVu Sans:
+  app/fonts/cert/LICENSE-DejaVu.txt.
+- Sponsor names and logos in public/sponsor-logos/ are trademarks of their owners and are
+  not covered by these licences.
+
+Earlier contributions
+---------------------
+Proofs and other files merged before 29 November 2026 were submitted without an explicit licence line. They are
+published here under the same terms as above; any author who disagrees can ask for their file to be removed by
+opening an issue.

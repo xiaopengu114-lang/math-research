@@ -1,0 +1,15 @@
+'use strict';
+const fs = require('node:fs'), assert=require('node:assert/strict'), crypto=require('node:crypto');
+const f="import Mathlib.Algebra.ContinuedFractions.Computation.Basic\nimport Mathlib.Analysis.SpecialFunctions.Exp\n\n/-!\n# The simple continued fraction of `e^e`\n\nOEIS A064107 records the conjecture that its partial quotients continue forever\nand are aperiodic. The integer part is the term of index zero.\nSee https://oeis.org/A064107.\n-/\n\nnamespace OMA.S_oeis_a064107\n\nnoncomputable def expansion : GenContFract ℝ := GenContFract.of (Real.exp (Real.exp 1))\n\n/-- The integer part followed by the regular continued fraction's partial denominators. -/\nnoncomputable def quotient : ℕ → Option ℝ\n  | 0 => some expansion.h\n  | n + 1 => expansion.partDens.get? n\n\ntheorem main : ¬ expansion.Terminates ∧\n    ¬ ∃ N d : ℕ, 0 < d ∧ ∀ n ≥ N, quotient (n + d) = quotient n := by\n  sorry\n\nend OMA.S_oeis_a064107\n";
+const blob=crypto.createHash('sha1').update('blob '+Buffer.byteLength(f)+'\0').update(f).digest('hex');
+assert.equal(blob,'bded7eae80c0d09ca76c0ca6fc0a8f13fe2ad64f');
+const read = file => fs.readFileSync(file,'utf8').replaceAll('\r\n','\n');
+const defs = f.slice(f.indexOf('noncomputable def expansion'), f.indexOf('theorem main')).trim();
+const goal = f.split('theorem main : ')[1].split(' := by')[0];
+const src=read('A064107.lean');
+assert(src.includes(defs));
+assert(src.includes('theorem solution_of_expOverLog (h : ExpOverLog) :\n    '+goal+' := by'));
+assert(read('Audit.lean').includes('example : ExpOverLog → ('+goal+') := A064107.solution_of_expOverLog'));
+assert(read('WithOAI.lean').includes('theorem A064107.solution : '+goal+' :='));
+console.log('Both definitions and both conjuncts match the GitHub statement at 36824b72b1a3fd93c17e1c291b2175d1fcd8d73b.');
+console.log('Reference blob',blob);
