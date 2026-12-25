@@ -1,0 +1,23 @@
+{
+  "export_file_path": "joint.ndjson",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "print_success_message": true,
+  "pp_declars": [
+    "GapProof.stewartClosed",
+    "GapProof.compositeNeighbors",
+    "OMA.S_oeis_a117896.a",
+    "OMA.S_oeis_a117896.IsPerfectPower",
+    "OMA.S_oeis_a088072.InSeq",
+    "GapProof.ABCInput",
+    "GapProof.rad"
+  ],
+  "pp_to_stdout": true,
+  "num_threads": 6
+}
