@@ -1,5 +1,7 @@
 # MO 311485 · A quadratic pair theorem for reciprocal polynomial sums
 
+> **[Version 2](v2/)** proves each $S_d$ transcendental over $\mathbb Q(\pi)$, treats bilateral sums for all irreducible denominators and gives several algebraic independence results. The general positive-tail question remains open here. [Paper](v2/paper.pdf) · [中文说明](v2/PROOF-zh.md) · [Lean](v2/Results.lean). This page preserves version 1.
+
 [Problem](https://lefttosolve.com/p/mo-311485) · [MathOverflow](https://mathoverflow.net/questions/311485) · [Lean source](MO311485.lean) · [中文证明](PROOF-zh.md) · [Verification log](verification.txt)
 
 **Partial result.** Write $S_d=\sum_{n\ge 1}1/(n^2-d)$. For **every nonsquare integer** $d$, at least one of $S_d$ and $S_{4d}$ is irrational. The result is unconditional. It supplies arbitrarily large positive parameters with an irreducible quadratic and an irrational sum, without identifying which member of any given pair works.

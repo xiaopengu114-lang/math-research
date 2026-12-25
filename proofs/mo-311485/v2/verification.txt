@@ -1,0 +1,306 @@
+MO 311485 v2  |  Verification record
+Lean v4.34.1 · Python 3.12 · Windows x86_64
+OpenAI math 0a7d702ba75db81ba09de7600adeefcd637588c1
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+Public export source https://math.mit.edu/~drew/schanuel/
+
+The first pass began in an empty build directory, using the compiled Mathlib
+environment and 28 supplementary Mathlib module paths. The 72,536 declarations
+are the new declarations in this environment. Counts exclude reused Mathlib
+constants, constructors and recursors generated along with inductive types.
+The ProofInputs hash below is for the two generated replay imports. Other
+application hashes are those of the distributed Lean sources. The upstream
+solution modules were not rebuilt from source. Empty output lines removed.
+
+[1] replay/verify.py with --exports, --mathlib, --bin, --overlay and --build
+Additional Mathlib modules: 28
+START toolchain
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+OK toolchain [0.1s]
+Mode: pinned proof exports, incremental kernel replay
+BaseNames.lean 6951cd730929897468a9a8cb6f2365f046cf0fa4b6b108df34234936612bca9a
+START BaseNames
+OK BaseNames [25.9s]
+START compile_reader
+OK compile_reader [45.4s]
+START link_reader
+OK link_reader [5.6s]
+START index_S
+5000000 10
+10000000 21
+15000000 32
+20000000 43
+25000000 54
+30000000 65
+35000000 75
+digest b79c97f7d5e9717965b87f8d491e9661642ddad8f9949be8b7815ecffeb54556 1164089 10872 36311857 350956979
+OK index_S [78.6s]
+START slice_S
+460813 base names 100632 in common 173156 exported decls
+reachable 72524 Counter({'thm': 57175, 'def': 13853, 'inductive': 1489, 'opaque': 7}) exprs 22566985 sec 23
+1 79793 2658732 8799 8799 AlgebraicGeometry.SheafedSpace.IsOpenImmersion.sigma_ι_isOpenImmersion_aux 28
+2 66620 2650848 6867 15666 OAI.NumberTheory.Transcendence.Exponential.Kummer.map_entry 32
+3 73321 2659632 6958 22624 OAI.NumberTheory.Transcendence.Arc.Family.Route.prepared 36
+4 69741 2650393 6809 29433 OAI.NumberTheory.Transcendence.Exponential.Lift.Layout.repeatRows._proof_2 40
+5 65518 2650528 8469 37902 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Map.Euler.Runs.unique 44
+6 77420 2650291 9968 47870 OAI.NumberTheory.Transcendence.Schanuel.Circuit.pairing_neg 48
+7 77324 2655341 7971 55841 _private.OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Amplification.0.OA 51
+8 84323 2650210 8396 64237 Projectivization.map._proof_2 55
+9 74212 2651398 7511 71748 OAI.NumberTheory.Transcendence.Schanuel.DiskReturn.PathReturns.of_estimates 60
+10 11275 421421 776 72524 OAI.NumberTheory.Transcendence.schanuel 60
+OK slice_S [60.8s]
+START replay_S
+1/10 CheckedS001 start
+CheckedS001: 8799 declarations checked, 2658732 expression nodes
+CheckedS001.olean 93870376 bytes 92.2 s, elapsed 92.2 s
+2/10 CheckedS002 start
+CheckedS002: 6867 declarations checked, 2650848 expression nodes
+CheckedS002.olean 92054928 bytes 94.1 s, elapsed 186.2 s
+3/10 CheckedS003 start
+CheckedS003: 6958 declarations checked, 2659632 expression nodes
+CheckedS003.olean 93608784 bytes 78.7 s, elapsed 265.0 s
+4/10 CheckedS004 start
+CheckedS004: 6809 declarations checked, 2650393 expression nodes
+CheckedS004.olean 92945592 bytes 69.8 s, elapsed 334.7 s
+5/10 CheckedS005 start
+CheckedS005: 8469 declarations checked, 2650528 expression nodes
+CheckedS005.olean 93188568 bytes 57.0 s, elapsed 391.8 s
+6/10 CheckedS006 start
+CheckedS006: 9968 declarations checked, 2650291 expression nodes
+CheckedS006.olean 95360984 bytes 64.5 s, elapsed 456.2 s
+7/10 CheckedS007 start
+CheckedS007: 7971 declarations checked, 2655341 expression nodes
+CheckedS007.olean 93705576 bytes 57.3 s, elapsed 513.6 s
+8/10 CheckedS008 start
+CheckedS008: 8396 declarations checked, 2650210 expression nodes
+CheckedS008.olean 94493224 bytes 50.7 s, elapsed 564.3 s
+9/10 CheckedS009 start
+CheckedS009: 7511 declarations checked, 2651398 expression nodes
+CheckedS009.olean 93529360 bytes 78.2 s, elapsed 642.5 s
+10/10 CheckedS010 start
+CheckedS010: 776 declarations checked, 421421 expression nodes
+CheckedS010.olean 14848528 bytes 24.8 s, elapsed 667.3 s
+kernel checks completed
+OK replay_S [667.6s]
+START index_D
+5000000 15
+10000000 30
+15000000 46
+20000000 61
+25000000 76
+30000000 91
+35000000 105
+digest 20719a7cfe5f267dfc5856f0c91e33168684784f7f94d06031997bb006ee3b54 1164149 10872 36313773 350974759
+OK index_D [109.8s]
+START slice_D
+533337 base names 173150 in common 173164 exported decls
+reachable 12 Counter({'thm': 10, 'def': 2}) exprs 3731 sec 4
+1 601 3731 12 12 OAI.NumberTheory.Transcendence.Schanuel.exists_derivation_discrepancy_eq 4
+OK slice_D [4.5s]
+START replay_D
+1/1 CheckedD001 start
+CheckedD001: 12 declarations checked, 3731 expression nodes
+CheckedD001.olean 157848 bytes 18.6 s, elapsed 18.6 s
+kernel checks completed
+OK replay_D [18.8s]
+Replayed import list:
+import CheckedS010
+import CheckedD001
+ProofInputs.lean 484dd9544cf38e19daa74795c1aec627c6af8e067517d08c5582c7c138e9e688
+START ProofInputs
+OK ProofInputs [31.9s]
+MO311485.lean dbc0b8d94c6501871401d738ea0127c068c18a5fe54053e29555dce6b3295bc0
+START MO311485
+OK MO311485 [36.3s]
+Quadratic.lean 870d5462b78c8b102c56adb01f93ed06efd7732f1c3c71277ce4d70356d81594
+START Quadratic
+OK Quadratic [35.7s]
+Poles.lean e33fc56a23a0be44f8590f32cce3b00a3e59624433b1e60030303de5cc948991
+START Poles
+OK Poles [30.9s]
+Twist.lean b509eba30be5a9a398938523511ee0657bf01bb2973282c31131505ca6d82350
+START Twist
+OK Twist [31.9s]
+Regular.lean 5e734c2644fd6fc10b67f289dbaa41b7e736ae8596d06b9832a212e8b65e17a5
+START Regular
+OK Regular [30.8s]
+Bilateral.lean 0c6cd5a16c68e251608c53204f8f41d7cbf8b67235390e486c698436420811e6
+START Bilateral
+OK Bilateral [33.4s]
+Consequences.lean 8a0f48d84657414e3b015c98f2ae76645377423c7be72fde903b10c666e78713
+START Consequences
+OK Consequences [31.2s]
+Classes.lean 469ddbc23d3a29498d20804db936f15a9bf2f96fcb72c4c11b783610796ac87d
+START Classes
+OK Classes [32.2s]
+Converse.lean 7ecd759fcfd97228b689bdad21d00e7ae4132e67508ccb9604d19938b089e21a
+START Converse
+OK Converse [31.4s]
+Discriminant.lean 4e25d8669f4b5a7e8b4a8462b45bea74ffaa9e22939a99e70d014e9ece9ef5ab
+START Discriminant
+OK Discriminant [32.4s]
+Orientations.lean d59807d3630c04cb734eda04d4ae235117706412135143649f29bbfef1f248f5
+START Orientations
+OK Orientations [30.9s]
+Relative.lean f7e397e3c17918eece6ed27c75cdbaced000661223b4dfcefff2072cc9d18813
+START Relative
+OK Relative [31.5s]
+DegreeTowers.lean b35aa7ae932f2d6999ce37aa70f7764210621db63a631bab4f8f41cc4854a0c9
+START DegreeTowers
+OK DegreeTowers [31.6s]
+Radicals.lean dd46f91c9ed2d7b7908adcd9b1104c996f82e367cf702ef7e50f61f6c9b472e5
+START Radicals
+OK Radicals [34.2s]
+Signs.lean 6d40d458cf16332de1e4d607235c9cf8975b10d792a03e7bb816242db5de0794
+START Signs
+OK Signs [35.9s]
+SignedArray.lean 7004828a5b08e7c2bc4c3e3ae683095cbe5471c48ba46392083098240c9f4d69
+START SignedArray
+OK SignedArray [33.8s]
+Results.lean fc0e63b4d5d980c5cbf07d3b38e379399912c4986cb7c9eb60f79a65378f7683
+START Results
+OK Results [62.5s]
+Audit.lean 874e7a379895f629cdaa501d430e8b60527632c0f95043969e54d4046a77b271
+START Audit
+'OAI.NumberTheory.Transcendence.schanuel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.Transcendence.Schanuel.exists_derivation_discrepancy_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+MO311485.Results.schanuel : MO311485.SchanuelStatement
+'MO311485.Results.schanuel' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO311485.Results.discrepancy : MO311485.DiscrepancyStatement
+'MO311485.Results.discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO311485.Results.quadratic_over_pi {d : ℤ} (hd : ¬IsSquare d) :
+  Transcendental ↥MO311485.PiField ↑(MO311485.S (MO311485.quad d))
+'MO311485.Results.quadratic_over_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO311485.Results.quadratic {d : ℤ} (hd : ¬IsSquare d) : Transcendental ℚ (∑' (n : ℕ), 1 / ↑((↑n + 1) ^ 2 - d))
+'MO311485.Results.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO311485.Results.parameter_two : Transcendental ℚ (MO311485.S (MO311485.quad 2))
+'MO311485.Results.parameter_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO311485.Results.bilateral_transcendental {f : Polynomial ℤ} (hf : Irreducible f) (hd : 2 ≤ f.natDegree) :
+  Transcendental (↥MO311485.PiField) (MO311485.bilateral f)
+'MO311485.Results.bilateral_transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO311485.Results.at_least_one_over_pi {f : Polynomial ℤ} (hf : Irreducible f) (hd : 2 ≤ f.natDegree) :
+  Transcendental ↥MO311485.PiField ↑(MO311485.S f) ∨ Transcendental (↥MO311485.PiField) (MO311485.backward f)
+'MO311485.Results.at_least_one_over_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO311485.Results.at_least_one_orientation {f : Polynomial ℤ} (hf : Irreducible f) (hd : 2 ≤ f.natDegree) :
+  Transcendental ℚ (∑' (n : ℕ), 1 / ↑(Polynomial.eval (↑n + 1) f)) ∨
+    Transcendental ℚ (∑' (n : ℕ), 1 / ↑(Polynomial.eval (-(↑n + 1)) f))
+'MO311485.Results.at_least_one_orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO311485.Results.reflected_over_pi {f : Polynomial ℤ} (hf : Irreducible f) (hd : 2 ≤ f.natDegree) (a : ℤ)
+  (ha : ∀ (m : ℤ), Polynomial.eval (a - m) f = Polynomial.eval m f) : Transcendental ↥MO311485.PiField ↑(MO311485.S f)
+'MO311485.Results.reflected_over_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO311485.Results.reflected {f : Polynomial ℤ} (hf : Irreducible f) (hd : 2 ≤ f.natDegree) (a : ℤ)
+  (ha : ∀ (m : ℤ), Polynomial.eval (a - m) f = Polynomial.eval m f) :
+  Irrational (∑' (n : ℕ), 1 / ↑(Polynomial.eval (↑n + 1) f))
+'MO311485.Results.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO311485.Results.monic_quadratic {f : Polynomial ℤ} (hf : Irreducible f) (hd : f.natDegree = 2) (hm : f.Monic) :
+  Transcendental ↥MO311485.PiField ↑(MO311485.S f)
+'MO311485.Results.monic_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO311485.Results.integral_root_sum {f : Polynomial ℤ} (hf : Irreducible f) (hd : f.natDegree = 2)
+  (hb : f.coeff 2 ∣ f.coeff 1) : Transcendental ↥MO311485.PiField ↑(MO311485.S f)
+'MO311485.Results.integral_root_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO311485.Results.even_polynomial (g : Polynomial ℤ) (hf : Irreducible (g.comp (Polynomial.X ^ 2)))
+  (hd : 2 ≤ (g.comp (Polynomial.X ^ 2)).natDegree) :
+  Transcendental ↥MO311485.PiField ↑(MO311485.S (g.comp (Polynomial.X ^ 2)))
+'MO311485.Results.even_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO311485.Results.exact_count (N : ℕ) : (MO311485.good N).card = N - N.sqrt
+'MO311485.Results.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO311485.Results.density_one : Filter.Tendsto (fun N => ↑(MO311485.good N).card / ↑N) Filter.atTop (nhds 1)
+'MO311485.Results.density_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO311485.Results.distinct_square_classes {ι : Type} (d : ι → ℤ) (hn : ∀ (i : ι), ¬IsSquare (d i))
+  (hd : ∀ (i j : ι), i ≠ j → ¬IsSquare (d i * d j)) :
+  AlgebraicIndependent ↥MO311485.PiField fun i => ↑(MO311485.S (MO311485.quad (d i)))
+'MO311485.Results.distinct_square_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO311485.Results.squarefree_family : AlgebraicIndependent ↥MO311485.PiField fun k => ↑(MO311485.S (MO311485.quad ↑↑k))
+'MO311485.Results.squarefree_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO311485.Results.prime_family : AlgebraicIndependent ↥MO311485.PiField fun p => ↑(MO311485.S (MO311485.quad ↑↑p))
+'MO311485.Results.prime_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO311485.Results.square_class_criterion {ι : Type} (d : ι → ℤ) (hn : ∀ (i : ι), ¬IsSquare (d i)) :
+  (AlgebraicIndependent ↥MO311485.PiField fun i => ↑(MO311485.S (MO311485.quad (d i)))) ↔
+    ∀ (i j : ι), i ≠ j → ¬IsSquare (d i * d j)
+'MO311485.Results.square_class_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO311485.Results.primes_and_pi :
+  AlgebraicIndependent ℚ (Sum.elim (fun p => ↑(MO311485.S (MO311485.quad ↑↑p))) fun x => ↑Real.pi)
+'MO311485.Results.primes_and_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO311485.Results.has_bilateral_sum {f : Polynomial ℤ} (hf : Irreducible f) (hd : 2 ≤ f.natDegree) :
+  HasSum (fun n => 1 / ↑(Polynomial.eval n f)) (MO311485.bilateral f)
+'MO311485.Results.has_bilateral_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO311485.Results.integer_sum {f : Polynomial ℤ} (hf : Irreducible f) (hd : 2 ≤ f.natDegree) :
+  Transcendental (↥MO311485.PiField) (∑' (n : ℤ), 1 / ↑(Polynomial.eval n f))
+'MO311485.Results.integer_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO311485.Results.bilateral_discriminants {ι : Type} (p : ι → Polynomial ℤ) (hf : ∀ (i : ι), Irreducible (p i))
+  (hd : ∀ (i : ι), (p i).natDegree = 2) :
+  (AlgebraicIndependent ↥MO311485.PiField fun i => MO311485.bilateral (p i)) ↔
+    ∀ (i j : ι), i ≠ j → ¬IsSquare (MO311485.delta (p i) * MO311485.delta (p j))
+'MO311485.Results.bilateral_discriminants' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO311485.Results.positive_discriminants {ι : Type} (p : ι → Polynomial ℤ) (hf : ∀ (i : ι), Irreducible (p i))
+  (hd : ∀ (i : ι), (p i).natDegree = 2) (hb : ∀ (i : ι), (p i).coeff 2 ∣ (p i).coeff 1) :
+  (AlgebraicIndependent ↥MO311485.PiField fun i => ↑(MO311485.S (p i))) ↔
+    ∀ (i j : ι), i ≠ j → ¬IsSquare (MO311485.delta (p i) * MO311485.delta (p j))
+'MO311485.Results.positive_discriminants' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO311485.Results.simultaneous_orientations {ι : Type} (p : ι → Polynomial ℤ) (hf : ∀ (i : ι), Irreducible (p i))
+  (hd : ∀ (i : ι), (p i).natDegree = 2)
+  (hdist : ∀ (i j : ι), i ≠ j → ¬IsSquare (MO311485.delta (p i) * MO311485.delta (p j))) :
+  ∃ c, AlgebraicIndependent ℚ (Sum.elim (fun i => MO311485.side (p i) (c i)) fun x => ↑Real.pi)
+'MO311485.Results.simultaneous_orientations' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO311485.Results.bilateral_prime_degrees {ι : Type} (p : ι → Polynomial ℤ) (hf : ∀ (i : ι), Irreducible (p i))
+  (hp : ∀ (i : ι), Nat.Prime (p i).natDegree) (hinj : Function.Injective fun i => (p i).natDegree) :
+  AlgebraicIndependent ↥MO311485.PiField fun i => MO311485.bilateral (p i)
+'MO311485.Results.bilateral_prime_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO311485.Results.prime_degree_orientations {ι : Type} (p : ι → Polynomial ℤ) (hf : ∀ (i : ι), Irreducible (p i))
+  (hp : ∀ (i : ι), Nat.Prime (p i).natDegree) (hinj : Function.Injective fun i => (p i).natDegree) :
+  ∃ c, AlgebraicIndependent ℚ (Sum.elim (fun i => MO311485.side (p i) (c i)) fun x => ↑Real.pi)
+'MO311485.Results.prime_degree_orientations' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO311485.Results.even_prime_family {ι : Type} (g : ι → Polynomial ℤ)
+  (hf : ∀ (i : ι), Irreducible ((g i).comp (Polynomial.X ^ 2))) (hp : ∀ (i : ι), Nat.Prime (g i).natDegree)
+  (hinj : Function.Injective fun i => (g i).natDegree) :
+  AlgebraicIndependent ↥MO311485.PiField fun i => ↑(MO311485.S ((g i).comp (Polynomial.X ^ 2)))
+'MO311485.Results.even_prime_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO311485.Results.signed_array :
+  AlgebraicIndependent ↥MO311485.PiField fun i =>
+    ↑(∑' (k : ℕ), 1 / ↑((↑k + 1) ^ (2 * ↑i.1) - if i.2.2 = true then ↑↑i.2.1 else -↑↑i.2.1))
+'MO311485.Results.signed_array' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO311485.Results.signed_array_and_pi :
+  AlgebraicIndependent ℚ (Sum.elim (fun i => ↑(MO311485.S (MO311485.Radical.polynomial i))) fun x => ↑Real.pi)
+'MO311485.Results.signed_array_and_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO311485.Results.five_numbers :
+  AlgebraicIndependent ℚ
+    (Sum.elim
+      (fun i =>
+        ↑(MO311485.S
+            (if i = 0 then Polynomial.X ^ 4 - Polynomial.C 2
+            else
+              if i = 1 then Polynomial.X ^ 4 + Polynomial.C 2
+              else if i = 2 then Polynomial.X ^ 4 - Polynomial.C 6 else Polynomial.X ^ 12 - Polynomial.C 2)))
+      fun x => ↑Real.pi)
+'MO311485.Results.five_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO311485.exact_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO311485.reflection_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO311485.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO311485.two_or_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO311485.arbitrarily_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO311485.Radical.signed_squarefree_array' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Audit [72.8s]
+PASS 39 declarations passed the three-axiom audit.
+
+[2] Lean --run replay/ReplayLocal.lean on the generated build directory
+Compiler-only auxiliary, excluded by Lean.Replay: _private.MO311485.0.MO311485.Cartwright.P._unsafe_rec
+MO311485: 110 constants
+Quadratic: 16 constants
+Poles: 19 constants
+Twist: 24 constants
+Regular: 7 constants
+Bilateral: 22 constants
+Consequences: 18 constants
+Classes: 18 constants
+Converse: 12 constants
+Discriminant: 16 constants
+Orientations: 7 constants
+Relative: 3 constants
+DegreeTowers: 12 constants
+Radicals: 40 constants
+Signs: 9 constants
+SignedArray: 31 constants
+Results: 32 constants
+PASS Lean.Replay: 396 application constants across 17 modules.

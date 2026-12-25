@@ -1,0 +1,473 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[left=28mm,right=28mm,top=28mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{102A40}
+\definecolor{teal}{HTML}{006F6C}
+\definecolor{slate}{HTML}{445F70}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,
+pdftitle={Transcendence of reciprocal polynomial sums},
+pdfauthor={xiaopengu114-lang with OpenAI Codex}]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.7pt plus 1pt minus 1pt}
+\renewcommand{\baselinestretch}{1.04}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\B}{\mathcal B}
+\newcommand{\td}{\operatorname{trdeg}}
+\newcommand{\labelhead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\pdfbookmark[1]{#2}{sec#1}%
+{\sffamily\bfseries\color{ink}\fontsize{17.28}{22}\selectfont
+\textcolor{teal}{#1}\quad #2\par}\vspace{4pt}}
+\newcommand{\smallhead}[1]{\par\vspace{4pt}{\large\sffamily\bfseries\color{ink}#1\par}\nobreak}
+\newcommand{\conclusion}[1]{\par\medskip\noindent\begingroup
+\setlength{\fboxsep}{9pt}\colorbox{teal!7}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup}
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{The results}{main}
+{\sffamily\bfseries\fontsize{24.88}{29}\selectfont
+Transcendence of reciprocal\\[2pt]polynomial sums\par}
+{\sffamily\large\color{teal}Reflection, square classes and a choice of signs\par}
+{\small\sffamily\color{slate}xiaopengu114-lang with OpenAI Codex\quad / \quad December 2026\par}
+\vspace{6pt}
+Let $f\in\Z[X]$ be irreducible of degree at least two. MathOverflow
+\href{https://mathoverflow.net/questions/311485}{311485} asks whether the positive
+tail $S_+(f)$ is always irrational. Write
+\[
+ S_\pm(f)=\sum_{n=1}^\infty\frac{1}{f(\pm n)},\qquad
+ \B(f)=\sum_{n\in\Z}\frac{1}{f(n)},\qquad K=\Q(\pi)\subset\C .
+\]
+There are no rational roots, and all three sums converge absolutely. Throughout,
+independence of an indexed family means algebraic independence, tested on
+every finite subfamily with distinct indices.
+
+\conclusion{\labelhead{Theorem 1} The bilateral value $\B(f)$ is transcendental
+over $K$. At least one of $S_+(f),S_-(f)$ is transcendental over $K$. If an
+integer $a$ satisfies $f(a-m)=f(m)$ for every integer $m$, then $S_+(f)$
+itself is transcendental over $K$.}
+
+The reflection hypothesis includes all monic irreducible quadratics and all
+irreducible polynomials $g(X^2)$ of degree at least two. It permits half-integral
+centres of symmetry, as in $X^2+X+1$.
+
+\labelhead{Theorem 2} Put $S_d=S_+(X^2-d)$ for a nonsquare integer $d$ of
+either sign. For any indexed family of such parameters,
+\[
+ (S_{d_j})_j\text{ is independent over }K
+ \quad\Longleftrightarrow\quad
+ d_jd_k\text{ is not a square whenever } j\ne k .
+\]
+In particular, $\pi$ together with all $S_p$ for primes $p$ is independent over $\Q$.
+
+\labelhead{Theorem 3} For any family of irreducible quadratics $f_j$,
+the same test with the discriminants $\Delta_j$ classifies independence of
+$(\B(f_j))_j$. It also classifies $(S_+(f_j))_j$ when all root sums are integers.
+For distinct discriminant square classes one can always select one sign per
+polynomial so that the selected tails and $\pi$ are jointly independent over $\Q$.
+
+\labelhead{Theorem 4} The entire family of numbers
+\[
+ \pi,\qquad
+ \left(\sum_{k=1}^{\infty}\frac{1}{k^{2m}-\varepsilon p}\right)_{
+ m\ge1,\ p>1\ \text{squarefree},\ \varepsilon\in\{1,-1\}}
+\]
+is algebraically independent over $\Q$, with all indices and both signs taken
+simultaneously.
+
+\smallhead{Scope}
+The general positive-tail question stays open here. For $X^3-2$, for example,
+Theorem 1 does not determine the positive sign. Sections 2 and 9 describe the
+two inputs from OpenAI's Lean proofs and how they were checked.
+\newpage
+
+\fontsize{12}{15.5}\selectfont
+\setlength{\parskip}{6.5pt plus 1pt minus 1pt}
+\sect{2}{From series to exponentials}
+Let $Z$ be the set of roots of $f$ in $\C$, $w_z=1/f'(z)$ and $L$ the
+algebraic closure of $K$ inside $\C$. Gauss's lemma and characteristic zero
+give separability. In particular each $w_z$ is nonzero and algebraic over $\Q$.
+Partial fractions and comparison at infinity give
+\[
+ \frac{1}{f(X)}=\sum_{z\in Z}\frac{w_z}{X-z},\qquad
+ \sum_{z\in Z}w_z=0 .
+\]
+Subtracting $1/n$ inside each kernel produces a series with terms
+$O_z(n^{-2})$. Thus the following is an identity of convergent sums,
+\[
+ S_+(f)=\sum_{z\in Z}w_z\sum_{n=1}^{\infty}
+           \left(\frac{1}{n-z}-\frac1n\right).
+ \tag{1}
+\]
+Pair $n$ and $-n$ and include the term at zero. The partial fraction
+expansion of the cotangent yields
+\[
+ \B(f)=S_+(f)+S_-(f)+\frac1{f(0)}
+   =\sum_{z\in Z}G_z,\qquad G_z=-\pi w_z\cot(\pi z).
+ \tag{2}
+\]
+Put $\tau=2\pi i$ and $E(z)=\exp(\tau z)$. Since $E(z)=1$ precisely on
+$\Z$, each denominator below is nonzero at the original root,
+\[
+ \cot(\pi z)=\frac{E(z)+1}{i(1-E(z))},
+ \qquad (1-E(z))G_z=-\frac{\pi w_z}{i}(E(z)+1).
+ \tag{3}
+\]
+
+\smallhead{The two inputs}
+\labelhead{Schanuel} If $u_1,\ldots,u_m$ are linearly independent over
+$\Q$, the field generated over $\Q$ by these numbers and their exponentials
+has transcendence degree at least $m$. We give a direct two-variable
+application on page 4.
+
+\labelhead{Discrepancy theorem} For every additive map $h:\C\to\C$ there
+exists a $\Q$-derivation $\delta:\C\to\C$ satisfying
+\[
+ \delta(u)-\frac{\delta(\exp u)}{\exp u}=h(u)
+ \qquad (u\in\C). \tag{4}
+\]
+These derivations obey the product rule. No continuity is assumed.
+For a $\Q$-linear $\ell:\C\to\Q$ with $\ell(\tau)=0$, take $h=-\ell$.
+At $u=\tau$, (4) gives $\delta(\tau)=0$. Hence $\delta$ kills $\pi$ and
+all of $L$, since it kills elements algebraic over its constants by
+differentiating a separable minimal polynomial. For algebraic $z$, (4) gives
+\[
+ \delta(E(z))=\ell(\tau z)\,E(z). \tag{5}
+\]
+\newpage
+
+\sect{3}{Why the poles cannot cancel}
+Fix $\alpha\in Z$. The numbers $\tau$ and $\tau\alpha$ are linearly independent
+over $\Q$. Extend a linear functional from their span, prescribing
+$\ell(\tau)=0$ and $\ell(\tau\alpha)=1$. Use (5) and write $r_z=\ell(\tau z)$.
+
+\smallhead{A specialization on a subring}
+Let $V_q=\{v\in\C:\delta v=qv\}$ for $q\in\Q$. Distinct eigenspaces have
+direct sum, and the product rule gives $V_qV_s\subset V_{q+s}$. Hence their
+finite sums form a subring $A$ of $\C$ containing $L$ and all $E(z)$.
+On $A$ there is a well-defined ring homomorphism
+\[
+ T\left(\sum_q v_q\right)=\sum_q v_q\exp(-q\tau\alpha),\qquad v_q\in V_q .
+\]
+It fixes $L$ and sends $E(z)$ to $E(z-r_z\alpha)$. In particular
+$T(1-E(\alpha))=0$. This map need not be injective.
+
+Call $x\in\C$ regular if $x=a/b$ with $a,b\in A$ and $T(b)\ne0$.
+Regular values form a subring containing $L$. If $u,ux\in A$ and $T(u)=0$,
+regularity forces $T(ux)=0$, by applying $T$ to $b(ux)=ua$.
+
+\smallhead{Coincident poles give identical summands}
+By (3), $G_z$ is regular unless $E(z-r_z\alpha)=1$. In that exceptional
+case $z=r\alpha+n$ with $r=r_z\in\Q$ and $n\in\Z$. We have $r\ne0$ since
+$z\notin\Q$. Irreducibility gives $f(X)\mid f(rX+n)$ over $\Q$,
+so $g(X)=rX+n$ permutes $Z$. If $r\ne1$, the rational fixed point
+$c=n/(1-r)$ lies outside $Z$. Multiplying $g(v)-c=r(v-c)$ over $v\in Z$
+shows $r^{\deg f}=1$. Consequently $r=\pm1$ in all cases.
+
+Now $f(g(X))=r^{\deg f}f(X)=f(X)$. Differentiation yields $w_z=rw_\alpha$.
+Periodicity and oddness give $\cot(\pi z)=r\cot(\pi\alpha)$, so
+$G_z=G_\alpha$. Let $m$ count these exceptional roots, including $\alpha$.
+For $u=1-E(\alpha)$, equation (3) gives
+\[
+ T(u\,mG_\alpha)=-2m\pi w_\alpha/i\ne0.
+\]
+Thus $mG_\alpha$ is not regular. Adding the regular terms cannot put
+$\B(f)$ in $L$. This proves the bilateral assertion of Theorem 1.
+
+By (2) at least one tail lies outside $L$. Under reflection,
+$f(-n)=f(a+n)$, so $S_-(f)-S_+(f)$ is a finite rational correction, also
+when $a<0$. The positive tail then lies outside $L$ as well. \hfill$\square$
+\newpage
+
+\sect{4}{The exact square-class criterion}
+For $d\in\Z$ nonsquare choose $x\in\C$ with $x^2=d$. In particular $x\ne0$ and
+$x\notin\Q$. The two roots are $x,-x$ and (2) gives
+\[
+ R(d):=1-2dS_d=\pi x\cot(\pi x),\qquad
+ E(x)=1-\frac{2}{1+i\cot(\pi x)}. \tag{6}
+\]
+Thus $S_d$ and $E(x)$ generate the same field over $L$. Both formulas are
+valid also for negative $d$.
+
+\labelhead{A single parameter} Apply Schanuel to $\tau,\tau x$.
+If $E(x)$ were algebraic over $K$, the two inputs and the two exponentials
+$1,E(x)$ would all lie in $L$, a field of transcendence degree at most one
+over $\Q$. Schanuel gives at least two. By (6), $S_d$ is transcendental
+over $K$. Exactly $N-\lfloor\sqrt N\rfloor$ positive integers $d\le N$ have
+both $X^2-d$ irreducible and $S_d$ transcendental over $K$. These are precisely
+the nonsquares, and their natural density is one.
+
+\smallhead{Separating a finite set of square roots}
+Suppose $x_j^2=d_j$ and no product of two distinctly indexed parameters
+is a square. Fix $j$ and a finite set $J$ of other indices. There is a
+$\Q$-linear form $b$ on $\overline{\Q}$ with
+\[
+ b(1)=0,\qquad b(x_j)=1,\qquad b(x_k)=0\quad(k\in J).
+\]
+Start with the first two prescriptions and add one $k$ at a time.
+Since $x_jx_k$ is a root of an irreducible quadratic, some automorphism
+$\sigma$ of $\overline{\Q}$ negates it. Each $x_l$ goes to $\pm x_l$.
+If $\sigma x_j=e x_j$, then $\sigma x_k=-e x_k$. Replacing $b$ by
+$(b+e\,b\circ\sigma)/2$ kills $x_k$ and preserves all earlier conditions.
+
+Extend $b$ to $\C$ and put $\ell(u)=b(u/\tau)$ in (5). The derivation kills
+$K$ and all $E(x_k)$ for $k\in J$, and sends $E(x_j)$ to itself. By (6) it
+kills $S_{d_k}$ and moves $S_{d_j}$. The latter is therefore transcendental
+over the field generated by the former over $K$. This proves independence.
+
+\smallhead{The converse}
+If $de=c^2$, take $x^2=d$ and $y=c/x$. Then $y^2=e$, $dy=cx$ and
+$E(y)^d=E(x)^c$. Thus $E(y)$ is algebraic over $K(S_d)$ by (6), taking
+an inverse first if $d<0$. So is $S_e$. This proves Theorem 2. To adjoin
+$\pi$ over $\Q$, take $h(u)=u$ in (4). Then $\delta(\tau)=\tau\ne0$, proving
+that $\pi$ is transcendental. The tower property applies. \hfill$\square$
+\newpage
+
+\sect{5}{Quadratics and a choice of signs}
+\smallhead{Replacing each entry by an interalgebraic one}
+Two numbers are interalgebraic over $K$ if each is algebraic over the
+extension of $K$ by the other. If $u$ is transcendental over $K$ and
+algebraic over $K(v)$, then $v$ is algebraic over $K(u)$ by exchange.
+Replacing every entry of an indexed family by an interalgebraic entry
+preserves independence. Indeed, the algebraic closures of the fields
+generated by any subfamily coincide before and after replacement, so the
+test of one entry against the others is unchanged.
+
+For an irreducible $f=AX^2+BX+C$ let $\Delta=B^2-4AC$. At either root
+$z$ we have
+\[
+ (2Az+B)^2=\Delta,\qquad E(z)^{2A}=E(2Az+B).
+\]
+The discriminant is a nonsquare, since otherwise $z$ is rational.
+Apply (6) to the root $2Az+B$ of $X^2-\Delta$. It follows that $E(z)$
+is algebraic over $K(S_\Delta)$, also when $A<0$. By (2) and (3) the same
+holds for $\B(f)$. Theorem 1 and exchange make $\B(f)$ interalgebraic
+with $S_\Delta$. If $A\mid B$, reflection holds with $a=-B/A$. Then
+$\B(f)-2S_+(f)$ is rational. The two criteria of Theorem 3 follow.
+
+\smallhead{Choosing the signs simultaneously}
+Consider any independent bilateral family $(\B(f_j))_j$ over $K$, without
+a degree restriction beyond $\deg f_j\ge2$. In a finite selection of
+coordinates, replace one bilateral entry at a time. If the current tuple
+is independent, the entry to be replaced is transcendental over the field
+generated by all the other current entries over $K$. At least one sign
+retains that property by (2), since the sum of two elements algebraic over
+a field is algebraic. Making that replacement preserves independence.
+
+For an arbitrary index set $J$, the product $\{+,-\}^J$ is compact. On any
+finite set of indices the sign assignments giving an independent subfamily
+form a closed cylinder. Finitely many such conditions can be met by solving
+their union, by the preceding argument. Compactness supplies one assignment
+meeting every condition. Adjoining $\pi$ as on page 4 finishes the proof.
+\hfill$\square$
+
+\conclusion{\labelhead{Example} $S_2$ and $S_3$ are independent over $K$.
+Both $S_2$ and $S_8$ are transcendental over $K$, but doubling the angle
+in (6) gives $R(2)R(8)=R(2)^2-2\pi^2$. This is an explicit dependence
+because $2\cdot8=4^2$.}
+\newpage
+
+\sect{6}{Passing to higher degrees}
+The proof of Theorem 1 has a relative form. Suppose some bilateral values
+have already been selected. Let $Z_0$ be the union of their root sets,
+and let $f$ be the next polynomial. It is enough to find one root $\alpha$
+of $f$ and a $\Q$-linear form $b:\C\to\Q$ satisfying
+\[
+ b(1)=0,\qquad b(z)=0\ (z\in Z_0),\qquad b(\alpha)=1. \tag{7}
+\]
+Indeed, put $\ell(u)=b(u/\tau)$ in (5). The derivation kills all the earlier
+values by (3). The pole argument on page 3 shows that $\delta(\B(f))\ne0$,
+because every element killed by $\delta$ is regular. Thus $\B(f)$ is
+transcendental over the field generated by the previous values over $K$.
+
+It suffices to establish (7) on each finite subfamily, removing an index of
+largest level and using induction on the remaining set. A level is simply a
+natural number assigned to each index, such as its degree. Equal levels are
+allowed if the selected root can be separated from the other entries at the
+same level.
+
+\smallhead{Two consequences for prime degrees}
+\labelhead{Proposition} Irreducible polynomials of pairwise distinct prime
+degrees have independent bilateral values over $K$, and admit a simultaneous
+choice of independent tails as in Section 5. If $g_j$ have pairwise distinct
+prime degrees and all $f_j(X)=g_j(X^2)$ are irreducible, their \emph{positive}
+tails are independent over $K$.
+
+For the first claim let $q$ be the largest degree in a finite collection.
+Adjoin the roots of all smaller polynomials successively to $\Q$. Each
+extension has degree below $q$, so the resulting field has degree prime
+to $q$. No root of an irreducible degree-$q$ polynomial belongs to it by
+the tower law. A linear functional vanishing on that field can therefore
+be given value one on a chosen new root. This proves (7).
+
+For the second claim let $q$ be the largest degree of a $g_j$. To include
+an earlier root $z$, first adjoin $z^2$, then $z$. The first step has degree
+at most $\deg g_j<q$, the second at most $2<q$ whenever an earlier index
+exists. The new roots have degree $2q$ and lie outside this field. Use
+(7) again, then apply reflection and the rational correction. \hfill$\square$
+
+\smallhead{What changes for all even exponents}
+Even when the earlier roots generate a field containing a new root, (7)
+only asks for separation from their rational linear span. For Theorem 4 we
+construct the linear form directly, using rotations of algebraic radicals.
+\newpage
+
+\sect{7}{Separating radicals by rotations}
+Write $f_{n,p,e}=X^{2n}-ep$ for $n\ge1$, squarefree $p>1$ and $e=\pm1$.
+Each polynomial is Eisenstein at any prime dividing $p$. For $n=1$ use
+the square-class argument on page 4. Distinct signed squarefree integers
+have nonsquare product. For $n>1$, choose a target of maximal $n$ in a finite
+family and put $a=p^{1/(2n)}>0$. We distinguish $a$ from $1$ and from every
+root of every other pair of exponent and radicand.
+
+\smallhead{A multiplier of exact order}
+Let $\kappa$ be complex conjugation on $\overline{\Q}\subset\C$. For an
+automorphism $\sigma$ over $\Q$ define
+\[
+ \Omega_\sigma=\sigma^{-1}\kappa\sigma\kappa .
+\]
+It fixes every root of unity, since $\kappa$ inverts them. It also fixes
+each square root of a rational number, since the two automorphisms act
+on such a root by signs. If $x^{2m}$ is a nonzero integer, then
+$\Omega_\sigma(x)=v_x x$ with $v_x^m=1$. In particular every multiplier
+is fixed by every $\Omega_\rho$.
+
+Let $c$ be any nonzero real root of an irreducible $X^{2n}-d$.
+Choose a primitive $2n$-th root of unity $\zeta$. Irreducibility gives
+$\sigma c=\zeta c$ for some $\sigma$. Writing $\Omega_\sigma(c)=u c$ and
+applying $\sigma$ yields
+\[
+ (\sigma u)\zeta c=\kappa(\zeta c)=\zeta^{-1}c,
+ \qquad \sigma u=\zeta^{-2}.
+\]
+Hence $u$ has exact order $n$. Taking $c=a$ distinguishes its multiplier
+from those of $1$ and all roots of smaller even exponent.
+
+\smallhead{The same exponent with a different radicand}
+Let $x^{2n}=\pm q$ for squarefree $q>1$, $q\ne p$, and let $b=q^{1/(2n)}>0$.
+Some prime $\ell$ divides exactly one of $p,q$. Interchanging $p,q$ and
+$a,b$ if necessary, suppose $\ell\mid p$ and $\ell\nmid q$. The number
+$c=a b^{2n-1}$ is a real root of
+\[
+ X^{2n}-p q^{2n-1},
+\]
+which is Eisenstein at $\ell$. Choose $\sigma$ as above for this $c$.
+If $a,b$ had the same multiplier $v$, then $c$ would have multiplier
+$v^{2n}=1$, contrary to its exact order $n>1$. Thus the two real radicals
+have different multipliers. Returning to the original labels, $b/x$ is a
+root of unity, so $b$ and $x$ have the same multiplier. This separates
+$a$ and $x$. A different $\sigma$ may be used for each competing root.
+
+The commutators alone leave one issue. The roots for the two signs with
+the same $n,p$ differ by roots of unity, so their multipliers coincide.
+The final step of the proof treats exactly this case.
+\newpage
+
+\sect{8}{Combining all exponents, radicands and signs}
+\smallhead{A linear map that kills the competing roots}
+Take the finite list consisting of $1$ and all competing roots from
+page 7, omitting the opposite sign at the target pair. For each entry
+$x$ choose an automorphism as on that page, so the multipliers $u$ of
+$a$ and $v$ of $x$ differ. Use the $\Q$-linear map
+\[
+ D_x(y)=\Omega_\sigma(y)-v y .
+\]
+This map kills $x$ and sends $a$ to $(u-v)a$. On any radical under
+consideration it acts by a scalar fixed by all the commutators. It
+commutes with multiplication by every common fixed scalar. Consequently
+a composition $T$ of these maps, one for every entry of the list, kills
+the entire list and satisfies $T(a)\ne0$. No commutativity assumption
+on the automorphisms is needed.
+
+\smallhead{Separating the two signs}
+Choose $y=a$ if the target has $e=1$. For $e=-1$ take $y=\eta a$ with
+$\eta^{2n}=-1$. In either case $y$ is a target root and $T(y)\ne0$.
+Set $F(t)=T(t)/T(y)$. Since $\gcd(2n+1,4n)=1$, the automorphism of the
+$4n$-th cyclotomic field given by raising roots of unity to the power
+$2n+1$ extends to an automorphism $\rho$ of $\overline{\Q}$. In particular
+$\rho(\xi)=-\xi$ whenever $\xi^{2n}=-1$.
+
+Define the rational linear map $G=F+\rho\circ F$. It still kills the
+list, and $G(y)=2$. If $x$ is any root for the opposite sign at the same
+pair, write $\xi=x/y$. Then $\xi^{2n}=-1$, so
+\[
+ T(x)=\xi T(y),\qquad G(x)=\xi+\rho(\xi)=0 .
+\]
+Compose with a $\Q$-linear form on $\overline{\Q}$ taking $2$ to $1$,
+and extend the composite to $\C$. This gives exactly (7) for $y$. The
+induction of Section 6 proves independence of all the bilateral values.
+The polynomials are even, so $\B(f)=2S_+(f)+1/f(0)$. This transfers
+independence to the positive tails. Adjoin $\pi$ as in Section 4 to obtain
+Theorem 4. \hfill$\square$
+
+\conclusion{\labelhead{A finite example} The five numbers below are
+algebraically independent over $\Q$.
+\[
+ \pi,\quad\sum_{k\ge1}\frac1{k^4-2},\quad
+ \sum_{k\ge1}\frac1{k^4+2},\quad
+ \sum_{k\ge1}\frac1{k^4-6},\quad
+ \sum_{k\ge1}\frac1{k^{12}-2}.
+\]
+The two radicands $2$ and $6$ share a prime factor. The proof allows this, as
+well as opposite signs and the composite half-exponent $12/2=6$.}
+\newpage
+
+\sect{9}{Scope, references and formal verification}
+\smallhead{What remains open here}
+Equation (1) retains one-sided kernels. Passing to (2) removes information
+about the difference of the two tails. Reflection restores it up to a
+rational number. Without reflection, a positive-tail result does not follow
+from (2) alone. In particular, no universal answer to
+\href{https://lefttosolve.com/p/mo-311485}{Left to Solve MO-311485} or to the
+coprime-shifts variant is claimed.
+
+\smallhead{Relation to earlier work}
+Kh. Hessami Pilehrood and T. Hessami Pilehrood,
+\href{https://www.impan.pl/shop/en/publication/transaction/download/product/82442}{\emph{Infinite
+sums as linear combinations of polygamma functions}}, Acta Arithmetica
+130 (2007), pp.~231 to 254, Section 5, derive dichotomies under Schanuel's
+conjecture. Their (S1) concerns reflected one-sided sums and (S4) includes
+bilateral sums. In the present irreducible case the pole argument rules out
+cancellation and works over $\Q(\pi)$. The family results also address
+algebraic independence. This note makes no claim of priority.
+
+\smallhead{The inputs and their verification}
+The
+\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean}{Lean
+solution library} from OpenAI supplies both inputs on page 2. We use
+revision \texttt{0a7d702ba75d}. It includes
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Schanuel.lean}{\texttt{schanuel}}
+and
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Schanuel/Discrepancy.lean}{\texttt{exists\_derivation\_discrepancy\_eq}}.
+The direct application to $S_d$ uses the former. The relative and family
+proofs use the latter.
+
+The local check used Lean 4.34.1, Mathlib revision \texttt{d13f23b7}, and
+the two public proof-term exports on
+\href{https://math.mit.edu/~drew/schanuel/}{Andrew Sutherland's verification
+page at MIT}. The replay script checks decompressed file digests, reuses
+compiled Mathlib and submits the missing declarations to the Lean kernel
+in batches. It changes the two imports in a build copy of
+\texttt{ProofInputs.lean}. The statements and applications in
+\texttt{Results.lean} are unchanged. A full source rebuild of the upstream
+library is outside this local check.
+
+\smallhead{Reading the formalization}
+The main statements in \texttt{Results.lean} are grouped below.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\textcolor{teal}{\sffamily Theorem 1} & \texttt{integer\_sum}, \texttt{reflected\_over\_pi}\\
+\textcolor{teal}{\sffamily Theorem 2} & \texttt{square\_class\_criterion}\\
+\textcolor{teal}{\sffamily Theorem 3} & \texttt{bilateral\_discriminants}, \texttt{positive\_discriminants}\\
+\textcolor{teal}{\sffamily Theorem 4} & \texttt{signed\_array}, \texttt{signed\_array\_and\_pi}
+\end{tabular}
+\end{center}
+The axioms listed by \texttt{Audit.lean} are
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The \href{https://github.com/xiaopengu114-lang/math-research/tree/main/proofs/mo-311485/v2}{source package}
+contains a Chinese guide, the replay scripts and a verification record.
+\end{document}
+
