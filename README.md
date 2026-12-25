@@ -62,6 +62,7 @@
 | 题目 | 结论与范围 | 证明、笔记与复核 |
 | --- | --- | --- |
 | **匹配张量的横截切分秩预算** | 三对单位权重、只允许三种切分时，最小公共秩指数为 2。**Hexagon v1 已公开**，部分结论经 Lean 条件核验。文稿主要由 AI 生成，投稿时尚未人工核查。 | [预印本 2612.07775](https://hexagonmath.org/2612.07775) · [论文与源码](proofs/matching-cuts/) · [Lean 与数值复核](proofs/matching-cuts/verification/) |
+| **MO 420694 · 无理旋转的二进区间占用纪录** | **GitHub 预印本 v1**。研究增长界、纪录与频率，计算首个六重区间。原题由他人验收，五点反例与正弦无界性已有证明。稿件主要由 AI 生成，Lean 覆盖定性结论。加强结果待人工复核，优先权未定。 | [英文论文](proofs/mo-420694/paper/MO-420694-preprint.pdf) · [来源与源码](proofs/mo-420694/) · [Lean 与计算复核](proofs/mo-420694/verification/) · [数据](https://github.com/xiaopengu114-lang/math-research/releases/tag/mo-420694-v1) |
 
 ## 提交与题面修正
 
@@ -79,7 +80,6 @@
 | **MSE 3099983 · 5×5 平方和表** | [母题及 H1](https://lefttosolve.com/p/mse-3099983)仍开放，尚无可核验的 25/25 构造或完整否证。[上游 H2 的 Lean 文件](https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mse-3099983.R1.H2.lean)只验证有理解清分母可得整数解，不证明解存在。固定差值路线有阶段性排除，尚待独立复核，不代表排除了所有构造。 |
 | **MSE 3202090 · 素数幂差** | [母题](https://lefttosolve.com/p/mse-3202090)的书面证明与外部定理接合正在核验；未正式投稿。 |
 | **OEIS A002893 · 多项式不可约性** | [母题](https://lefttosolve.com/p/oeis-a002893)仍在研究，部分有限范围与无限族有结果，未获整题证明。 |
-| **MO 420694 · 二进区间命中数** | [既有计分目标](https://lefttosolve.com/p/mo-420694)已由他人验收；加强问题仍在整理，不计入本账号积分。 |
 
 ## 先行工作与归档
 

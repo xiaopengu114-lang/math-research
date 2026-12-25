@@ -1,0 +1,928 @@
+% Self-contained pdfLaTeX source. Bibliography and all mathematical tables are inline.
+% Check the proposed byline and the Methodology paragraph before public deposit.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[letterpaper,textwidth=6.03in,textheight=9in,top=1in,headheight=14pt,headsep=15pt]{geometry}
+\usepackage{xcolor}
+\definecolor{link}{RGB}{24,68,107}
+\usepackage[colorlinks=true,allcolors=link,bookmarksnumbered=true]{hyperref}
+\newcommand{\Contributor}{Zhihe Wang}
+\hypersetup{pdftitle={Dyadic occupancy records for irrational rotations},
+ pdfauthor={\Contributor},pdfsubject={Number theory and dynamics},
+ pdfkeywords={dyadic intervals, irrational rotation, shrinking targets, irrationality exponent}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ls}{\log^{*}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\PR}[2]{\href{https://github.com/lefttosolve2/open-math-agents/pull/#1}{#2, PR \##1}}
+\renewcommand{\refname}{References}
+\makeatletter
+\def\ps@paper{\let\@oddfoot\@empty\let\@evenfoot\@empty
+ \def\@oddhead{\normalfont\small\textsc{Dyadic occupancy records for irrational rotations}\hfil\thepage}
+ \let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{paper}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1em}
+\widowpenalty=9500
+\clubpenalty=9500
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Dyadic occupancy records\\[3pt] for irrational rotations\par}
+\vspace{8pt}
+{\large \Contributor\par}
+\end{center}
+\begin{abstract}
+The sequence $2^{-n}\sin^2 n$ can place arbitrarily many distinct values
+in one dyadic interval. We show that the maximum occupancy through bin
+$K$ is either $\ls K-1$ or $\ls K$, for every $K\ge3$. For rotations of
+finite irrationality exponent we obtain a joint law for prescribed
+multiplicities in several bins and rational translates. Outside a set
+of angles of Hausdorff dimension zero, the density of bins with at least
+$r+1$ hits determines the first bin with $r$ hits by rounding a logarithm,
+for all large $r$. This also holds for the radian sequence. For almost
+every rotation the next record is eventually given by a single return
+time. We determine the first fivefold and sixfold bins for both sine and
+cosine, using an integer certificate for the last computation.
+\end{abstract}
+
+\section{The question and the records}\label{intro}
+For $k\ge1$ an integer, put $I_k=[2^{-k-1},2^{-k}]$ and
+\[
+ X_k=\#\bigl(I_k\cap\{2^{-n}\sin^2 n:n\in\Z\}\bigr),\qquad
+ Y_k=\#\bigl(I_k\cap\{2^{-n}\cos^2 n:n\in\Z\}\bigr).
+\]
+Anthony \cite{mo} asked whether $X_k<5$ and, more generally, whether
+$X_k$ is bounded. Both questions had negative answers before this work.
+Aryan-Poonacha \cite{ap} gave a five-point witness at $k=823116029$.
+The proof of evstki \cite{ev} establishes unboundedness even with an
+arbitrary lower cutoff on the indices. Other explicit witnesses and
+formal proofs appear in \cite{more}. We ask how long one must wait
+for a given occupancy and how frequently it then occurs.
+
+For $Z=X,Y$ define
+\[
+ M_Z(K)=\max_{1\le k\le K} Z_k,\qquad
+ R^Z_r=\min\{k\ge1: Z_k\ge r\},\qquad R_r=R^X_r.
+\]
+Write $T_0=1$, $T_{j+1}=2^{T_j}$ and $\ls K=\min\{j:K\le T_j\}$.
+Thus $T_3=16$ and $T_4=65536$. All angles in $X,Y$ are in radians.
+
+\begin{theorem}\label{rad}
+For $K\ge3$,
+\begin{equation}\label{sand}
+                 \ls K-1\le M_X(K)\le\ls K .
+\end{equation}
+The same bounds hold for $M_Y(K)$ when $K\ge19$. Both extremes
+occur infinitely often for each sequence. For each fixed $L\ge1$,
+\begin{equation}\label{block}
+ \max_{1\le k\le K}\ \min_{0\le j<L}\min(X_{k+j},Y_{k+j})
+       =\frac{\ls K}{2L}+O_L(1).
+\end{equation}
+\end{theorem}
+
+A second result connects two different statistics. Write $p_r$ for
+the natural density of positive $k$ with $X_k\ge r$, and put
+$c_0=2(1-2^{-1/2})/\pi$. We prove
+\begin{equation}\label{maininv}
+ p_{r+1}\sim c_0\,2^{-R_r/2},\qquad
+ R_r=\left\lfloor 2\log_2(c_0/p_{r+1})+\tfrac12\right\rfloor
+ \quad\text{for all sufficiently large }r .
+\end{equation}
+The same density $p_r$ applies to $Y$. The record on the right of
+the asymptotic is the \emph{sine} record in both cases. Section~\ref{tail}
+explains this asymmetry. Section~\ref{generic} separates a metric
+result on exact recursion from the consequences of the sharper
+Diophantine input $\mu(\pi)=2$.
+
+Kim and Seo \cite{ks} study waiting times to a dyadic cell.
+Chaika and Constantine \cite[Theorem~1.1]{cc} count visits to shrinking
+balls with divergent total length. Here the total length is finite.
+We ask how many targets can contain a single orbit point.
+
+\paragraph{Methodology.}
+The contributor proposed the general research direction and requested
+the selection and further investigation of a problem from Left to Solve.
+OpenAI Codex (GPT-6) selected this problem, searched the literature and
+prior submissions, formulated the extensions, developed the arguments,
+generated and ran the computations and Lean proofs, and drafted the
+manuscript and references. The accompanying Lean 4 files cover qualitative
+unboundedness and simultaneous blocks. The quantitative arguments below
+have not been formalised. Sections~\ref{seeds} and~\ref{large} specify the finite
+checks, including an integer verification of the large computation.
+The numerical work used Python with exact fractions and GMP integers
+via gmpy2, with a separate MPFR computation of $\pi$. We make no priority claim for
+the extensions.
+
+\section{Combining several bins and translates}\label{general}
+
+Use the circle $\T=\R/\Z$ with normalised length $\lambda$, and write
+$\|x\|$ for distance to the nearest integer. Let $\alpha$ be irrational.
+For $b\in\Q/\Z$ define
+\[
+ N_k(b)=\#\{n\ge1:2^{-n}\sin^2\!\bigl(\pi(n\alpha+b)\bigr)
+                      \in(2^{-k-1},2^{-k}]\}.
+\]
+Here we count indices and use disjoint bins. For the original problem
+we justify the passage to distinct values, closed bins and integer
+indices in Section~\ref{radians}. Put
+\[
+ a_d=2^{-d/2},\quad
+ U_d=\{x\in\T:a_{d+1}<|\sin\pi x|\le a_d\},\quad
+ A_d=d\alpha+U_d,\quad F(x)=\sum_{d\ge0}\ind_{A_d}(x).
+\]
+A term in $N_k(b)$ has offset $d=k-n\in[0,k-1]$, and
+$N_k(b)=\sum_{0\le d<k}\ind_{A_d}(k\alpha+b)$.
+Write $\nu=\mu(\alpha)-1$, where $\mu$ is the supremum of $\tau$ for
+which $|\alpha-p/q|<q^{-\tau}$ infinitely often. If $\nu<\infty$,
+then for every $w>\nu$,
+\begin{equation}\label{dio}
+   \|h\alpha+b\|\gg_{\alpha,b,w} h^{-w}\qquad(h\ge1).
+\end{equation}
+Indeed, clearing the denominator of $b$ reduces this to the definition
+of $\mu$. Throughout, $\log$ without a subscript is natural.
+
+\begin{lemma}\label{net}
+Assume $\nu<\infty$ and let $w>\nu$. Every arc of length $0<\ell<1$
+is visited in any block of $O_{\alpha,w}(\ell^{-w})$ consecutive
+iterates, with a sufficiently large implied constant. In particular,
+for fixed rational $b$ the first hitting time
+\[
+ H_d(b)=\min\{h\ge1:h\alpha+b\in U_d\}
+\]
+satisfies
+\begin{equation}\label{hest}
+      2^{d/(2w)}\ll H_d(b)\ll 2^{wd/2}.
+\end{equation}
+The upper bound also holds if we require
+$0.8a_d<|\sin\pi(h\alpha+b)|<0.9a_d$.
+\end{lemma}
+\begin{proof}
+Take the first continued fraction denominator $q\ge 8/\ell$ and its
+predecessor $q'$. Since $\|q'\alpha\|<1/q$, \eqref{dio} gives
+$q\ll(q')^w\ll\ell^{-w}$, with small cases absorbed in the constant.
+On each block of $q$ iterates, comparison with the convergent of
+denominator $q$ moves a translated grid by at most $1/q$ per point.
+The grid therefore supplies a visit. The smaller target in the lemma
+contains an arc of length at least $0.1 a_d/\pi$. The reverse bound
+follows from $2\|x\|\le|\sin\pi x|$ and \eqref{dio}.
+\end{proof}
+
+\begin{theorem}\label{weight}
+Let $\mathcal P$ be a finite nonempty set of distinct pairs
+$(j,b)\in\Z_{\ge0}\times(\Q/\Z)$, with positive integer weights
+$m_{j,b}$ and $W=\sum_{\mathcal P}m_{j,b}$. If $\nu<\infty$, then
+\begin{equation}\label{weighted}
+ \max_{1\le k\le K}\ \min_{(j,b)\in\mathcal P}
+     \left\lfloor\frac{N_{k+j}(b)}{m_{j,b}}\right\rfloor
+        =\frac{\ls K}{W}+O_{\alpha,\mathcal P,m}(1).
+\end{equation}
+For every irrational $\alpha$, the starting bins $k$ that achieve
+any prescribed lower bound on the inner minimum have bounded gaps.
+\end{theorem}
+
+\begin{proof}
+Use a common offset $e=k-n$. The target for $(j,b)$ as a condition
+on $x=k\alpha$ is
+\[
+             A(e,j,b)=e\alpha-b+U_{e+j},\qquad e\ge-j.
+\]
+For a fixed $e$, disjoint bins prevent two hits with the same $b$.
+For large $e$, distinct $b$ have separated centres. Bounded offsets
+contribute only $O_{\mathcal P}(1)$ hits, since $e\ge-\max j$.
+If two large offsets $e<f$ occur, with translates $b,b'$, then
+\[
+ \|(f-e)\alpha+b-b'\|
+       \le(a_{e+j}+a_{f+j'})/2\le a_e.
+\]
+By \eqref{dio}, $f\ge2^{ce}$ for some $c>0$ once $e$ is large.
+Such a chain ending below $K$ has length at most $\ls K+O(1)$.
+Indeed, choose $D$ with $cD>1$. Once a term exceeds $DT_s$ for
+a fixed sufficiently large $s$, the next exceeds $DT_{s+1}$. Each unit
+of the inner minimum costs $W$ hits, giving the upper bound.
+
+Conversely, write a list of labels in which $(j,b)$ occurs $m_{j,b}$
+times, and repeat it. Starting at a sufficiently large fixed $e$, pass
+from $(j,b)$ to $(j',b')$ by choosing $h$ with
+\[
+      0.8a_{e+j}<|\sin\pi(h\alpha+b-b')|<0.9a_{e+j}.
+\]
+Lemma~\ref{net} allows $e+h\le2^{Ce}$ for a fixed $C$. Such $h$
+tend uniformly to infinity over the finite list, so
+$a_{e+h+j'}\le a_{e+j}/100$. The inequality
+\begin{equation}\label{diff}
+ \bigl||\sin u|-|\sin v|\bigr|\le|\sin(u-v)|
+                   \le|\sin u|+|\sin v|
+\end{equation}
+follows from the chord distance on the unit circle, or the addition
+formula. It shows that $A(e+h,j',b')$ lies strictly inside $A(e,j,b)$.
+After $l$ labels a final use of the lemma with $b'=0$ gives $k=e+h$
+in the last target, with every index positive. Thus $k\le T_{l+c_1}$
+for a fixed integer $c_1$. To see this, take $D> C$ and compare
+successive terms with $T_s/D$, using $2^{CT_s/D}\le T_{s+1}/D$ for
+large $s$. Taking $l=\ls K-c_1-1$ for large $K$ proves the lower bound.
+
+For a fixed finite list, density alone permits arbitrarily large $h$
+at every step. An open arc of final phases works. Its backward
+translates by nonnegative iterates cover the circle, hence a finite
+subcover bounds the gaps beyond the last offset.
+\end{proof}
+
+\section{From records to frequencies}\label{tail}
+
+The variables $N_k(b)$ have a common limiting distribution. Indeed,
+\[
+ w_d:=\lambda(A_d)=\frac2\pi(\arcsin a_d-\arcsin a_{d+1}),\qquad
+ \sum_{d\ge D} w_d=\frac2\pi\arcsin a_D\le a_D.
+\]
+In particular $F$ is finite almost everywhere and has mean one.
+Equidistribution applied to offsets $d<D$ gives the joint law for
+any finite family of translates with that truncation. A discarded hit
+among $1\le k\le K$ comes from some $1\le n\le K$ with
+$|\sin\pi(n\alpha+b)|\le a_D$. Each such $n$ contributes to only one bin
+for fixed $b$. The upper limiting fraction lost is therefore at most
+$a_D$ per translate. Letting $D$ grow gives the law of
+$(F(x+b))_b$ for uniform $x$. In particular, write
+\[
+ p_r=\lambda\{F\ge r\},\qquad
+ R_r(b)=\min\{k\ge1:N_k(b)\ge r\},\qquad R_r=R_r(0)
+\]
+in the general setting. The pair at $b=0,1/2$ has exchangeable
+coordinates because translation by $1/2$ interchanges them.
+
+\subsection{Freezing the earlier offsets}
+Call the rotation \emph{stable} here if, for all sufficiently large $d$,
+\begin{equation}\label{stab}
+    \ind_{A_j}(x)=\ind_{A_j}(d\alpha)
+         \qquad (x\in A_d,\ 0\le j<d).
+\end{equation}
+The point $d\alpha$ itself lies in the gap between the two components
+of $A_d$. The condition requires uniformity over all previous bins.
+
+\begin{lemma}\label{good}
+The set of $\alpha\in\T$ for which \eqref{stab} fails for infinitely
+many $d$, or for which the irrationality exponent is infinite, has
+Hausdorff dimension zero. Every $\alpha=t/\pi$ with $t$ a nonzero
+real algebraic number is irrational, has finite exponent, and satisfies
+\eqref{stab} eventually.
+\end{lemma}
+\begin{proof}
+Failure at $d$ forces $h\alpha$ within $a_d/2$ of an endpoint of
+$U_j$ for some $h=d-j\ge1$, since $\arcsin a_d/\pi\le a_d/2$.
+For fixed $d,j$ this is covered by at most $4h$ arcs of length
+$a_d/h$. For every $s>0$ the sum of the $s$th powers of the lengths
+over all $d,j$ is bounded by $4\sum_d d^2 a_d^s<\infty$.
+Taking tails gives dimension zero. For infinite exponent use the
+analogous covers by $O(q)$ intervals of length $2q^{-\tau}$ for
+each $q$, choosing $\tau>2/s$. Rational points are countable.
+
+For the arithmetic assertion we give details of the input. By
+Cijsouw and Waldschmidt \cite[Theorem~1]{cw}, for fixed degrees
+and a fixed number of terms, a nonzero form
+$\Lambda=\beta_0+\sum_i\beta_i\ell_i$ with $\beta_i$ and
+$\exp\ell_i$ algebraic satisfies
+\[
+ -\log|\Lambda|\ll\Omega\log\Omega\,(\log B_0+\log\Omega),
+        \qquad \Omega=\prod_i\log A_i .
+\]
+Here $A_i\ge6$ bound both the coefficient height of $\exp\ell_i$ and
+$\exp|\ell_i|$, and $B_0\ge6$ bounds the coefficient heights of all
+$\beta_i$. Use $\ell_1=i\pi$ and $\Lambda=iht-mi\pi$ with $m$
+nearest to $ht/\pi$. Hermite--Lindemann gives $e^{iht}$ transcendental
+for $h\ge1$, so the form is nonzero. The parameter $A_1$ is constant
+and $B_0$ grows at most polynomially in $h+1$, proving
+$\|h\alpha\|\gg h^{-C}$ for some $C$.
+
+Suppose now that an endpoint as above is approached. With
+$v\in\{j,j+1\}$, $\theta=\arcsin a_v$ and a sign $\sigma$,
+\begin{equation}\label{endpt}
+     |ht-m\pi-\sigma\theta|\le(\pi/2)a_d,\qquad |m|=O_t(d).
+\end{equation}
+Since $|\sin(ht)|\ll a_j$ and $h\le d$, the polynomial lower bound
+forces $j=O_t(\log d)$. The number $\xi=e^{i\theta}$ satisfies
+\[
+           2^v\xi^4+(4-2^{v+1})\xi^2+2^v=0 .
+\]
+Its degree is at most four and its height is polynomial in $d$.
+Indeed all roots have modulus one and the leading coefficient of
+the primitive minimal polynomial divides $2^v$. Apply the same
+theorem with $\ell_2=i\theta$ to $i$ times the expression in
+\eqref{endpt}. Vanishing would imply $e^{iht}=(-1)^m\xi^\sigma$,
+again impossible. Now $A_2,B_0$ may be chosen polynomial in $d$,
+so $-\log|\Lambda|\ll_t(\log d)^2\log\log d$. This contradicts
+\eqref{endpt} for large $d$.
+\end{proof}
+
+\subsection{The event at the next level}
+
+\begin{theorem}\label{inv}
+Suppose that $\alpha$ is stable with $\nu<\infty$. For all sufficiently
+large $r$ let $\mathcal D_r=\{d\ge1:N_d(0)=r\}$. Then
+\begin{align}
+ \{F\ge r+1\}&=\bigsqcup_{d\in\mathcal D_r} A_d,
+ &p_{r+1}&=\sum_{d\in\mathcal D_r}w_d,\label{partition}\\
+ \min\mathcal D_r&=R_r,
+ &R_{r+1}(b)&=\min_{d\in\mathcal D_r}\bigl(d+H_d(b)\bigr).
+ \label{recur}
+\end{align}
+For each $0<\gamma<1/\nu^2$ we have
+\begin{equation}\label{sharp}
+ p_{r+1}=c_0\,2^{-R_r/2}\bigl(1+O_{\alpha,\gamma}
+                           (2^{-R_r^\gamma})\bigr).
+\end{equation}
+In particular the rounding formula in \eqref{maininv} holds.
+\end{theorem}
+
+\begin{proof}
+Order the hitting offsets of a phase increasingly, starting with
+the first. For $x\in A_d$, condition \eqref{stab} gives
+\[
+ \#\{0\le j<d:x\in A_j\}
+     =\sum_{0\le j<d}\ind_{A_j}(d\alpha)=N_d(0)
+\]
+for all large $d$. The $(r+1)$st offset is at least $r$, and
+$N_d(0)\le d$. Hence for large $r$ a hit at $d$ is the $(r+1)$st
+precisely when $d\in\mathcal D_r$. This proves the disjoint union
+even at phases with infinitely many hits. Keeping only offsets $d<k$
+at $x=k\alpha+b$ gives the minimum in \eqref{recur}. If
+$N_{R_r}(0)>r$, its $(r+1)$st offset would be a $d<R_r$ with
+$N_d(0)=r$, which contradicts minimality. Thus $R_r\in\mathcal D_r$.
+
+Write $R=R_r$, $S=R_{r-1}$ and fix $w>\nu$. By \eqref{recur}
+and \eqref{hest}, $R\le S+H_S(0)\ll 2^{wS/2}$. If
+$d\in\mathcal D_r$ and $R<d\le2R$, let $i,j$ be the $r$th offsets
+at times $R,d$ for translate zero. Both lie in $\mathcal D_{r-1}$,
+so $i,j\ge S$. By \eqref{dio} applied to the positive indices $R-i,d-j$,
+we also have $i,j=O(\log R)=O(S)$. These indices differ, since one
+term cannot lie in two disjoint bins. Thus for $u=|(R-i)-(d-j)|$,
+\[
+ u^{-w}\ll\|u\alpha\|\le a_S,\qquad
+ d-R\ge u-|i-j|\gg 2^{S/(2w)}\gg R^{1/w^2}.
+\]
+For $d>2R$ the final bound is immediate. Choose $w$ with
+$\gamma<1/w^2$. The sum of the lengths of all windows from the next
+possible $d$ onwards is $O(a_R2^{-R^\gamma})$. Finally,
+$w_R=c_0a_R+O(a_R^3)$ by Taylor expansion. This proves \eqref{sharp}.
+Taking logarithms recovers $R$ with error $o(1)$, giving the rounding
+claim.
+\end{proof}
+
+\section{When one return suffices}\label{generic}
+
+\begin{corollary}\label{slope}
+For a stable rotation with $\nu<\infty$ and each $b\in\Q/\Z$,
+\[
+ \frac1{2\nu}\le\liminf_{r\to\infty}\frac{\log_2 R_{r+1}(b)}{R_r}
+ \le\limsup_{r\to\infty}\frac{\log_2 R_{r+1}(b)}{R_r}
+ \le\frac{\nu}{2}.
+\]
+In particular, when $\mu(\alpha)=2$ both limits equal $1/2$.
+\end{corollary}
+\begin{proof}
+Use \eqref{hest} on all $d\ge R_r$ for the lower bound and on
+$d=R_r$ for the upper bound in \eqref{recur}. Let $w$ decrease to $\nu$.
+\end{proof}
+
+\begin{theorem}\label{met}
+For Lebesgue almost every $\alpha$, for each rational translate $b$,
+and for all sufficiently large $r$ depending on $\alpha,b$,
+\begin{equation}\label{single}
+       R_{r+1}(b)=R_r+H_{R_r}(b),\qquad
+       \log_2 R_{r+1}(b)=\tfrac12 R_r+O_{\alpha,b}(\log R_r).
+\end{equation}
+The minimiser in \eqref{recur} is then unique.
+\end{theorem}
+\begin{proof}
+For almost every $\alpha$, stability holds and
+\begin{equation}\label{typical}
+              \|h\alpha\|\gg_\alpha
+                  \bigl(h\log^2(2h)\bigr)^{-1}\qquad(h\ge1).
+\end{equation}
+Indeed the exceptional events with this threshold have summable
+measure, so the Borel--Cantelli lemma applies. Finitely many small
+$h$ are absorbed in the constant. In particular $\nu=1$.
+Clearing the denominator of $b$ and repeating the grid argument in
+Lemma~\ref{net} gives
+\begin{equation}\label{tame}
+          d^{-2}2^{d/2}\ll_{\alpha,b} H_d(b)
+                          \ll_\alpha d^2 2^{d/2}\qquad(d\ge1).
+\end{equation}
+For the upper bound $q\ll q'\log^2(2q')$ and $q'\ll 1/a_d$.
+For the lower bound substitute $h=H_d(b)$ into the shifted form of
+\eqref{typical}, using $\log(2h)=O_\alpha(d)$ from the upper bound.
+By the separation in the proof of Theorem~\ref{inv}, every other
+candidate has $d\ge R_r+\sqrt{R_r}$ for large $r$. On this range the
+increasing function $d^{-2}2^{d/2}$ dominates $R_r^2 2^{R_r/2}$
+by a factor tending to infinity. This proves \eqref{single}.
+\end{proof}
+
+\paragraph{Scope of the metric assertion.}
+The proof also works for any stable $\alpha$ satisfying \eqref{typical}.
+For a specific angle, $\mu(\alpha)=2$ alone gives the limiting slope
+under stability. We do not infer the single-return formula for $1/\pi$
+from that exponent.
+
+\subsection{The radian sequence}\label{radians}
+
+Take $\alpha=1/\pi$ and $b=0,1/2$. Hermite--Lindemann implies that
+$z=e^{2i}$ is transcendental. For $n\ne0$ use
+\[
+         4\sin^2 n=2-z^n-z^{-n},\qquad
+         4\cos^2 n=2+z^n+z^{-n}.
+\]
+An endpoint equality would give a nonzero Laurent polynomial over
+$\Q$ vanishing at $z$. The same holds for equal sequence values
+at distinct absolute indices by considering the largest power.
+Opposite nonzero indices are separated by their factors $2^{-n}$.
+The index zero contributes to neither count when $k\ge1$.
+
+For later explicit bounds, Mahler \cite{ma} gives
+$|\pi-p/q|>q^{-42}$ for integers $p,q\ge2$. Taking the nearest
+multiple $q\pi$ to an integer $m\ge5$, and checking $1\le m\le4$
+directly, yields
+\begin{equation}\label{mahler}
+      |\sin m|>\frac{1}{2m^{41}},\qquad
+      |\cos m|>\frac{1}{2^{43}m^{41}}\qquad(m\ge1).
+\end{equation}
+Indeed $2\le q\le m$ in the first case and
+$|\sin m|\ge (2/\pi)|m-q\pi|$. The second bound uses
+$|\sin(2m)|\le2|\cos m|$. A negative index $-m$ in a positive bin
+requires $m<k+m<86+82\log_2 m$, impossible for $m\ge1024$ by
+monotonicity. Thus $X_k,Y_k$ differ from $N_k(0),N_k(1/2)$ only
+at finitely many $k$. This leaves the limiting laws and all
+sufficiently high records unchanged.
+
+Theorem~\ref{weight} now proves \eqref{block}, and Lemma~\ref{good}
+and Theorem~\ref{inv} give \eqref{maininv}. These conclusions need
+no sharp irrationality exponent. Taking $\mu(\pi)=2$ from the
+separate work \cite{oai} as an additional input, invariance of the
+exponent under reciprocation and Corollary~\ref{slope} give
+\begin{equation}\label{piresult}
+    \lim_{r\to\infty}\frac{\log_2 R^X_{r+1}}{R^X_r}
+    =\lim_{r\to\infty}\frac{\log_2 R^Y_{r+1}}{R^X_r}=\tfrac12 .
+\end{equation}
+The external approximation results were not replayed locally in Lean.
+
+\subsection{The approximation exponent and two observable scales}
+\label{arithmetic}
+
+For the unshifted target, Lemma~\ref{net} is sharp at both ends. In
+fact for any irrational $\alpha$, including $\nu=\infty$ with the
+usual conventions,
+\begin{equation}\label{hsharp}
+ \liminf_{d\to\infty}\frac{\log_2 H_d(0)}{d}=\frac{1}{2\nu},
+ \qquad
+ \limsup_{d\to\infty}\frac{\log_2 H_d(0)}{d}=\frac{\nu}{2}.
+\end{equation}
+To see this, choose $q\to\infty$ along which
+$\delta=\|q\alpha\|=q^{-\nu+o(1)}$ for finite $\nu$, or
+$-\log\delta/\log q\to\infty$ otherwise. The $d$ with $q\alpha\in U_d$
+satisfies $d=2\log_2(1/\delta)+O(1)$ and $H_d(0)\le q$.
+For the other extreme take $1/(2\sqrt2 q)<a_d\le1/(2q)$.
+A hit requires $1/(64q)<\|h\alpha\|\le1/(2q)$. If
+$h\le1/(64\delta)$ and $p$ is nearest to $q\alpha$, the point
+$h\alpha$ is within $1/(64q)$ of $hp/q$, which is either integral or
+at distance at least $1/q$ from the integers. This excludes a hit,
+so $H_d(0)>1/(64\delta)$ for $d=2\log_2 q+O(1)$. The reverse
+inequalities follow from \eqref{hest} or are automatic for infinite
+$\nu$. In particular convergence to the slope $1/2$ in \eqref{hsharp}
+is equivalent to $\mu(\alpha)=2$.
+
+The same exponent gives a uniform error estimate for the limiting
+law. For a fixed finite list $\mathbf b$ of rational translates
+write $\mathbf N_k=(N_k(b))_{b\in\mathbf b}$ and
+$\mathbf F(x)=(F(x+b))_{b\in\mathbf b}$. When $\nu<\infty$, for
+each $w>\nu$ and every set $E$ of occupancy vectors,
+\begin{equation}\label{tv}
+ \#\{1\le k\le K:\mathbf N_k\in E\}
+ =K\lambda\{x:\mathbf F(x)\in E\}
+      +O_{\alpha,\mathbf b,w}(K^{1-1/w}).
+\end{equation}
+Indeed fix $\nu<v<w$. For any block of length $L$ take the largest
+convergent denominator $q\le L$. From \eqref{dio} with $v$ and
+the next denominator we have $q\gg L^{1/v}$. The translated grid
+comparison bounds the error on one arc by $O(1)$ in each full
+$q$-block. Removing all full blocks leaves fewer than $L/2$ terms.
+Summing over the resulting lengths gives $O(K^{1-1/v})$ on each
+arc, including either endpoint convention. Truncate to offsets
+$d<D=\lceil4\log_2(2K)\rceil$. For $k\ge D$ the truncated event is
+a union of $O_{\mathbf b}(D)$ arcs and endpoints, uniformly in $E$.
+The first $D-1$ times cost $O(D)$, and the discarded hits cost
+$O_{\mathbf b}(Ka_D)$ plus a bounded number of single-arc errors,
+by the argument at the start of Section~\ref{tail}. The logarithmic
+factor is absorbed by the choice $v<w$.
+
+A broader input from arithmetic tensor geometry \cite{atg} gives
+$\mu(\alpha)=2$ for every irrational real element of the field of
+curve periods. In particular this applies to every $\alpha=t/\pi$
+of Lemma~\ref{good}. Indeed the integral of $dz/z$ along the upper
+unit semicircle in $\mathbb G_m$ equals $i\pi$ and both endpoints
+are algebraic. The field contains the algebraic numbers. Taking
+this result as an external input, the slope in Corollary~\ref{slope}
+is $1/2$ for all these steps, and \eqref{tv} has error
+$O_{\alpha,\mathbf b,\varepsilon}(K^\varepsilon)$ for every
+$\varepsilon>0$. In particular the estimate holds for the joint
+counts $(X_k,Y_k)$ by Section~\ref{radians}.
+
+\section{The first offsets and the sharp tower bounds}\label{seeds}
+
+Throughout the remaining sections take $\alpha=1/\pi$. Now
+$X_k=F(k/\pi)$ and $Y_k=F(k/\pi+1/2)$, including negative indices.
+Define
+\[
+ S=\{0,1,2,11,55\},\quad B=823116029,\quad C=1191892412 .
+\]
+The following finite computation supplies both initial records and the
+starting point of an induction.
+
+\begin{proposition}\label{small}
+The first five records are
+\[
+ \begin{array}{c@{\qquad}rrrrr}
+ \toprule
+ r&1&2&3&4&5\\ \midrule
+ R^X_r&1&2&8&55&B\\
+ R^Y_r&2&4&19&311&C\\ \bottomrule
+ \end{array}
+\]
+For every real phase, six simultaneous offsets in $[0,10^9]$ must be
+$S\cup\{B\}$. Conversely $A_B\subset\bigcap_{j\in S} A_j$.
+\end{proposition}
+
+\begin{proof}
+For clarity we specify the precision for all finite comparisons.
+Enclose $\pi$ between adjacent multiples of $10^{-60}$ using
+$16\arctan(1/5)-4\arctan(1/239)$ with 64 terms and the next-term
+bound for each series. Enclose $a_j$ by integer square root at the
+same scale. To bound $|\sin n|$ for $n>0$, take the nearest integer
+$m$ to $n/\pi_{\rm lo}$, using the lower endpoint of the enclosure.
+For $|\cos n|$ use $m=\lfloor n/\pi_{\rm lo}\rfloor+1/2$.
+At $z=n-m\pi_{\rm hi}$ evaluate the sine polynomial through degree 39
+and use its absolute value with error at most
+$|z|^{40}/40!+m10^{-60}$. Round outwards at the same scale.
+For a nonzero integer argument write $\delta_f(n)$ for the unique
+$d$ with $a_{d+1}<|f(n)|<a_d$.
+
+\smallskip\noindent
+\emph{A short compatibility test.}
+If $i<j$ are simultaneous offsets then by \eqref{diff}
+\begin{equation}\label{edge}
+       a_{i+1}-a_j\le|\sin(j-i)|\le a_i+a_j.
+\end{equation}
+On vertices $0,\ldots,321$ retain an edge whenever the sine enclosure
+meets the interval in \eqref{edge} rounded outwards and enlarged
+by $10^{-6}$ at both ends. To reproduce the enumeration, start
+with the full vertex set. At each step append any available $i$
+and intersect the remaining set with its larger neighbours. The
+counts of lists of lengths 1 through 6 are respectively
+\[
+                     322,\quad327,\quad106,\quad25,\quad1,\quad0.
+\]
+Only $0,\ldots,11$ and $13$ have larger neighbours. The unique
+list of length five is $S$. In particular every five hits require
+some offset at least 55.
+
+\smallskip\noindent
+\emph{Sine.}
+Put $(P,Q)=(411557987,131002976)$ and $(V,W)=(245850922,78256779)$.
+Then $PW-QV=1$ and $0<E=P-Q\pi<2.54\cdot10^{-9}$.
+If $1\le h\le10^9$ and $|\sin h|\le a_{55}+2^{-50}$ then
+$|h-m\pi|<\Delta=5.3\cdot10^{-9}$ for some integer $m$, since
+$\Delta-\Delta^3/6>a_{55}+2^{-50}$. Now
+\[
+  -\pi<-P\Delta<\pi(Pm-Qh)=hE-P(h-m\pi)
+                    <10^9 E+P\Delta<2\pi .
+\]
+Thus $Pm-Qh$ is 0 or 1, so $h$ is 0 or $V$ modulo $P$.
+The four candidates and their offsets are
+\[
+  \begin{array}{c@{\quad}rrrr}
+  \toprule
+  h&P&2P&V&P+V\\ \midrule
+  \delta_{\sin}(h)&57&55&54&56\\ \bottomrule
+  \end{array}
+\]
+In each case $|\sin h|$ is more than $2^{-50}$ from both endpoints of
+its window. For $1\le k\le B$, an offset at least 55 has
+$h=|k-d|\le 2P$ by the negative-index cutoff and $B=2P+55$.
+Consequently every offset is at most 57. Five hits force $S$ and
+then $h=2P$ at offset 55. This requires $k=B$. Indeed
+$\delta_{\sin}(B-j)=j$ for $j\in S$, with distance from both
+endpoints greater than $10^{-10}$ in absolute sine.
+
+\smallskip\noindent
+\emph{Cosine.}
+For $1\le k\le C$ an offset $d\ge55$ gives $1\le h=|k-d|\le C-55$
+and $|2h-m\pi|<2\Delta$ for odd $m$. The same identity gives
+$-2<b:=Pm-2Qh<4$. Here $b$ is odd,
+$2h=aP+bV$ and $a$ is even. The range on $h$ gives $-2<a<8$.
+The following table lists the possibilities in matching order.
+\[
+  \begin{array}{r@{\qquad}c@{\qquad}c}
+  \toprule
+  b&a&\delta_{\cos}((aP+bV)/2)\\ \midrule
+  -1&2,4,6&54,53,52\\
+   1&0,2,4&56,61,57\\
+   3&0,2,4&53,54,55\\ \bottomrule
+  \end{array}
+\]
+All offsets are at most 61. Again the only possible list is $S$,
+and offset 55 forces $h=C-55$. Checking
+$\delta_{\cos}(C-j)=j$ for $j\in S$ proves the claim. For the
+first four entries in each row of the proposition, tally
+$k=n+\delta_f(n)>0$ for $-53\le n\le55$ for sine and $-60\le n\le311$
+for cosine, omitting zero. The preceding candidate lists rule out
+any negative index with $d\ge55$. The only negative contributions
+are $n=-3$ at $k=2$ and $n=-11$ at $k=4$, respectively.
+
+\smallskip\noindent
+\emph{Six offsets.}
+Suppose $d_1<\dots<d_6\le10^9$ hit at phase $x$. We have
+$d_5\ge55$ and $d_6>321$. For $i<6$ with $d_i\ge55$ the difference
+between $|\sin(d_6-d_i)|$ and $|\sin(\pi x-d_i)|$ is at most
+$a_{d_6}<2^{-50}$. The sine table with its margins forces
+$d_i\in\{55,56,57\}$. Hence the first five offsets form $S$ and
+$d_6-55=2P$. Conversely $a_B<10^{-10}$, so the margins at $B-j$
+give the asserted inclusion by \eqref{diff}.
+\end{proof}
+
+\subsection{A tower with a fixed index shift}
+
+\begin{proof}[Proof of the remaining assertions of Theorem~\ref{rad}]
+For simultaneous $d<e$ with $d\ge B$, \eqref{mahler} and
+\eqref{edge} give $e-d>2^{(d-4)/82}\ge2^{d/84}$. By
+Proposition~\ref{small}, the sixth offset is at least $B>100T_4$.
+Induction gives $d_r\ge100T_{r-2}$ for the $r$th offset, $r\ge6$,
+since $2^{100T/84}>100\cdot2^T$ for $T\ge65536$. At an integer bin
+this offset has positive index $n=k-d_r$, so \eqref{mahler} yields
+\[
+            k\ge n>2^{(d_r-86)/82}\ge2^{d_r/84}>T_{r-1}.
+\]
+
+For the converse fix $d\ge B$, $Q_0=2^{\lfloor d/2\rfloor+8}$.
+Dirichlet approximation and \eqref{mahler} give $1\le u\le Q_0$
+with
+\[
+      (2Q_0^{41})^{-1}<\eta=|u-m\pi|\le\pi/Q_0<0.02a_d .
+\]
+For sine take $v=0.84a_d$, and for cosine $v=\pi/2-0.84a_d$.
+With $h=u\lceil v/\eta\rceil$ the multiple of $\eta$ lies in
+$[v,v+0.02a_d)$. Consequently
+\[
+       0.8a_d<|f(h)|<0.9a_d,\qquad
+       20\le h\le4Q_0^{42}\le2^{21d+338}
+\]
+for the chosen function, using \eqref{mahler} to exclude small $h$.
+For sine, $e=d+h$ gives $A_e\subset A_d$ by \eqref{diff}, since
+$a_e\le2^{-10}a_d$. Starting at $D_6=B$ and iterating gives
+\[
+       A_{D_r}\subset\{F\ge r\},\qquad D_r\le T_{r-1}/100 .
+\]
+Indeed $100B<T_5$ and each step is bounded by
+$2^{23D_r}\le T_r/100$. A final step for either function
+gives $k=D_r+h<T_r$.
+
+Thus $T_{r-1}<R^Z_r<T_r$ for $r\ge6$ and $Z=X,Y$.
+Proposition~\ref{small} extends this to $r\ge3$ for sine and
+$r\ge4$ for cosine. Inverting the inequalities and checking the
+initial bins proves \eqref{sand} with the stated ranges. For all
+large $j$ the maxima at $K=T_j$ and $T_j+1$ both equal $j$, by the
+margin in the lower bound. These realise the two extremes.
+\end{proof}
+
+\section{The first sixfold bins}\label{large}
+
+The following result uses a large integer computation. None of
+the proofs in the preceding sections uses that computation.
+Put $t=(B-1)/2=411558014$ and $U=2^t$. For $h\ge1$ define
+$\rho(h)=\min_{m\in\Z}|h-m\pi|$ and set
+\[
+ h_1=\min\{h\ge1:U\rho(h)<1\},\qquad
+ h_0=\underset{1\le h<h_1}{\operatorname{argmin}}\ \rho(h).
+\]
+The two minima here are over integers. Irrationality makes the second
+minimiser unique.
+
+\begin{theorem}[Computer-assisted]\label{six}
+The first sixfold bins are
+\[
+         R^X_6=h_1+B,\qquad R^Y_6=(3h_0+18h_1)/2+B.
+\]
+Their decimal lengths are $123891307$ and $123891309$, respectively.
+\end{theorem}
+
+\begin{proof}
+Write $s=1$ for sine and $s=2$ for cosine. The sixth offset $d$
+is $B$ or exceeds $10^9$ by Proposition~\ref{small}. It has positive
+index $n=k-d$. Put $h=sn$. A hit with $d\ge B$ gives an integer $m$
+with $|h-m\pi|\le s\arcsin a_B<2/U$. For cosine, $h$ must be even
+and $m$ odd. In the coordinates
+\[
+                    y=h/U,\qquad x=U(h-m\pi),
+\]
+we need only consider $|x|\le2$, and the target for $d=B$ is
+$1/2<U|f(n)|<1/\sqrt2$. For candidates of the appropriate parity,
+\begin{equation}\label{sclip}
+       (1-U^{-2})|x|/s\le U|f(n)|\le|x|/s
+\end{equation}
+by the cubic lower bound for sine.
+
+The large computation described below gives two positive integer pairs
+$(h_i,m_i)$ with $h_0m_1-h_1m_0=-1$. The absolute error in each
+displayed coordinate is less than $10^{-15}$.
+\[
+ \begin{array}{crrcc}
+ \toprule
+ i&y_i&x_i&h_i\bmod 2&m_i\bmod 2\\ \midrule
+ 0&0.647853801524287&-4.074297178878132&0&1\\
+ 1&0.672009086533124& 0.623023168495346&1&0\\ \bottomrule
+ \end{array}
+\]
+These rows realise the definitions of $h_0,h_1$ above. In fact, write
+$(h,m)=a(h_0,m_0)+b(h_1,m_1)$ with integral coefficients.
+For $0<h<h_1$ either $b=0$ and $a=1$, or the nonzero coefficients
+have opposite signs. In the latter case $|ax_0+bx_1|>|x_0|$.
+Since $|x_0|>4$ and $|x_1|<1$, both definitions follow.
+
+The absolute determinant in the new coordinates is $\pi$. Thus for
+$0<y\le16$, $|x|\le2$,
+\[
+ |a|\le(16|x_1|+2|y_1|)/\pi,\qquad
+ |b|\le(16|x_0|+2|y_0|)/\pi .
+\]
+Using just $\pi>3$ gives $|a|\le3$, $|b|\le22$ after rounding down.
+The following table retains all 20 pairs in this rectangle in $(y,x)$.
+Entries after the first column are values of $b$.
+\[
+\begin{array}{ccccc}
+ \toprule
+ a&\text{in rectangle}&\text{sine hit}&\text{cosine parity}&\text{cosine hit}\\ \midrule
+ 0&1,\ldots,3&1&\text{--}&\text{--}\\
+ 1&4,\ldots,9&\text{--}&4,6,8&\text{--}\\
+ 2&10,\ldots,16&12,14&\text{--}&\text{--}\\
+ 3&17,\ldots,20&\text{--}&18,20&18\\ \bottomrule
+\end{array}
+\]
+One can reproduce the table using the displayed decimals with the
+stated errors and replacing $1-U^{-2}$ in \eqref{sclip} by
+$1-2^{-100}$. Every retained pair has $|x|>0.049$, hence
+$U|f(n)|>0.02$. This rules out all $d>10^9$, since
+$Ua_{10^9+1}<0.02$. The smallest $h$ at offset $B$ is given by
+$(a,b)=(0,1)$ for sine and $(3,18)$ for cosine.
+
+For either winner $h_*$, the bin $k_*=B+h_*/s$ works by the
+inclusion for $A_B$. An earlier sixfold bin would give
+$0<h=s(k-d)<h_*<16U$ since $d\ge B$. It would already be in the
+rectangle, contradicting the table. To check the lengths, repeated
+squaring with outward rounding to 80 significant decimal digits gives
+\[
+        1.47875665464315< U/10^{123891307}<1.47875665464316 .
+\]
+Multiply by $y_1$ and by $(3y_0+18y_1)/2$, respectively, and add $B$
+in the original scale. This gives the two stated digit counts.
+\end{proof}
+
+\subsection{Reproducing the large comparison}\label{cert}
+
+Here are the inputs and checks for the two integer pairs, so that
+the short enumeration can be audited independently of the search.
+Take $N=823116544$ and choose an integer $P_0$ with
+$|P_0-2^N\pi|<1$. For example, use the Chudnovsky identity
+\cite{mil}
+\[
+ \pi=\frac{426880\sqrt{10005}}
+ {\displaystyle\sum_{j\ge0}(-1)^j u_j(A+Jj)V^{-j}},
+ \quad u_j=\frac{(6j)!}{(3j)!(j!)^3},\quad
+ \begin{aligned}
+  A&=13591409,\\ J&=545140134,\\ V&=640320^3.
+ \end{aligned}
+\]
+Let $M=17513124$ and let $S_0$ be the sum through $j=M$ multiplied
+by $V^M$. Each $u_j$ is an integer and $u_{j+1}/u_j<1728$, so the
+terms decrease in absolute value. After scaling, the alternating tail
+has absolute value less than $E_0=u_M(A+J(M+1))$. The integer sum
+can be obtained by binary splitting, using the consecutive signed
+coefficient ratio
+\[
+        -\frac{24(6j-5)(2j-1)(6j-1)}{Vj^3}
+           \qquad (j\ge1).
+\]
+Put $G=426880 V^M$, $Q_*=\lfloor\sqrt{10005\cdot 2^{2N+64}}\rfloor$,
+$Z=\lfloor Q_* G/2^{32}\rfloor$, $J_*=\lfloor G/2^{32}\rfloor+2$.
+Then $Z\le2^NG\sqrt{10005}<Z+J_*$. Rounding $Z/S_0$ to the nearest
+integer gives $P_0$. The integer check
+\[
+       |Z-P_0S_0|+J_*+(P_0+1)E_0<S_0
+\]
+certifies the required bound by division by $S_0\pm E_0$.
+As a check on reproduction, the SHA-256 digest of the unsigned
+big-endian representation of $P_0$ (no leading zero) is
+\begin{center}\small\ttfamily
+a4a1e13cd319f11ec619175924e16e5ebe8070d696331888be18ff261ba4ae7d
+\end{center}
+
+The search uses a divide-and-conquer Euclidean algorithm on the
+leading bits of $P_0,2^N$ to find consecutive approximations $h_i/m_i$
+to $\pi$ near $h_i\asymp U$. Equivalently one may look for consecutive
+convergents of $P_0/2^N$ across the threshold
+$U|h_i-m_iP_0/2^N|=1$. Only the following tests on the resulting
+integers enter the proof. Check positivity, the determinant $-1$,
+the two parities in each row and the displayed enclosures for
+$h_i/U$ and
+\[
+   x_i\in 2^{t-N}
+   [\,2^Nh_i-P_0m_i-m_i,\ 2^Nh_i-P_0m_i+m_i\,].
+\]
+All comparisons can be done with integers. For an independent check
+starting from the decimal records, recover $h_1=R^X_6-B$ and
+$h_0=(2(R^Y_6-B)-18h_1)/3$. Use the nearest integer to
+$2^Nh_i/P_0$ for $m_i$ and run the same tests.
+
+\subsection{A further consequence for the seventh level}
+
+Put $R=R^X_6$. Among offsets up to $2R$, the event of seven hits is
+exactly $A_R$. Indeed, $d_6\ge B$ and $h=d_7-d_6$ would satisfy
+$0<h/U<1.4$ and $U|\sin h|\le1/\sqrt2+1/2<1.21$. Hence
+$|h-m\pi|<2/U$ and the table leaves only $(0,1),(0,2)$ at this size.
+The latter has $U|\sin h|>1.21$. For the former $h=h_1$ and
+$0.62<U|\sin h|<0.63$. If $d_6>B$, then $d_6>10^9$, which contradicts
+the last lower bound by \eqref{edge}. Thus $d_6=B$ and $d_7=R$.
+Conversely $Ua_R<0.01$ gives $A_R\subset A_B$ by \eqref{diff}.
+Summing the remaining window lengths yields
+\[
+          w_R\le p_7\le w_R+2^{-R-1/2}.
+\]
+This explicit estimate does not use the unknown threshold for stability.
+
+\begin{thebibliography}{10}
+\small
+\bibitem{mo} Anthony,
+\href{https://mathoverflow.net/questions/420694}{Distribution of
+$(\sin n)^2/2^n$ in dyadic intervals?}
+MathOverflow question 420694 (2022), including the
+\href{https://mathoverflow.net/questions/420694\#comment1080860_420694}{comment on cosine}.
+
+\bibitem{ap} \PR{96923}{Aryan-Poonacha},
+five-point witness for MO 420694, \emph{open-math-agents},
+29 November 2026.
+
+\bibitem{ev} \PR{146793}{evstki},
+unbounded counts for MO 420694, \emph{open-math-agents},
+30 November 2026. See the theorem \texttt{DyadicSine.many} in the
+submitted file.
+
+\bibitem{more} \PR{158080}{BillyBlaz} (30 November 2026),
+\PR{180516}{pankajarm} (2 December 2026, negative bin),
+and \PR{236770}{ddanila} (9 December 2026), submissions to
+\emph{open-math-agents} concerning
+\href{https://lefttosolve.com/p/mo-420694}{Left to Solve, MO 420694}.
+
+\bibitem{cc} J. Chaika and D. Constantine,
+\href{https://arxiv.org/abs/1201.0941}{Quantitative shrinking target properties for rotations and interval exchanges},
+\emph{Israel J. Math.} \textbf{230} (2019), 275--334.
+
+\bibitem{cw} P.~L. Cijsouw and M. Waldschmidt,
+\href{https://www.numdam.org/item/CM_1977__34_2_173_0/}
+{Linear forms and simultaneous approximations},
+\emph{Compositio Math.} \textbf{34} (1977), 173--197.
+
+\bibitem{ks} D.~H. Kim and B.~K. Seo,
+\href{https://doi.org/10.1088/0951-7715/16/5/318}
+{The waiting time for irrational rotations},
+\emph{Nonlinearity} \textbf{16} (2003), 1861--1868.
+
+\bibitem{ma} K. Mahler,
+\href{https://ems.press/books/dms/252/4986}{On the approximation of $\pi$},
+\emph{Indag. Math.} \textbf{15} (1953), 30--42.
+
+\bibitem{mil} L. Milla,
+\href{https://arxiv.org/abs/1809.00533v6}
+{A detailed proof of the Chudnovsky formula with means of basic complex analysis},
+arXiv:1809.00533v6 (2021).
+
+\bibitem{oai} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-irrationality-exponent-of-pi-is-2-September-24-2026/paper.pdf}
+{The irrationality exponent of $\pi$ is $2$},
+OpenAI Math Release preprint, 24 September 2026.
+See also the \href{https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Transcendence/CurvePeriods/PiApproximation.lean}
+{Lean source for the approximation bound}.
+
+\bibitem{atg} OpenAI,
+\href{https://github.com/openai/math/blob/main/lean/docs/382.md}
+{Arithmetic tensor geometry, periods and transcendence},
+scope of the Lean formalisation (2026), with the
+\href{https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean}
+{curve-period irrationality exponent theorem}.
+\end{thebibliography}
+\end{document}

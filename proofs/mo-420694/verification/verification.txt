@@ -1,0 +1,208 @@
+MO 420694    Local verification record
+2026-12-25 UTC
+
+The analytic arguments and external theorems are described in MO-420694.md.
+This log records independent computations and Lean checks, not a formalization of the full paper.
+
+1. Lean compilation, axiom inspection and replay
+------------------------------------------------
+Lean 4.33.1
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Compiled in import order against an existing matching Mathlib cache.
+Replay used LeanChecker.replayFromImports on each .olean.
+Build and replay processes returned 0. Source files, SHA-256, reports below.
+DyadicSine.lean  ffb471044fd23b672547dce26b28ff6aefb2e134f7aea82e9237dc743e3073cb
+'MO420694.windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO420694.arbitrarily_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO420694.full_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO420694.no_five_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed DyadicSine using LeanChecker.replayFromImports
+JointWindows.lean  3f1d33d2300dd9b2dde9f347373b4c99ca55e2af74e76ef508a711260d9ada6b
+'MO420694.joint_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO420694.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO420694.joint_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed JointWindows using LeanChecker.replayFromImports
+DyadicBlocks.lean  0f1847e3ce3b79b3f41f54d5e4aec3fb7d7042b08d890589da06e0a676cbaf79
+'MO420694.joint_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO420694.joint_blocks_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed DyadicBlocks using LeanChecker.replayFromImports
+
+2. Integer and rational certificates for the finite reductions
+--------------------------------------------------------------
+Possible later offsets (0 through 57)
+0 1 2 4 5 7 8 11 14 17 18 20 21 23 24 26 27 30 33 36 39 40 42 43 45 46 48 49 52 55
+1 2 3 5 8 11 13 16 30 33 35 38 52 55 57
+2 3 11 15 33 37 55
+3 6 9 19 31 41 53
+4 7 10
+5 8 24 30 46
+6 9 53
+11 55
+13 35
+Only five-clique: (0, 1, 2, 11, 55)
+Candidate 411557987 has offset 57
+Candidate 823115974 has offset 55
+Candidate 245850922 has offset 54
+Candidate 657408909 has offset 56
+First 1 at 1 indices [1]
+First 2 at 2 indices [-3, 2]
+First 3 at 8 indices [3, 7, 8]
+First 4 at 55 indices [44, 53, 54, 55]
+d= 0: 999510406432 < 10^12 * 2^d sin^2(B-d) < 999510406433
+d= 1: 624490411637 < 10^12 * 2^d sin^2(B-d) < 624490411638
+d= 2: 627026883429 < 10^12 * 2^d sin^2(B-d) < 627026883430
+d=11: 641757863994 < 10^12 * 2^d sin^2(B-d) < 641757863995
+d=55: 927370906286 < 10^12 * 2^d sin^2(B-d) < 927370906287
+Frequency: 98234617631705376942450075162369058347 < 10^47 * P(X>=5) < 98234617631705376942450075162369058348
+Cosine candidates (n,offset): [(122925461, 56), (288632526, 54), (368776383, 53), (534483448, 61), (700190513, 53), (780334370, 54), (946041435, 57), (1111748500, 52), (1191892357, 55)]
+Cosine first 1 at 2 indices [1]
+Cosine first 2 at 4 indices [-11, 2]
+Cosine first 3 at 19 indices [14, 18, 19]
+Cosine first 4 at 311 indices [300, 309, 310, 311]
+Cosine first 5 at 1191892412
+Reverse sin first five absolute k: [1, 9, 11, 33, 823115919] at zero: []
+Reverse cos first five absolute k: [1, 3, 3, 289, 1191892302] at zero: [0, -1, -2]
+P(X=0): 244132906712127811 < probability * 10^18 < 244132906712127812
+P(X=1): 580870523284956649 < probability * 10^18 < 580870523284956650
+P(X=2): 109988935241683605 < probability * 10^18 < 109988935241683606
+P(X=3): 60878933795597769 < probability * 10^18 < 60878933795597770
+P(X=4): 4128699983287987 < probability * 10^18 < 4128699983287988
+P(X=5): 982346176 < probability * 10^18 < 982346177
+P(X=Y): 341577632882665424 < probability * 10^18 < 341577632882665425
+P(X>=2,Y>=2): 10587687828754235 < probability * 10^18 < 10587687828754236
+8.9161574678 < 10^123891309 P(X>=6) < 8.9161574679
+All finite certificates passed.
+
+3. Independent verification of pi, scaled by 2^823116544
+--------------------------------------------------------
+MPFR, round to nearest, 823116546 significant bits.
+2.3.2 GMP 6.3.0 MPFR 4.2.2
+    0.02s starting MPFR pi 823116544 binary places
+ 1187.36s computed
+ 1187.75s 102889569 bytes, sha256 a4a1e13cd319f11ec619175924e16e5ebe8070d696331888be18ff261ba4ae7d
+
+Chudnovsky identity, integers only. All block divisions had zero remainder.
+0.02s Chudnovsky verification starts
+   30.17s block 1 / 12 sum bits 84450206
+   63.69s block 2 / 12 sum bits 168900388
+  107.47s block 3 / 12 sum bits 253350571
+  161.45s block 4 / 12 sum bits 337800753
+  217.66s block 5 / 12 sum bits 422250935
+  275.41s block 6 / 12 sum bits 506701117
+  334.53s block 7 / 12 sum bits 591151299
+  396.33s block 8 / 12 sum bits 675601481
+  459.38s block 9 / 12 sum bits 760051663
+  525.70s block 10 / 12 sum bits 844501845
+  594.52s block 11 / 12 sum bits 928952027
+  666.02s block 12 / 12 sum bits 1013402210
+  674.30s integer series ready, last index 17513124
+  709.84s integer square root ready
+  775.89s rounded value obtained by integer division
+  802.70s proved |P - pi*2^N| < 1. N = 823116544 margin bits 1013402209
+  802.80s stronger enclosure < 1/2 also passed
+  803.49s wrote certified value, sha256 a4a1e13cd319f11ec619175924e16e5ebe8070d696331888be18ff261ba4ae7d
+All 102889569 bytes match.
+
+4. Lattice basis and first sixth records
+----------------------------------------
+587.33s basis computed
+Unimodular basis verified
+0 normalized numerator 0.6478538015242873 error -4.074297178878132 bracket -322799079019565391099205647496 -322799079019565391099205647495 parities 0 1
+  606.84s work\b6_0.bin 102889520 sha256 b8ccf1e1a919b32b5655e310583e98d5beefe136db0f173618a9fc0a54b1f7cf
+1 normalized numerator 0.6720090865331237 error 0.6230231684953457 bracket 49360980843701143558271387600 49360980843701143558271387601 parities 1 0
+  615.00s work\b6_1.bin 102889520 sha256 0cddc510d0fba1ca20b32351fd7ea1cfd0d7ff40206fb642c4daa7422400a7de
+  615.02s finish
+0.01s reading integer basis and pi
+pi sha256 a4a1e13cd319f11ec619175924e16e5ebe8070d696331888be18ff261ba4ae7d
+   10.12s determinant verified -1
+y,x,parity 0.647853801524287258 -4.074297178878132389 (0, 1)
+y,x,parity 0.672009086533123778 0.623023168495345714 (1, 0)
+rectangle C 2 bounds 0 3 candidates 2 shell hits 1 0
+rectangle C 4 bounds 1 5 candidates 4 shell hits 1 0
+rectangle C 8 bounds 2 11 candidates 9 shell hits 1 0
+rectangle C 16 bounds 3 22 candidates 20 shell hits 3 1
+sin vector (0, 1) y 0.672009086533123778 x 0.623023168495345714
+   25.67s wrote work/r6_X.bin bits 411558014 SHA256 15d7a89ec2ca8743089e4637f5c6c12906e2dcca3cf9721931f38371d7f081b7
+cos vector (3, 18) y 14.039724962169089780 x -1.008474503718174310
+   25.94s wrote work/r6_Y.bin bits 411558017 SHA256 d1fa4e5463dfff308180b1adc10dfecc5f9fa5d02561f36213a909deb5a7b7f1
+   25.95s all lattice tests passed
+0.19s converting X bits 411558014
+   44.34s wrote work\decimal6\R6-X.txt 123891307 digits, checking round trip
+{"bits": 411558014, "binary_sha256": "15d7a89ec2ca8743089e4637f5c6c12906e2dcca3cf9721931f38371d7f081b7", "digits": 123891307, "first": "993737908691525488977325382802696777193947999465985056747286", "last": "675835709908242831652339101995350640339307140116169061380454", "negative_distance_tail": "675835709908242831652339101995350640339307140116167415148396", "file_sha256": "2d4072ef97bbdd32c62d36da5e0f9c5ad7f9c3816f3faa68a27d44ff7c8cefb8"}
+   63.56s round-trip passed X
+   63.75s converting Y bits 411558017
+  107.73s wrote work\decimal6\R6-Y.txt 123891309 digits, checking round trip
+{"bits": 411558017, "binary_sha256": "d1fa4e5463dfff308180b1adc10dfecc5f9fa5d02561f36213a909deb5a7b7f1", "digits": 123891309, "first": "103806683585835890188321655791507435533694900735622553836520", "last": "573751738160491970789078845253378791753689668130549738486571", "negative_distance_tail": "573751738160491970789078845253378791753689668130548092254513", "file_sha256": "fd26185cdeb2618da5d6511fcbd3da34af79f936313447d4676d9ae32485c253"}
+  127.27s round-trip passed Y
+
+Direct reconstruction of the integer basis from the decimal files (with MPFR interval).
+0.42s X 123891307 digits, sha256 2d4072ef97bbdd32c62d36da5e0f9c5ad7f9c3816f3faa68a27d44ff7c8cefb8
+   20.12s Y 123891309 digits, sha256 fd26185cdeb2618da5d6511fcbd3da34af79f936313447d4676d9ae32485c253
+   39.12s inverse map 0 1 3 18 determinant -3
+   60.02s verified basis row 0
+   81.38s verified basis row 1
+   90.56s unimodular basis verified from decimal files
+sin winning pair (0, 1) normalized h in 3489270668912797731730013596887149/5192296858534827628530496329220096 1744635334456398865865006798443575/2596148429267413814265248164610048
+cos winning pair (3, 18) normalized h in 72898419815763566537404297551951213/5192296858534827628530496329220096 36449209907881783268702148775975617/2596148429267413814265248164610048
+Sevenfold separation and margin checks passed.
+offset 823116029 rectangle 16 included pairs 20 shell counts 3 1
+Small-enclosure tests passed. The basis and pi require separate verification.
+   90.59s full decimal reconstruction passed
+
+SHA-256 of uncompressed data in the external archive
+README.txt 795 ad3b6e6b2ca5403ab5c9699ebceedaf13c15afcb92824b08938708893c1bd1ad
+digits.json 991 93dddb40772624cbef9f9a33e7f8d7e3886d21828d579e6ad4adc2caa446cbd2
+R6-X.txt 123891308 2d4072ef97bbdd32c62d36da5e0f9c5ad7f9c3816f3faa68a27d44ff7c8cefb8
+R6-Y.txt 123891310 fd26185cdeb2618da5d6511fcbd3da34af79f936313447d4676d9ae32485c253
+MO-420694-R6.zip 117636162
+Archive SHA-256  5beb92c40bf0b0ff48903747d7f6606de87566da8451fbf4e210dee9a6b56937
+
+5. Small integer checks, including the first 28 digits
+------------------------------------------------------
+sin winning pair (2, 2) normalized h in 411557987/67108864 411557987/67108864
+cos winning pair (4, 7) normalized h in 1191892357/67108864 1191892357/67108864
+offset 55 rectangle 32 included pairs 41 shell counts 4 2
+Small-enclosure tests passed. The basis and pi require separate verification.
+sin winning pair (0, 1) normalized h in 3489270668912797731730013596887149/5192296858534827628530496329220096 1744635334456398865865006798443575/2596148429267413814265248164610048
+cos winning pair (3, 18) normalized h in 72898419815763566537404297551951213/5192296858534827628530496329220096 36449209907881783268702148775975617/2596148429267413814265248164610048
+Sevenfold separation and margin checks passed.
+offset 823116029 rectangle 16 included pairs 20 shell counts 3 1
+Small-enclosure tests passed. The basis and pi require separate verification.
+U=2^t in 14787566546431563493117030660237269566704797563857807652693205830716267934421460 14787566546431563493117030660237269566704797563857807652693205830716267937148981 times 10^ 123891228
+X 123891307 digits, first 28: 9937379086915254889773253828
+Y 123891309 digits, first 28: 1038066835858358901883216557
+
+6. Regression on the first fifth records with fresh files
+---------------------------------------------------------
+cert_pi.py passed
+CFbasis.py passed
+records.py passed
+decimal_records.py passed
+invert_record.py passed
+0.03s X 9 digits, sha256 474bd75973891f4cfc8379b30be78557c688131a270ad8e2d57bcfb7ec8213de
+    0.03s Y 10 digits, sha256 b5fb4397b0da2adcaa3d0d9e55ef515635e61b3ca852dcdbee360630e49ff83c
+    0.03s inverse map 2 2 4 7 determinant 6
+    0.03s verified basis row 0
+    0.03s verified basis row 1
+    0.03s unimodular basis verified from decimal files
+sin winning pair (2, 2) normalized h in 411557987/67108864 411557987/67108864
+cos winning pair (4, 7) normalized h in 1191892357/67108864 1191892357/67108864
+offset 55 rectangle 32 included pairs 41 shell counts 4 2
+Small-enclosure tests passed. The basis and pi require separate verification.
+    0.08s full decimal reconstruction passed
+Negative tests passed. The verifier rejected a changed pi interval, an incorrect basis parity, and a record off by 1.
+
+7. Repeated inverse check, using the integer-series pi file
+---------------------------------------------------------
+0.47s X 123891307 digits, sha256 2d4072ef97bbdd32c62d36da5e0f9c5ad7f9c3816f3faa68a27d44ff7c8cefb8
+   26.97s Y 123891309 digits, sha256 fd26185cdeb2618da5d6511fcbd3da34af79f936313447d4676d9ae32485c253
+   53.36s inverse map 0 1 3 18 determinant -3
+   76.70s verified basis row 0
+  103.91s verified basis row 1
+  113.61s unimodular basis verified from decimal files
+sin winning pair (0, 1) normalized h in 3489270668912797731730013596887149/5192296858534827628530496329220096 1744635334456398865865006798443575/2596148429267413814265248164610048
+cos winning pair (3, 18) normalized h in 72898419815763566537404297551951213/5192296858534827628530496329220096 36449209907881783268702148775975617/2596148429267413814265248164610048
+Sevenfold separation and margin checks passed.
+offset 823116029 rectangle 16 included pairs 20 shell counts 3 1
+Small-enclosure tests passed. The basis and pi require separate verification.
+  113.64s full decimal reconstruction passed
