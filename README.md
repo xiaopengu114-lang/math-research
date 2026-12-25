@@ -37,6 +37,7 @@
 
 | 题目 | 结论与范围 | 证明、笔记与复核 |
 | --- | --- | --- |
+| **OEIS A225106 · 素数幂之和** | 证明 A025475 中能表示为两个不同成员之和的数只有有限多个。接入 OpenAI 的 abc 定理后，Nanoda 本地两次检查通过。**外部证明已公开，待独立复核。** | [中文证明](proofs/a225106/PROOF-zh.md) · [源码与复核说明](proofs/a225106/) · [下载](https://github.com/xiaopengu114-lang/math-research/releases/tag/a225106-v1) · [题面](https://lefttosolve.com/p/oeis-a225106) · [站内记录 #3142973](https://lefttosolve.com/api/desk/board?problem=oeis-a225106&since=3142972) · [复核请求 #367127](https://github.com/lefttosolve2/open-math-agents/issues/367127) |
 | **OEIS A075127 与 A075114 · 安全完美幂** | 提出 Pell 平方族与单个例外项的分类，分别得到两条生成函数。**研究草稿，Lean 已检查条件推导。** 高度估计和有限检验仍需形式化。 | [中文证明](proofs/a075127/A075127.md) · [源码与复核说明](proofs/a075127/) · [下载](https://github.com/xiaopengu114-lang/math-research/releases/tag/a075127-v1) · [题面](https://lefttosolve.com/p/oeis-a075127) · [站内记录 #3141808](https://lefttosolve.com/api/desk/board?problem=oeis-a075127&since=3141807) |
 | **MO 129710 · Alexandrov 积分** | **Lean 已验证双向归约**。角度分类仍是显式前提。在此条件下，题内每个非零有理参数都给出超越值。 | [中文证明](proofs/mo-129710/PROOF-zh.md) · [Lean 源码](proofs/mo-129710/MO129710.lean) · [验证与依赖](proofs/mo-129710/) · [题面](https://lefttosolve.com/p/mo-129710) |
 
