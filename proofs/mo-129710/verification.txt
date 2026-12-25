@@ -1,0 +1,23 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+'MO129710.volume_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO129710.rational_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO129710.algebraic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO129710.exact_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO129710.single_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO129710.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO129710.from_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO129710.all_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO129710.full_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO129710.exact_reduction :
+  (∃ t, |t| < 1 / 10 ∧ Irrational (MO129710.alex ↑t)) ↔
+    ∃ q, 1 / 5 < q ∧ q < 3 / 10 ∧ Irrational (MO129710.pathVol (Real.pi * ↑q))
+MO129710.from_path (H : MO129710.PathClassification) :
+  ∃ t,
+    |t| < 1 / 10 ∧
+      Irrational (1 / Real.pi ^ 2 * ∫ (s : ℝ) in 0..Real.pi * ↑t, Real.arccos (Real.sin s / (1 + 2 * Real.sin s)))
+MO129710.full_range (H : MO129710.PathClassification) (t : ℚ) (hl : -Real.arcsin (1 / 3) / Real.pi < ↑t)
+  (hu : ↑t < 1 / 2) :
+  ((∃ a, ↑a = MO129710.alex ↑t) ↔ MO129710.exceptional t) ∧
+    (¬MO129710.exceptional t → Transcendental ℚ (MO129710.alex ↑t))
+Lean exit code 0
