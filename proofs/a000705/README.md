@@ -1,7 +1,7 @@
 # A000705 · Consecutive superior highly composite numbers
 
 **Submitted by [@xiaopengu114-lang](https://github.com/xiaopengu114-lang)** · Proof integration and verification with OpenAI Codex (GPT-6).  
-[中文证明与复现](A000705-证明.md) · [Left to Solve](https://lefttosolve.com/p/oeis-a000705) · [Pinned statement](https://github.com/lefttosolve2/open-math-agents/blob/36824b72b1a3fd93c17e1c291b2175d1fcd8d73b/statements/oeis-a000705.lean) · [Verification log](verification.txt)
+[中文证明与复现](A000705-证明.md) · [Left to Solve](https://lefttosolve.com/p/oeis-a000705) · [Review request #364895](https://github.com/lefttosolve2/open-math-agents/issues/364895) · [Pinned statement](https://github.com/lefttosolve2/open-math-agents/blob/36824b72b1a3fd93c17e1c291b2175d1fcd8d73b/statements/oeis-a000705.lean) · [Verification log](verification.txt)
 
 If $m<n$ are consecutive superior highly composite numbers, there is a prime $p$ with $n=pm$. The definition allows ties at a positive real exponent. The checked conclusion of `A000705.fromOAI` is
 
