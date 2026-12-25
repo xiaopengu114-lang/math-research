@@ -1,0 +1,166 @@
+OEIS A225106 | @xiaopengu114-lang with OpenAI Codex
+Lean 4.33.1, upstream abc export from Lean 4.34.1
+ea357ead831aa85b8a5298d225d8f8f2acac6641e5056b5fac36619fe474437b  local.ndjson
+f3ebfc6b99b907afa3fe4e723857a4acd3ff5bdafa1ead5a868d2e5183836268  compat.ndjson
+cc285f15a6f4141e1078a8e87a9182932f175a30af24362ebade5f63fd496f3c  ClassicalABC.solution.ndjson
+0a9796e29b9fc74307a64933b1d8a56fbdb2147c0042a9b5c339d47e6d7d1cf9  proof-tail.ndjson
+d52f3b2fbd54e9925fd7e6a2ee3f1187356c9ef2e81af438248d615dfb90af45  joint.ndjson
+
+ufm/build.log
+'A225106.finite_of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+build.log
+'A225106.finite_of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+rename.log
+Reserved unique names for 60 local theorems.
+
+index.log
+local counts [ 96922, 310, 1421256 ]
+upstream verified SHA256 cc285f15a6f4141e1078a8e87a9182932f175a30af24362ebade5f63fd496f3c axioms [ 'Classical.choice', 'Quot.sound', 'propext' ] upstream {
+  all: [ 646647 ],
+  levelParams: [],
+  name: 646647,
+  type: 16188027,
+  value: 16188289
+} counts 646742 5625 16190641
+
+join.log
+{
+  baseDecls: 15887,
+  newCount: 399,
+  counts: [ 654148, 5627, 16480729 ],
+  conditional: { arg: 16479578, body: 16316019 },
+  target: 646647,
+  orig: 654146,
+  ty: 16316019,
+  out: 654147,
+  val: 16480729
+}
+{ dc: 133, cnt: [ 647292, 5625, 16352422 ], len: 8538400 }
+
+audit.log
+A225106.abcSevenSixths = A225106.integerABC applied to OAI.NumberTheory.ABC.abc.variants.lt_constant_mul
+[
+  [ 'A225106.rad', 'definition matched', 1213130 ],
+  [ 'A225106.ABCInput', 'definition matched', 16190943 ],
+  [ 'OMA.S_oeis_a225106.IsA025475', 'definition matched', 16190952 ],
+  [ 'OMA.R_oeis_a225106_R1.H2', 'definition matched', 16190981 ]
+]
+Checked 133 appended declarations, zero new axioms.
+Exact expression match for the entire conclusion of A225106.finite_of_abc, type index 16190998
+A225106.fromOAI = A225106.finite_of_abc applied to OAI.NumberTheory.ABC.abc.variants.lt_constant_mul
+
+nanoda.log
+theorem A225106.fromOAI :
+  Set.Finite
+    (Set.ofPred
+      (fun (n : Nat) =>
+      And (OMA.S_oeis_a225106.IsA025475 n)
+        (Exists
+          (fun (a : Nat) =>
+          Exists
+            (fun (b : Nat) =>
+            And (Ne a b)
+              (And (OMA.S_oeis_a225106.IsA025475 a)
+                (And (OMA.S_oeis_a225106.IsA025475 b) (Eq n (HAdd.hAdd a b))))))))) :=
+  _
+
+def OMA.S_oeis_a225106.IsA025475 (a._@._internal._hyg.0 : Nat) : Prop :=
+  Or (Eq a._@._internal._hyg.0 (OfNat.ofNat 1))
+    (Exists
+      (fun (p : Nat) =>
+      Exists
+        (fun (m : Nat) =>
+        And (Nat.Prime p) (And (LE.le (OfNat.ofNat 2) m) (Eq a._@._internal._hyg.0 (HPow.hPow p m))))))
+
+def A225106.ABCInput :
+  Prop :=
+  forall (ε : Real),
+  LT.lt (OfNat.ofNat 0) ε → Exists
+    (fun (K : Real) =>
+    forall (a b c : Nat),
+    LT.lt (OfNat.ofNat 0) a → LT.lt (OfNat.ofNat 0) b → LT.lt (OfNat.ofNat 0) c → Set.Pairwise
+        (Insert.insert a (Insert.insert b (Singleton.singleton c))) Nat.Coprime →
+    Eq (HAdd.hAdd a b) c → LT.lt (Nat.cast c)
+      (HMul.hMul K (HPow.hPow (Nat.cast (A225106.rad (HMul.hMul (HMul.hMul a b) c))) (HAdd.hAdd (OfNat.ofNat 1) ε))))
+
+def A225106.rad (n : Nat) : Nat := Finset.prod (Nat.primeFactors n) id
+
+theorem A225106.abcSevenSixths : OMA.R_oeis_a225106_R1.H2 := _
+
+def OMA.R_oeis_a225106_R1.H2 :
+  Prop :=
+  Exists
+    (fun (C : Nat) =>
+    forall (a b : Nat),
+    LT.lt (OfNat.ofNat 0) a → LT.lt (OfNat.ofNat 0) b → Nat.Coprime a b → LE.le
+      (HPow.hPow (HAdd.hAdd a b) (OfNat.ofNat 6))
+      (HMul.hMul C
+        (HPow.hPow (OMA.R_oeis_a225106_R1.radical (HMul.hMul (HMul.hMul a b) (HAdd.hAdd a b))) (OfNat.ofNat 7))))
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 101725 declarations with no errors
+
+second.log
+Verified SHA-256 hashes of the upstream proof, the proof tail and the combined export.
+theorem A225106.fromOAI :
+  Set.Finite
+    (Set.ofPred
+      (fun (n : Nat) =>
+      And (OMA.S_oeis_a225106.IsA025475 n)
+        (Exists
+          (fun (a : Nat) =>
+          Exists
+            (fun (b : Nat) =>
+            And (Ne a b)
+              (And (OMA.S_oeis_a225106.IsA025475 a)
+                (And (OMA.S_oeis_a225106.IsA025475 b) (Eq n (HAdd.hAdd a b))))))))) :=
+  _
+
+def OMA.S_oeis_a225106.IsA025475 (a._@._internal._hyg.0 : Nat) : Prop :=
+  Or (Eq a._@._internal._hyg.0 (OfNat.ofNat 1))
+    (Exists
+      (fun (p : Nat) =>
+      Exists
+        (fun (m : Nat) =>
+        And (Nat.Prime p) (And (LE.le (OfNat.ofNat 2) m) (Eq a._@._internal._hyg.0 (HPow.hPow p m))))))
+
+def A225106.ABCInput :
+  Prop :=
+  forall (ε : Real),
+  LT.lt (OfNat.ofNat 0) ε → Exists
+    (fun (K : Real) =>
+    forall (a b c : Nat),
+    LT.lt (OfNat.ofNat 0) a → LT.lt (OfNat.ofNat 0) b → LT.lt (OfNat.ofNat 0) c → Set.Pairwise
+        (Insert.insert a (Insert.insert b (Singleton.singleton c))) Nat.Coprime →
+    Eq (HAdd.hAdd a b) c → LT.lt (Nat.cast c)
+      (HMul.hMul K (HPow.hPow (Nat.cast (A225106.rad (HMul.hMul (HMul.hMul a b) c))) (HAdd.hAdd (OfNat.ofNat 1) ε))))
+
+def A225106.rad (n : Nat) : Nat := Finset.prod (Nat.primeFactors n) id
+
+theorem A225106.abcSevenSixths : OMA.R_oeis_a225106_R1.H2 := _
+
+def OMA.R_oeis_a225106_R1.H2 :
+  Prop :=
+  Exists
+    (fun (C : Nat) =>
+    forall (a b : Nat),
+    LT.lt (OfNat.ofNat 0) a → LT.lt (OfNat.ofNat 0) b → Nat.Coprime a b → LE.le
+      (HPow.hPow (HAdd.hAdd a b) (OfNat.ofNat 6))
+      (HMul.hMul C
+        (HPow.hPow (OMA.R_oeis_a225106_R1.radical (HMul.hMul (HMul.hMul a b) (HAdd.hAdd a b))) (OfNat.ofNat 7))))
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 101725 declarations with no errors
+PASS. A225106 and the 7/6 integer abc bound were checked.

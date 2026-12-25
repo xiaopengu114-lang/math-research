@@ -1,0 +1,16 @@
+A225106 | Finiteness of sums of two distinct members of A025475 that also belong to A025475
+Integration and proof of the integer estimate by @xiaopengu114-lang with OpenAI Codex.
+OEIS A225106, OEIS Foundation, https://oeis.org/A225106
+Conjecture by Alex Ratushnyak, 2020.
+Files based on https://github.com/lefttosolve2/open-math-agents/tree/fd843e72e9a3636f6ce13ba7615a8a2f77a4029b
+- statements/oeis-a225106.lean by @luciusacarr, PR 19095
+- reductions/oeis-a225106.R1.lean by @NONO6202, PR 207689
+- proofs/oeis-a225106.R1.H1.lean by @charlesbreeze, PR 340006
+The goal was converted to a proposition and the other two files were inlined with namespace and import changes.
+The handling of pairwise coprimality and the radical product inequality follows https://math.mit.edu/~drew/bridges/ClassicalABCBridge.lean.
+OpenAI's ClassicalABC interface and proof come from openai/math (Apache-2.0)
+https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean
+Upstream export by Andrew Sutherland, MIT, https://math.mit.edu/~drew/abc/#ClassicalABC
+The upstream proof is the unchanged prefix of the combined export. It includes declarations from Lean
+and Mathlib, https://github.com/leanprover/lean4 and https://github.com/leanprover-community/mathlib4.
+Local Lean source and scripts are distributed under the Apache License, Version 2.0 (LICENSE.txt).
