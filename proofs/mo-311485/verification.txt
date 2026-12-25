@@ -1,0 +1,18 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+lean -DwarningAsError=true MO311485.lean
+'MO311485.Cartwright.irrational_pi_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO311485.arbitrarily_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO311485.exact_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO311485.reflection_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO311485.pair {d : ℤ} (hd : ¬IsSquare d) :
+  Irrational (MO311485.S (MO311485.quad d)) ∨ Irrational (MO311485.S (MO311485.quad (4 * d)))
+MO311485.arbitrarily_large (N : ℕ) :
+  ∃ d,
+    ↑N < d ∧
+      Irreducible (MO311485.quad d) ∧
+        (MO311485.quad d).natDegree = 2 ∧ Irrational (∑' (n : ℕ), 1 / ↑(Polynomial.eval (↑n + 1) (MO311485.quad d)))
+'MO311485.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO311485.outside_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO311485.two_or_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit code 0
