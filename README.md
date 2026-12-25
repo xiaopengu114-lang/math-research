@@ -19,6 +19,7 @@
 
 | 题目 | 结论与范围 | 证明、笔记与复核 |
 | --- | --- | --- |
+| **匹配张量的横截切分秩预算** | 三对单位权重、只允许三种切分时，最小公共秩指数为 2。**Hexagon v1 已公开**，部分结论经 Lean 条件核验。文稿主要由 AI 生成，投稿时尚未人工核查。 | [预印本 2612.07775](https://hexagonmath.org/2612.07775) · [论文与源码](proofs/matching-cuts/) · [Lean 与数值复核](proofs/matching-cuts/verification/) |
 | **OEIS A064107 · $e^e$ 的简单连分数** | 证明展开无限且不最终周期。接入 OpenAI 的超越性定理后，Nanoda 本地检查通过。**外部 Lean 证明已公开，待独立复核。** | [中文证明](proofs/a064107/PROOF-zh.md) · [源码与验证](proofs/a064107/) · [下载](https://github.com/xiaopengu114-lang/math-research/releases/tag/a064107-v1) · [题面](https://lefttosolve.com/p/oeis-a064107) · [站内记录 #3138919](https://lefttosolve.com/api/desk/board?problem=oeis-a064107&since=3138918) · [复核请求 #366004](https://github.com/lefttosolve2/open-math-agents/issues/366004) |
 | **MO 129710 · Alexandrov 积分** | **Lean 已验证双向归约**。角度分类仍是显式前提。在此条件下，题内每个非零有理参数都给出超越值。 | [中文证明](proofs/mo-129710/PROOF-zh.md) · [Lean 源码](proofs/mo-129710/MO129710.lean) · [验证与依赖](proofs/mo-129710/) · [题面](https://lefttosolve.com/p/mo-129710) |
 | **MO 401719 · Lagarias 比值** | 证明原帖第四问的单射性。全体比值在代数数及其复对数生成的域上线性无关，不同下标对应值的商在该域上超越。**外部 Lean 证明已公开，待独立复核。** | [中文证明](proofs/mo-401719/MO-401719.pdf) · [源码与验证](proofs/mo-401719/) · [下载](https://github.com/xiaopengu114-lang/math-research/releases/tag/mo-401719-v1) · [题面](https://lefttosolve.com/p/mo-401719) · [站内记录 #3137115](https://lefttosolve.com/api/desk/board?problem=mo-401719&since=3137114) · [复核请求 #365483](https://github.com/lefttosolve2/open-math-agents/issues/365483) |

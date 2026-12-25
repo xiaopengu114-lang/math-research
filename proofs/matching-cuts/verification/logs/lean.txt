@@ -1,0 +1,87 @@
+Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)
+
+lean -DwarningAsError=true -o Tradeoff.olean Tradeoff.lean
+'ThreePairs.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePairs.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePairs.sharpThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePairs.exponentTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePairs.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePairs.oneExceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -DwarningAsError=true -o Fusion.olean Fusion.lean
+'ThreePairs.Fusion.fuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePairs.Fusion.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePairs.Fusion.valueSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePairs.Fusion.productIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -DwarningAsError=true -o MeanSquare.olean MeanSquare.lean
+'ThreePairs.Fusion.meanSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -DwarningAsError=true -o Consequences.olean Consequences.lean
+'ThreePairs.commonWeighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePairs.thresholdRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePairs.harmonicCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePairs.ErrorBound.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePairs.ErrorBound.logGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -DwarningAsError=true -o MatchingBudgets.olean MatchingBudgets.lean
+def ThreePairs.Crossing : (K : Type) → [CommSemiring K] → Prop :=
+fun K [CommSemiring K] =>
+  ∀ (N S : ℕ → ℕ) (p q a b : ℝ),
+    0 < p →
+      0 < q →
+        0 ≤ a →
+          0 ≤ b → ThreePairs.Rate N p → ThreePairs.Rate S q → ThreePairs.Arc p q a b → ThreePairs.TwoRates K N S a b
+def ThreePairs.Obstruction : (K : Type) → [CommSemiring K] → Prop :=
+fun K [CommSemiring K] =>
+  ∀ (N S : ℕ → ℕ) (p q a b c e : ℝ),
+    0 < p →
+      0 < q →
+        0 ≤ a →
+          0 ≤ b →
+            0 ≤ c →
+              0 ≤ e →
+                ThreePairs.Scale N p →
+                  ThreePairs.Scale S q → ThreePairs.Witness p q a b c e → ¬ThreePairs.FourRates K N S a b c e
+def ThreePairs.Fusion.Good : {K : Type} → [CommSemiring K] → ThreePairs.Fusion.System K → Prop :=
+fun {K} [CommSemiring K] S =>
+  ∀ (p : S.C → ℝ), ↑(Fintype.card S.C) * S.energy ≤ ∑ i, p i → ThreePairs.Fusion.Profile S.layout S.target p
+ThreePairs.sharp {K : Type} [CommSemiring K] (hU : ThreePairs.Crossing K) (hL : ThreePairs.Obstruction K) {N S : ℕ → ℕ}
+  {p q a b r : ℝ} (hp : 0 < p) (hq : 0 < q) (ha : 0 ≤ a) (hb : 0 ≤ b) (hr : 0 ≤ r) (hN : ThreePairs.Scale N p)
+  (hS : ThreePairs.Scale S q) : ThreePairs.FourRates K N S a b r r ↔ ThreePairs.Region p q a b r
+ThreePairs.sharpThree {K : Type} [CommSemiring K] (hU : ThreePairs.Crossing K) (hL : ThreePairs.Obstruction K)
+  {N S : ℕ → ℕ} {p q b r : ℝ} (hp : 0 < p) (hq : 0 < q) (hb : 0 ≤ b) (hr : 0 ≤ r) (hN : ThreePairs.Scale N p)
+  (hS : ThreePairs.Scale S q) :
+  ThreePairs.ThreeRates K N S b r ↔ 2 * p + q ≤ b ∨ 4 * p ^ 2 + q ^ 2 ≤ r ^ 2 + max 0 (b - q) ^ 2
+ThreePairs.main {K : Type} [CommSemiring K] (hU : ThreePairs.Crossing K) (hL : ThreePairs.Obstruction K) {r : ℝ}
+  (hr : 0 ≤ r) : ThreePairs.ThreeRates K (fun d => d) (fun d => d) r r ↔ 2 ≤ r
+ThreePairs.oneExceptional {K : Type} [CommSemiring K] (hU : ThreePairs.Crossing K) (hL : ThreePairs.Obstruction K)
+  {s r : ℝ} (hs : 0 ≤ s) (hr : 0 ≤ r) :
+  ThreePairs.FourRates K (fun d => d) (fun d => d) s r r r ↔ 3 ≤ s ∨ 12 ≤ s ^ 2 + 3 * r ^ 2
+ThreePairs.commonWeighted {K : Type} [CommSemiring K] (hU : ThreePairs.Crossing K) (hL : ThreePairs.Obstruction K)
+  {N S : ℕ → ℕ} {p q r : ℝ} (hp : 0 < p) (hq : 0 < q) (hr : 0 ≤ r) (hN : ThreePairs.Scale N p)
+  (hS : ThreePairs.Scale S q) : ThreePairs.ThreeRates K N S r r ↔ 2 * p ^ 2 + q * r ≤ r ^ 2
+ThreePairs.Fusion.meanSquare {K : Type} [CommSemiring K] (hU : ThreePairs.Crossing K) (d : ThreePairs.Fusion.PairData)
+  (ds : List ThreePairs.Fusion.PairData) :
+  ThreePairs.Fusion.Good (ThreePairs.Fusion.grow (ThreePairs.Fusion.PairData.system K d) ds)
+ThreePairs.Fusion.productIff {K : Type} [CommSemiring K] {I J : Type} [Fintype I] [Fintype J] {X A Y B : ℕ → Type}
+  {U V : Type} {a : (d : ℕ) → I → ThreePairs.Fusion.Layout (X d) (A d)}
+  {b : (d : ℕ) → J → ThreePairs.Fusion.Layout (Y d) (B d)} {f : (d : ℕ) → X d → K} {g : (d : ℕ) → Y d → K} {p : I → ℝ}
+  {q : J → ℝ} {F : U → I → ℝ} {G : V → J → ℝ} {x y t : ℝ} (hU : ThreePairs.Crossing K)
+  (hx : ThreePairs.Fusion.Value F x) (hy : ThreePairs.Fusion.Value G y)
+  (hf : ThreePairs.Fusion.Profile a f fun i => p i + x) (hg : ThreePairs.Fusion.Profile b g fun j => q j + y)
+  (hL :
+    (∃ u v, ∀ (i : I) (j : J), t < F u i + G v j) →
+      ¬ThreePairs.Fusion.Profile (fun d => ThreePairs.Fusion.join (a d) (b d)) (fun d z => f d z.1 * g d z.2) fun z =>
+          p z.1 + q z.2.1 + t) :
+  (ThreePairs.Fusion.Profile (fun d => ThreePairs.Fusion.join (a d) (b d)) (fun d z => f d z.1 * g d z.2) fun z =>
+      p z.1 + q z.2.1 + t) ↔
+    x + y ≤ t
+ThreePairs.ErrorBound.logGap {z t A M : ℝ} {k : ℕ} (hz : 0 ≤ z) (hk : 0 < k) (ht : 0 < t) (hM : 0 ≤ M) (hA : 1 + M ≤ A)
+  (hcomp : ThreePairs.ErrorBound.alpha (z ^ k) < t → (t - ThreePairs.ErrorBound.alpha (z ^ k)) * A ≤ t * M) :
+  1 - z ≤ Real.log (3 * (1 + M) / (t * Real.log 2)) / ↑k
+
+lean -DwarningAsError=true GeometryCheck.lean
+'MatchingAudit.cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingAudit.witnessCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingAudit.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]

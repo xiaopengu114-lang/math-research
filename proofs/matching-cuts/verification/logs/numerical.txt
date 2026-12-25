@@ -1,0 +1,19 @@
+python verify.py
+Six pairs, d=2: 4096 entries, 64 target ones, 18 allowed cuts, 14 active, 112 entries with cancellation. Exact match.
+Weighted grid: 43904 points. 38135 constructive (5653 with two branches), 5769 strict rational witnesses. All boundary checks passed.
+Mean-square recursion: 900 exact rational instances, 1 through 9 pairs.
+Harmonic example: four flat versus inverted tests on 1280 exact rational points.
+Decimal quadrature at sqrt(3), 25000 bins: [0.0, 0.4142, 0.57736, 1.0]
+Decimal check only: g(1.5)=0.145898034, g(1.5)/6=0.024316339.
+Decimal check only: Lambda/Delta >= 24, B/Q = 1, k = 1200: epsilon >= 0.990690469.
+
+node check-three-cuts.mjs
+{ count: 4096, cancel: 64, ranks: [ 4, 4, 16 ] }
+2001 direction checks passed
+
+python extra.py
+Exact integer grid: 175616 profiles, 72686 strict obstructions, 102930 inside, 3125 sensitive to a 0.01 budget reduction.
+Telescoping and fixed-modulus checks: 16368 entries.
+Error lower bounds at gap >=24: (15) 0.990690468911 (14) 0.990805302477
+Gap at r=1.5: 0.145898033750 rate exponent: 0.024316338958
+

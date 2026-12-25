@@ -1,0 +1,849 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor}
+\usepackage[margin=28.5mm,top=25mm,bottom=25mm,headheight=14pt,headsep=14pt,footskip=24pt]{geometry}
+\definecolor{ink}{HTML}{172935}
+\definecolor{accent}{HTML}{006A69}
+\definecolor{slate}{HTML}{455E6A}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Rank budgets for transversal cuts of a matching},
+  pdfsubject={Restricted partition rank and arithmetic tensor geometry},
+  pdfauthor={Zhihe Wang},pdfkeywords={restricted partition rank, transversal cuts, tensor geometry}]{hyperref}
+\usepackage{url}
+\urlstyle{same}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.055}\selectfont
+\raggedbottom
+\makeatletter
+\newcommand{\paperauthor}{Zhihe Wang} % Complete after the contributors have reviewed the work.
+\newcommand{\paperstatus}{Research draft}
+\newcommand{\paperdate}{25 December 2026}
+\def\ps@paper{\def\@oddhead{\sffamily\small\color{slate}Rank budgets for transversal cuts of a matching\hfill\paperstatus}
+\def\@oddfoot{\sffamily\small\color{slate}\paperdate\hfill\thepage}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\def\ps@first{\def\@oddhead{}\def\@oddfoot{\sffamily\small\color{slate}\paperdate\hfill\thepage}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-2.1ex plus -.5ex minus -.2ex}{1.1ex}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-1.8ex plus -.4ex minus -.2ex}{.8ex}{\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\pagestyle{paper}
+\newtheoremstyle{main}{7pt}{6pt}{\itshape}{}{\color{accent}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cuts}{\mathcal S}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgnset}{\{\pm1\}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sqpos}[1]{\sqrt{\left(#1\right)_{\!+}}}
+\newcommand{\price}{\mathcal P}
+\newcommand{\Flow}{\mathcal F}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\avg}{\mathop{\mathrm{avg}}}
+\newcommand{\cut}[1]{\text{\ttfamily #1}}
+\newcommand{\phead}[1]{\par\noindent\textbf{#1}\enspace}
+\newcommand{\pbreak}{\par\newpage}
+\begin{document}
+\thispagestyle{first}
+\noindent{\sffamily\small\color{accent}\MakeUppercase{\paperstatus}\hfill
+TENSOR GEOMETRY}\par\vspace{4pt}
+\hrule height .6pt
+\vspace{15pt}
+\noindent{\color{ink}\fontsize{18}{21}\selectfont\bfseries Rank budgets for transversal cuts of a matching\par}
+\ifx\paperauthor\empty\else\vspace{6pt}\noindent\paperauthor\par\fi
+\vspace{9pt}
+\noindent\textbf{Abstract.}
+Given a product of equality tensors, write it as a sum with a separate matrix-rank
+bound on each cut that separates every matched pair. We give a sufficient condition
+in arbitrary fixed arity. It suffices that the mean squared rank budget be at least
+the sum of the squared dimension exponents. Zero budgets can be realized by
+deleting the corresponding cuts. For three pairs of weights $p,p,q$ we determine
+the full region with cut budgets $a,b,r,r$. This attains the known lower bound
+of $2$ for three prescribed cuts of three unit pairs. We also prove an addition rule
+for squared budgets on products of restricted families and derive quantitative
+error bounds under dyadic modular approximation. A harmonic spectrum gives four distinct limiting fidelity curves.
+
+\section{The problem and a first answer}
+A matching with $n$ pairs has target
+\[
+ Y(x,y)=\prod_{j=1}^n\id\{x_j=y_j\},\qquad x_j,y_j\in[N_j(d)],
+ \qquad N_j(d)=d^{w_j+o(1)},\quad w_j>0.
+\]
+Here $[N]=\{1,\ldots,N\}$, $n$ is fixed and $d$ tends to infinity
+through integers.
+A transversal cut chooses one endpoint of every pair for the rows of a matrix
+and the remaining endpoints for its columns. Write $+$ for $x_j$ and $-$ for
+$y_j$. Reversing all signs transposes the matrix, so take
+$\cuts_n=\{\sigma\in\sgnset^n:\sigma_1=+1\}$.
+
+For a nonempty family $\Flow\subseteq\cuts_n$, call $(a_\sigma)_{\sigma\in\Flow}$
+\emph{feasible} over a fixed field if for all sufficiently large $d$ there is an exact sum
+\begin{equation}\label{eq:model}
+ Y=\sum_{\sigma\in\Flow}X_\sigma,\qquad
+ \operatorname{rank}_{\sigma}X_\sigma\le d^{a_\sigma+o(1)},\qquad a_\sigma\ge0 .
+\end{equation}
+The rank counts products of a row function and a column function. Cancellation
+is allowed. An exponent of zero permits subpolynomial width. We specify actual
+omission by $X_\sigma=0$. Our exact constructions use integer factors and thus
+work over every field.
+
+\begin{thm}[Three out of four cuts]\label{thm:headline}
+For $n=3$, $w_1=w_2=w_3=1$, omit any one of the four cuts. The least feasible
+common exponent on the remaining three is $2$.
+\end{thm}
+\noindent The lower bound, including its optimality among simultaneous direction
+tests, is due to liyunyi \cite[Theorems 1.1 and 1.4]{ell}. We give a matching
+construction and determine how the answer changes with unequal budgets.
+The result means $d^{2+o(1)}$ for the least common width. It makes no assertion
+of an exact width $d^2$ at a prescribed finite size.
+
+\pbreak
+\section{Two inputs and a substitution}\label{sec:inputs}
+\phead{Two pairs.}
+For dimensions of exponents $u,v>0$ and nonnegative budgets $a,b$, write
+\begin{equation}\label{eq:arc}
+ \mathcal C(u,v;a,b)\ \Longleftrightarrow\
+ \max(a,b)\ge u+v\quad\text{or}\quad a^2+b^2\ge 2(u^2+v^2).
+\end{equation}
+This is exactly the two-cut criterion of Zhu, Ren and Liu
+\cite[Theorem 2.2]{zrl}, with both singly crossing weights zero.
+The upper direction also follows from shifted crossing
+\cite[Theorem 4.1]{euc}. Indeed, direct expansion has width $N_1N_2$.
+Below both direct bounds, put $S=u^2+v^2$. One can choose
+$0<A\le a^2$, $0<B\le b^2$ with $A+B=2S$, since
+$a^2,b^2<(u+v)^2\le 2S$. The shift $A-S$ gives upper exponents
+$\sqrt A,\sqrt B$. A zero budget in \eqref{eq:arc} forces a direct bound
+on the other side, so the zero-budget term may be dropped.
+
+We also use input widths bounded \emph{above} by
+$d^{u+o(1)},d^{v+o(1)}$. Restricting larger identities at both endpoints preserves factor counts.
+For clarity, the shifted identity has sizes $2^{mu+o(m)},2^{mv+o(m)}$.
+For each fixed $\eta>0$, taking $m=\lceil(1+\eta)\log_2 d\rceil$ eventually
+covers both widths. Let $\eta$ tend to zero in steps, increasing the
+threshold for $d$ at each step. This gives $m=(1+o(1))\log_2 d$.
+
+\phead{Simultaneous directions.}
+Choose Euclidean vectors $v_j$ of lengths $w_j$. Set
+\[
+ h_\sigma=\norm{\sum_j\sigma_jv_j},\qquad W=\sum_j w_j,\qquad
+ E=\sum_j w_j^2 .
+\]
+If $h_\sigma>a_\sigma$ for every allowed cut, \eqref{eq:model} is impossible
+over every field \cite[Lemma 2.1 and (2.4)]{zrl}. See also the elliptope
+formulation \cite[Theorem 1.1]{ell}. The endpoint positions are $\pm v_j/w_j$.
+The same placement must work for all cuts. The strict margin survives the
+$o(1)$ variations of the dimensions and widths. Section~\ref{sec:error}
+records the quantitative version for approximation.
+
+\phead{Substituting a factorization.}
+The grouped composition in \cite[Lemma 4.2]{sra} is useful with individual
+budgets. Suppose one summand on an old cut is
+$F=\sum_{\ell=1}^M U_\ell(x)V_\ell(y)$, where $x,y$ are its row and column
+tuples. On adjoining the pair $i,j$ we have
+\begin{equation}\label{eq:sub}
+ F\id\{i=j\}=\sum_{\ell,h}U_\ell(x)V_h(y)
+                    \id\{\ell=h\}\id\{i=j\}.
+\end{equation}
+Apply a two-cut decomposition to the two indicators on the right.
+A product $P(\ell,i)Q(h,j)$ becomes
+$(\sum_\ell U_\ell P(\ell,i))(\sum_h V_h Q(h,j))$.
+The other orientation swaps $i,j$. Thus each output product remains a
+single product on the required cut. In particular the widths acquire no
+extra factor of $M$. For two old summands, apply the same substitution
+to both pairs of auxiliary indices. Pokutta's balanced construction
+\cite[Theorem 2]{pok} also uses contraction of these indices.
+
+\pbreak
+\section{A mean-square construction in any fixed arity}
+We index all $2^{n-1}$ cuts, padding excluded ones by zero. This section
+uses only the upper direction of \eqref{eq:arc} and substitution.
+
+\begin{thm}[Mean-square sufficiency]\label{thm:mean}
+Assign real numbers $b_\sigma$ to the cuts in $\cuts_n$. If
+\begin{equation}\label{eq:mean}
+ \frac{1}{2^{n-1}}\sum_{\sigma\in\cuts_n} b_\sigma
+ \ \ge\ E=\sum_{j=1}^n w_j^2 ,
+\end{equation}
+there is an integral decomposition of $Y$ with exponent at most
+$\sqrt{b_\sigma}$ on every cut with $b_\sigma>0$ and with $X_\sigma=0$
+whenever $b_\sigma\le0$.
+\end{thm}
+
+\begin{proof}
+For $n=1$ use the diagonal expansion. Suppose $n\ge2$ and put $v=w_n$.
+Pair the two extensions of each prefix $\tau\in\cuts_{n-1}$. Assign to it
+\[
+ c_\tau=\frac{b_{\tau+}+b_{\tau-}}{2}-v^2 .
+\]
+Averaging gives at least $E-v^2$, so induction supplies the required
+decomposition on the first $n-1$ pairs. If $c_\tau\le0$, that summand is zero.
+Otherwise take its factor index, of upper exponent $u=\sqrt{c_\tau}$,
+and cross it with the last pair as in \eqref{eq:sub}. If both child budgets
+are positive, their sum is $2(u^2+v^2)$ and \eqref{eq:arc} applies.
+If one is nonpositive, the other is at least $2(u^2+v^2)\ge(u+v)^2$,
+so use the direct expansion on the latter alone. This gives exactly the
+required orientations and the asserted omissions.
+\end{proof}
+
+\begin{cor}[Simultaneous attainment of directional lengths]\label{cor:lengths}
+For any $v_j$ of lengths $w_j$ the entire profile $a_\sigma=h_\sigma$ is
+feasible with all zero-length cuts omitted. No common factor smaller than
+one on the positive lengths is feasible with those omissions.
+\end{cor}
+\begin{proof}
+The average of $\sigma_i\sigma_j$ vanishes for $i\ne j$, even with the
+first sign fixed. Expanding the squared norms gives
+$\avg_\sigma h_\sigma^2=E$. Apply Theorem~\ref{thm:mean}.
+The same vectors strictly obstruct a common decrease on the retained cuts.
+\end{proof}
+
+\phead{Proof of Theorem~\ref{thm:headline}.}
+Use three coplanar unit vectors at angles $0,120,240$ degrees.
+Their sum is zero. The all-positive cut has length zero and the other
+three have length two. Apply Corollary~\ref{cor:lengths}. Exchanging
+endpoints moves the omitted cut to any specified position. \hfill$\square$
+
+\phead{Range of the criterion.}
+For a family of $m$ cuts this gives the common upper bound
+$\sqrt{2^{n-1}E/m}$. The mean test alone need not be necessary.
+For two weights $2,1$, a single budget $3$ suffices by direct expansion,
+although $(3^2+0)/2<2^2+1^2$.
+
+\pbreak
+\section{Three pairs with separate rank bounds}\label{sec:three}
+Let the weights be $p,p,q$, with $p,q>0$. Use the following representatives.
+The first two signs coincide in $A,B$ and differ in $C,D$.
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Cut & Signs & Row variables & Column variables & Exponent & Length\\
+\midrule
+$A$ & $\cut{+++}$ & $x_1,x_2,x_3$ & $y_1,y_2,y_3$ & $a$ & $\norm{u+v+w}$\\
+$B$ & $\cut{++-}$ & $x_1,x_2,y_3$ & $y_1,y_2,x_3$ & $b$ & $\norm{u+v-w}$\\
+$C$ & $\cut{+-+}$ & $x_1,y_2,x_3$ & $y_1,x_2,y_3$ & $r$ & $\norm{u-v+w}$\\
+$D$ & $\cut{+--}$ & $x_1,y_2,y_3$ & $y_1,x_2,x_3$ & $r$ & $\norm{u-v-w}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $u,v,w$ have lengths $p,p,q$. Write $z_+=\max(0,z)$.
+
+\begin{thm}[Four cuts with one repeated budget]\label{thm:four}
+For $a,b,r\ge0$ put
+\begin{equation}\label{eq:H}
+ H=H(q,a,b)=\max\left\{a-q,\ b-q,\ \sqpos{\frac{a^2+b^2}{2}-q^2}\right\}.
+\end{equation}
+The profile $(a,b,r,r)$ is feasible if and only if
+\begin{equation}\label{eq:region}
+ \boxed{\quad H\ge 2p\qquad\text{or}\qquad H^2+r^2\ge 4p^2+q^2.\quad}
+\end{equation}
+One can simultaneously omit every zero-budget cut.
+\end{thm}
+
+\subsection{Construction}
+For $x>0$, the definition gives the exact equivalence
+\begin{equation}\label{eq:cap}
+ x\le H\quad\Longleftrightarrow\quad\mathcal C(x,q;a,b).
+\end{equation}
+Think of $x$ as the exponent on the $\cut{++}$ cut of the first two
+pairs before adjoining pair three. The two terms in the maximum that
+are linear in the budgets allow direct expansion.
+
+If $H\ge2p$, put the first two pairs entirely on $\cut{++}$ at exponent
+$2p$. Apply \eqref{eq:cap} and \eqref{eq:sub} to produce $A,B$ only.
+If $H=0$ and the second inequality in \eqref{eq:region} holds, use the
+$\cut{+-}$ cut alone at exponent $2p$ and cross with pair three at
+equal budgets $r,r$. This gives just $C,D$.
+
+In the remaining case $0<H<2p$, first use \eqref{eq:arc} on the first
+two pairs at exponents
+\[
+ x=H,\qquad y=\sqrt{4p^2-H^2}.
+\]
+Cross the first summand with pair three at budgets $a,b$ by \eqref{eq:cap}.
+For the second, $y^2+q^2\le r^2$, so equal budgets $r,r$ suffice.
+Every use of a vanishing budget is implemented by taking the opposite
+orientation alone or by deleting an entire branch.
+
+\pbreak
+\subsection{A simultaneous obstruction outside the region}
+Suppose both inequalities in \eqref{eq:region} fail. Choose
+\[
+ H<t<\min\{2p,\sqrt{4p^2+q^2-r^2}\}.
+\]
+Then $a,b<t+q$ and $a^2+b^2<2(t^2+q^2)$. These strict inequalities
+allow us to choose $z$ satisfying
+\begin{equation}\label{eq:interval}
+ \max\{-2tq,a^2-t^2-q^2\}<2tz<
+ \min\{2tq,t^2+q^2-b^2\}.
+\end{equation}
+Indeed, comparing either left endpoint with either right endpoint gives
+the three inequalities above and $tq>0$. Set
+\[
+ k=\sqrt{p^2-t^2/4},\qquad
+ u=(t/2,k,0),\quad v=(t/2,-k,0),\quad
+ w=(z,0,\sqrt{q^2-z^2}).
+\]
+The vectors have the required lengths. The sum $u+v$ lies on the first
+axis, while $u-v$ lies on the second axis and is orthogonal to $w$.
+Consequently
+\begin{align*}
+ h_A^2&=t^2+q^2+2tz>a^2,&
+ h_B^2&=t^2+q^2-2tz>b^2,\\
+ h_C^2&=h_D^2=4p^2-t^2+q^2>r^2.
+\end{align*}
+Section~\ref{sec:inputs} rules out this profile. This proves
+Theorem~\ref{thm:four}, including its boundary since the construction
+uses weak inequalities. \hfill$\square$
+
+\subsection{Removing a cut}
+Put $X_A=0$ and $b=s$. As $H(q,0,s)=(s-q)_+$ by
+$(s-q)^2-(s^2/2-q^2)=(s-2q)^2/2$ for $s\ge q$, and $H=0$ for
+$s\le q$, the least common exponent for $C,D$ is
+\begin{equation}\label{eq:curve}
+ r_{\min}(s)=
+ \begin{cases}
+ \sqrt{4p^2+q^2},&0\le s\le q,\\
+ \sqrt{4p^2+q^2-(s-q)^2},&q<s<2p+q,\\
+ 0,&s\ge 2p+q.
+ \end{cases}
+\end{equation}
+For $s\le q$ one may omit $B$ as well. For $q<s<2p+q$ take exponent
+$s-q$ on the first $\cut{++}$ summand and expand its last pair directly
+on $B$. At $s=2p+q$ cut $B$ alone suffices, so the left limit $q$ in
+\eqref{eq:curve} differs from the attained value zero.
+
+Setting $s=r$ gives the least common three-cut exponent
+$(q+\sqrt{q^2+8p^2})/2$. For $p=q=1$ the construction first uses
+$1,\sqrt3$. The first term expands directly at exponent $2$ and the
+second splits into two terms at exponent $\sqrt{3+1}=2$.
+
+\pbreak
+\subsection{Allowing a fourth cut}
+For unit weights a different experiment assigns $s$ to $A$ and the same
+budget $r$ to all three other cuts. The exact criterion simplifies to
+\begin{equation}\label{eq:except}
+ \boxed{\quad s\ge3\qquad\text{or}\qquad s^2+3r^2\ge12.\quad}
+\end{equation}
+Sufficiency follows by direct expansion or Theorem~\ref{thm:mean}.
+For necessity assume $s<3$ and $s^2+3r^2<12$. Then $r<2$ and
+$s^2+r^2<10$, so $H<2$ in \eqref{eq:H} with $a=s$, $b=r$, $q=1$.
+Also $(s^2+r^2)/2-1<5-r^2$ and $r-1<1<\sqrt{5-r^2}$.
+For $s\ge1$ we have
+$(s-1)^2+r^2<5-2s(3-s)/3\le5$, while $s<1$ gives $s-1<0$.
+Thus $H^2+r^2<5$, which contradicts \eqref{eq:region}.
+
+\begin{center}
+\includegraphics[width=\linewidth]{frontiers.pdf}\par
+\small\emph{Figure 1.} Least common exponent on the remaining cuts, for unit
+weights. Open circles show left limits. The filled point gives the value at $s=3$.
+\end{center}
+
+\phead{An unequal-weight consequence.}
+Allow just the three single-minus cuts, reversing $D$ as necessary.
+Give cut $i$ budget $\lambda w_i$, where $w_1,w_2,w_3$ are arbitrary positive
+weights and $L=\max_i w_i$. The least $\lambda$ is
+\begin{equation}\label{eq:proportion}
+ \lambda_*=\min(2,W/L).
+\end{equation}
+Indeed, $\lambda=2$ passes \eqref{eq:mean} and $W/L$ permits a direct cut.
+If $2L\le W$, take vectors of lengths $w_i$ that close a triangle.
+The single-minus lengths are $2w_i$. Otherwise point a longest vector
+in one direction and the other two oppositely. The distinguished cut
+has length $W$, and each other cut $i$ has length $2L-W+2w_i>2w_i$.
+Both placements exclude every smaller $\lambda$.
+
+\pbreak
+\section{Products of restricted families}\label{sec:product}
+Take two matchings on disjoint variables with cut families $\Flow,\mathcal G$.
+Choose representatives with first sign positive in each block. The product
+family consists of
+\[
+ (\sigma,\eta\tau),\qquad \sigma\in\Flow,\quad
+ \tau\in\mathcal G,\quad \eta\in\{+1,-1\}.
+\]
+The construction below uses both relative orientations. For
+offsets $c_\sigma\in\R$, define the directional value
+\begin{equation}\label{eq:val}
+ V_{\Flow}(c)=
+ \max_{\norm{v_j}=w_j}\ \min_{\sigma\in\Flow}
+ \left(\norm{\sum_j\sigma_jv_j}^{\,2}-c_\sigma\right).
+\end{equation}
+The maximum exists since $n$ vectors span at most $n$ dimensions and
+the product of the corresponding spheres is compact. At a level $t$,
+use squared budgets $c_\sigma+t$, omitting all nonpositive entries as
+in Theorem~\ref{thm:mean}. The direction test rules out $t<V_\Flow(c)$.
+
+Call the value \emph{attained by a decomposition} if an integral construction
+exists at $t=V_\Flow(c)$ with these omissions. This always holds for one
+pair, for two pairs, and for the three-pair family of Theorem~\ref{thm:four}
+with equal offsets on $C,D$. To see this, replace negative squared budgets
+at the value by zero. Failure of the relevant test would give a strict
+directional violation even after this replacement. The constructions
+drop the zero entries. With $A$ omitted, use \eqref{eq:curve} and restrict the obstruction to $B,C,D$.
+For two pairs, failure of \eqref{eq:arc} gives $a,b<u+v$ and
+$a^2+b^2<2(u^2+v^2)$. Choose twice the inner product strictly between
+$\max(-2uv,a^2-u^2-v^2)$ and $\min(2uv,u^2+v^2-b^2)$ to violate both budgets.
+
+\begin{thm}[Addition of levels]\label{thm:product}
+Give the product cuts squared budgets
+\[
+ b_{\sigma,\tau,\eta}=c_\sigma+e_\tau+t .
+\]
+If both local directional values are attained by decompositions, the least
+feasible level is exactly $V_{\Flow}(c)+V_{\mathcal G}(e)$, with nonpositive
+entries omitted. At larger levels the same construction suffices.
+\end{thm}
+\begin{proof}
+Write $x=V_\Flow(c)$, $y=V_{\mathcal G}(e)$. Put local maximizing
+configurations in orthogonal subspaces. Each combined squared length
+is the sum of its two local squared lengths, hence is at least
+$c_\sigma+e_\tau+x+y$. This rules out $t<x+y$ on every active cut.
+Conversely, for any placement choose a minimizing cut in each block.
+At least one of the two relative signs gives a nonpositive cross term.
+Thus the product directional value itself equals $x+y$.
+
+For the construction, multiply the two local decompositions. A pair of
+nonzero summands has factor indices of upper exponents
+$\sqrt{c_\sigma+x},\sqrt{e_\tau+y}$. Apply a balanced two-cut crossing
+to their two indices and substitute as in \eqref{eq:sub}. Each orientation
+uses exponent at most $\sqrt{c_\sigma+e_\tau+x+y}$. Omitted local terms
+contribute nothing. A nonpositive total requires an omitted local term.
+\end{proof}
+
+\pbreak
+\subsection{Examples and scope}
+\phead{A family with arbitrarily many pairs.}
+In each of $k$ disjoint triples of unit pairs, allow exactly the three
+single-minus cuts up to reversal. Permit independent reversals of the
+blocks modulo one global reversal. The number of cuts is $3^k2^{k-1}$.
+Each triple has zero-offset directional value $4$ by the equilateral
+placement and Theorem~\ref{thm:headline}. Applying
+Theorem~\ref{thm:product} repeatedly gives the sharp common exponent
+\[
+ 2\sqrt{k}\qquad\text{on }3k\text{ pairs}.
+\]
+For two triples, there are $18$ allowed cuts out of $32$ and the answer
+is $2\sqrt2$. For the full family the exponent is $\sqrt6$ by
+\cite[Theorem 1.1]{sra}. For general weights on the full family,
+orthogonal vectors in Corollary~\ref{cor:lengths} recover $\sqrt E$.
+
+\phead{Nonconstant budgets.}
+On a unit triple with four cuts, give $A$ offset $4$ and the others
+offset $0$. Formula~\eqref{eq:except} gives the least level $2$, and
+the proof of Theorem~\ref{thm:four} gives strict obstructions just below
+this level. Take two such triples. If a product cut uses $A$ in $j$
+blocks, its squared allowance is $4j+t$. The least $t$ is $4$. Thus the
+three distinct width exponents at the boundary are $2,\sqrt8,\sqrt{12}$.
+
+\phead{A finite check.}
+On binary symbols let $J(i,j)=j-i$ and $\delta_{ij}=\id\{i=j\}$.
+A direct check gives
+\[
+ \delta_{ac}\delta_{bd}=\delta_{ab}\delta_{cd}+J(a,d)J(c,b).
+\]
+Use $(a,b,c,d)=(x_1,x_2,y_1,y_2)$. Multiply by $\delta_{x_3y_3}$.
+Put the first term on $B$, and split the second by the common value
+of $x_3,y_3$, assigning $0$ to $C$ and $1$ to $D$. This gives widths
+$(2,1,1)$. For two such triples use the displayed identity again on
+two indices of width two. For smaller index pairs split the diagonal
+entries between the two orientations according to the parity of the
+index sum. The resulting six-pair identity uses $14$ nonzero terms
+of rank one, as can be checked on all $2^{12}$ entries.
+It illustrates substitution without providing the asymptotic estimate.
+
+\phead{The role of cancellation.}
+Over the reals suppose each summand is entrywise nonnegative. Every
+summand must vanish wherever the target is zero. Each is therefore
+diagonal up to permutation on its designated cut, and its rank equals
+the number of its nonzero entries. The supports must cover all
+$\prod_j N_j$ target ones. With $m$ cuts the least common width is
+$\lceil(\prod_j N_j)/m\rceil$, attained by distributing the ones evenly.
+In particular the exponent stays $W$ for fixed $m$.
+
+\phead{Limits.}
+The mean test is sufficient in general. Theorem~\ref{thm:four} uses the
+equal first two weights to place $u+v$ perpendicular to $u-v$. Its proof
+also uses the common budget on $C,D$. The product result requires
+additive squared allowances and both relative orientations. These arguments
+leave general unequal profiles and arbitrary cut families untreated.
+
+\pbreak
+\section{Approximation and arithmetic tensor geometry}\label{sec:error}
+Here all logarithms are binary unless marked $\ln$. Put the endpoints
+at $\pm v_j/w_j$ as in Section~\ref{sec:inputs}. Write $S$ for the set of
+sites and $\Delta=\Delta(S)>0$ for the normalized mean width of their
+convex hull \cite[Theorem 5.3]{euc}. Denote by $\price$ the supremum of
+ordinary compatible prices on the entire ambient Euclidean space over
+$\R$ or $\mathbb C$. Define
+\[
+ w(Y)=2\sum_j\log N_j,\qquad
+ X=\sum_{\sigma\in\Flow}X_\sigma,\qquad \Lambda=w(Y)-\price(X).
+\]
+A wire of size $N$ and length $\ell$ costs $\ell\log N$. Any tensor on
+these indices can be gathered at the origin at cost $w(Y)$, since each
+index has unit distance to the origin. The excess gathering cost is zero.
+
+\phead{A strict obstruction gives a price gap.}
+For a simultaneous strict violation let $\mu=\min_{\sigma\in\Flow}
+(h_\sigma-a_\sigma)>0$. For nonzero $X$ satisfying the stated width bounds,
+\begin{equation}\label{eq:gap}
+ \Lambda\ \ge\ (g+o(1))\log d-\Delta\log|\Flow|,
+ \qquad g=\mu^2/W.
+\end{equation}
+Indeed, use \cite[Lemma 2.1]{zrl} with the actual weights
+$\log_d N_j$ and the logarithmic ranks on nonzero summands. The bound
+holds for each ordinary price, and summing $m$ terms increases the maximum
+by at most $\Delta\log m$. Uniform estimates on the widths give a uniform
+$o(1)$ here. Concretely, for a single cut move the two factor sites
+from the origin by $\pm x$ along the direction of the signed sum.
+The unit-vector inequality
+$\norm{u-xz}\le1-x\langle u,z\rangle+x^2/2$ bounds the saving in units
+of $\log d$ from below by
+$2x(h_\sigma-a_\sigma)-Wx^2+o(1)$. Taking
+$x=(h_\sigma-a_\sigma)/W$ gives the claimed coefficient.
+
+\phead{Ordinary approximation.}
+For $X\ne0$ write
+$\gamma=|\langle X,Y\rangle|/(\norm X_F\norm Y_F)$.
+By \cite[Corollary 7.2]{zrl}, $\gamma^2\le
+|\Flow|d^{-g/\Delta+o(1)}$. Projection onto the span of $X$ shows that
+$\norm{Y-X}_F^2/\norm Y_F^2\ge1-\gamma^2$. Thus no fixed error below one
+is possible outside any of our sharp regions. On the feasible side the
+integral construction has zero error.
+
+\phead{Modular approximation.}
+Now take real summands, integers $B\ge0$, $Q\ge1$, and require
+\[
+ X\in(2^{-B}\Z)^{\mathrm{entries}},\qquad
+ G\in(2^Q\Z)^{\mathrm{entries}},\qquad
+ \eps=\frac{\norm{Y-X-G}_F}{\norm Y_F}.
+\]
+Only the sum $X$ is constrained to the fine grid. The correction $G$
+may vary entry by entry. We measure relative Frobenius error on the
+entire table. The exact constructions satisfy these requirements for
+every $B,Q$ with $G=0$. The converse uses the fixed-modulus amplification
+of Feng \cite[Lemma 14.3b and Corollary 14.4]{feng}, also applied to
+antipodal matchings in \cite{ell}. We keep a finite estimate explicit.
+
+\pbreak
+\subsection{A finite error bound}
+\begin{prop}\label{prop:finite}
+For $X\ne0$ let $k\ge1$ be an integer, $t=(1+kB/Q)^{-1}$,
+$M=\log(2\mathrm e/t)$ and $A=\Lambda/\Delta-\log k$.
+If $A>M$, then
+\begin{equation}\label{eq:finite}
+ \eps^k\ \ge\ \frac{2^{\,t(1-M/A)}-1}{3}.
+\end{equation}
+In particular, whenever $k(1+kB/Q)\le 2^{\Lambda/\Delta}/(4\mathrm e)$,
+\begin{equation}\label{eq:finite2}
+ 1-\eps\ \le\ \frac1k\ln\!\left(\frac{3(1+M)}{t\ln 2}\right).
+\end{equation}
+\end{prop}
+\begin{proof}
+We may suppose $\eps<1$. Put $V=Y-G$, $L=V-X$, and set
+\[
+ Z_k=V^{\otimes k}-L^{\otimes k},\qquad
+ G_k=Y^{\otimes k}-V^{\otimes k}.
+\]
+The table $Z_k$ lies on the $2^{-kB}$ grid and $G_k$ is still divisible
+by $2^Q$, since $V$ is integral and congruent to $Y$. The remaining
+error is $L^{\otimes k}$ of relative norm $\eps^k$. In particular $Z_k$
+cannot vanish, since a multiple of $2^Q$ differs from each target one
+by at least one. Group copies at each site. This keeps $\Delta$ fixed
+and multiplies the target and gathering costs by $k$.
+
+Following \cite[(14.7)--(14.8)]{feng}, telescope
+\[
+ Z_k=\sum_{j=0}^{k-1}V^{\otimes j}\otimes X\otimes L^{\otimes(k-1-j)}.
+\]
+Each nonzero term has price at most $(k-1)w(Y)+\price(X)$ by gathering
+the other factors. Hence $kw(Y)-\price(Z_k)\ge\Lambda-\Delta\log k$.
+Put $\alpha=\log(1+3\eps^k)$. For $\alpha<t$, modular comparison
+\cite[Theorems 5.8 and 8.1]{atg}, with bit counts $kB,Q$, gives
+\[
+ (t-\alpha)A\le H_2(t)+tH_2(\alpha/t)\le t\log(2\mathrm e/t)=tM.
+\]
+Here $H_2$ denotes binary entropy and $H_2(t)\le t\log(\mathrm e/t)$.
+We obtain $\alpha\ge t(1-M/A)$, also true when $\alpha\ge t$.
+Inverting the logarithm proves \eqref{eq:finite}.
+
+Under the additional condition $A\ge1+M$, so $1-M/A\ge1/(1+M)$.
+Now $2^z-1\ge z\ln 2$ gives $\eps^k\ge t\ln 2/[3(1+M)]$.
+Use $1-\eps\le-\ln\eps$ to obtain \eqref{eq:finite2}.
+\end{proof}
+
+For example, $\Lambda/\Delta\ge24$, $B/Q=1$ and $k=1200$ satisfy
+the second test and imply $\eps>0.9906$. This is an example of a
+specified price gap, independent of how that gap was obtained.
+
+\pbreak
+\subsection{Rates below a feasible boundary}
+Fix width bounds for each $d$, and let $E_d$ be the infimum of the
+modular error over all admissible summands and corrections. The zero
+output has error one. If $X=0$, even the best correction has error at
+least one, so it suffices to consider nonzero sums.
+
+\begin{cor}\label{cor:rates}
+Suppose $\Lambda\ge(g+o(1))\log d$ uniformly, with $g>0$, and
+$B/Q\le C d^\gamma$ for constants $C>0$, $\gamma\ge0$. For every
+$\delta>0$ with $2\delta+\gamma<g/\Delta$,
+\begin{equation}\label{eq:rate}
+ 0\le 1-E_d=O\bigl((\log d)d^{-\delta}\bigr).
+\end{equation}
+If the gap is at least $g\log d-O(1)$, the same estimate holds at
+$2\delta+\gamma=g/\Delta$, provided $\delta>0$.
+\end{cor}
+\begin{proof}
+Take $k=\lfloor d^\delta\rfloor$. Then $k(1+kB/Q)=O(d^{2\delta+\gamma})$
+and $2^{\Lambda/\Delta}\ge d^{g/\Delta+o(1)}$. Thus the test in
+Proposition~\ref{prop:finite} holds eventually. The logarithm on the
+right of \eqref{eq:finite2} is $O(\log d)$. At equality take
+$k=\lfloor c d^\delta\rfloor$ with a sufficiently small fixed $c>0$.
+\end{proof}
+
+\noindent In particular, at bounded $B/Q$ every strict obstruction in this
+paper forces $E_d\to1$. Consequently the sharp exact regions are unchanged
+for any fixed relative error below one in this model.
+For $B=0$, $t=1$ and \eqref{eq:finite2} gives the stronger
+$1-E_d=O(d^{-\delta})$ for every $\delta<g/\Delta$.
+
+\phead{The three-cut example.}
+For $N_j=d$ and three widths at most $d^r$, $0\le r<2$, use the regular
+hexagon in the proof of Theorem~\ref{thm:headline}. Here $\Delta=3$.
+For the single-minus cut $i$, place the row and column factors at
+$-xv_i,xv_i$, with $0\le x\le1$. The three distances on each side are
+$1-x,\sqrt{1-x+x^2},\sqrt{1-x+x^2}$. The price before summing is at most
+\[
+ 2\bigl[1-x+2\sqrt{1-x+x^2}+rx\bigr]\log d .
+\]
+Minimizing this convex expression gives
+$x=\frac12(1-\sqrt3(r-1)/\sqrt{4-(r-1)^2})\in[0,1]$. Subtracting
+the price from $6\log d$ and accounting for the three summands gives
+\[
+ \Lambda\ge g_*(r)\log d-3\log 3,\qquad
+ g_*(r)=5-r-\sqrt{12-3(r-1)^2}>0 .
+\]
+Indeed, the difference of the squares under comparison is $4(2-r)^2$.
+At $r=1.5$ the gap coefficient is about $0.145898$ and bounded $B/Q$
+permits $\delta=g_*(1.5)/6\approx0.024316$. This is an asymptotic
+estimate, with no claim of an optimal decay rate.
+
+\pbreak
+\section{A nonuniform example and a transfer principle}\label{sec:fidelity}
+In this section we work over $\R$ or $\mathbb C$ with ordinary approximation.
+For pair $j$, let $\pi_{ji}$ be a decreasing probability vector of finite
+length, possibly varying with $d$. Replace the flat target by the unit tensor
+\[
+ T_d=\bigotimes_{j=1}^n\left(\sum_i\sqrt{\pi_{ji}}\,e_i\otimes e_i\right).
+\]
+Independently draw $I_j$ with these probabilities and suppose
+$Z_d=(\log_d I_j)_j$ converges in distribution to $Z$ in $\R^n$,
+with $Z_j>0$ almost surely. Let $F_d$ be the supremum of
+$|\langle X,T_d\rangle|^2/\norm X_F^2$ over nonzero sums on $\Flow$ with
+widths bounded by fixed $m_\sigma(d)=d^{a_\sigma+o(1)}$, $a_\sigma>0$.
+The infimum squared error is $1-F_d$ by rescaling.
+
+The next statement adapts the dyadic argument of Houlberg
+\cite[Theorem 1]{houl} to prescribed cuts and separate budgets.
+Let $\mathcal U$ be the union of the open boxes $\prod_j(0,v_j)$ such
+that the flat problem of dimensions $\lceil d^{v_j}\rceil$ is feasible
+at some exponents $b_\sigma<a_\sigma$ on every allowed cut. Let
+$\mathcal D$ be the set of positive weight vectors admitting a simultaneous
+strict directional obstruction at the budgets $a_\sigma$.
+
+\begin{prop}[Transfer from flat targets]\label{prop:transfer}
+With this notation,
+\[
+ \Pr(Z\in\mathcal U)\le\liminf F_d\le\limsup F_d
+       \le 1-\Pr(Z\in\mathcal D).
+\]
+\end{prop}
+\begin{proof}
+Take a finite union of the defining boxes. Truncate to the corresponding
+union of index sets $i_j\le\lceil d^{v_j}\rceil$ for all $j$. Each box
+truncation can be made by scaling one endpoint per pair in a flat
+decomposition. Intersections are restrictions. Inclusion--exclusion costs
+a constant factor, absorbed by the strict slack on each cut. The resulting
+fidelity is the retained mass. A countable subcover exists by second countability. The open-set
+inequality followed by exhaustion by finite unions gives the lower bound.
+
+For the upper bound, cover any compact $K\subset\mathcal D$ by finitely
+many bounded open neighborhoods with closures inside the positive orthant.
+Choose each so that one placement of unit directions has a fixed strict
+margin throughout, by continuity. Write $O$ for their union. Group the
+indices into dyadic bins $2^{\ell_j}\le i_j<2^{\ell_j+1}$ and keep aside
+bins with $\ell/\log d\in O$. There are $O((\log d)^n)$ of them. On each
+such bin pad to dimensions $2^{\ell_j}$. The ordinary correlation bound in
+Section~\ref{sec:error} is at most $d^{-c}$ in absolute correlation for
+some uniform $c>0$ by the finite cover.
+
+\noindent
+Normalize $\norm X_F=1$. Project onto the bin at both ends and transfer
+the diagonal multipliers $\sqrt{\pi_{ji}}$ to one endpoint of $X$.
+This preserves the rank bounds. Since $\pi_{ji}\le1/i$, the multiplier
+norm is at most $2^{-\sum_j\ell_j/2}$, exactly canceling the norm of the
+flat identity in the correlation estimate. Each such bin contributes at
+most $d^{-c}$ to the pairing. Their total is $o(1)$. The remaining pairing
+is at most the square root of the remaining mass. As
+$\ell/\log d$ differs from $Z_d$ by $o(1)$, the limiting upper bound on
+$F_d$ is at most $1-\Pr(Z\in O)$. Exhaust $\mathcal D$ by compact sets.
+\end{proof}
+
+\pbreak
+\subsection{Two flat pairs and a harmonic spectrum}
+Take the first two pairs uniform on $[d]$, and the third with
+$\pi_{3i}=1/(iH_d)$ for $1\le i\le d$, where $H_m=\sum_{i=1}^m1/i$.
+Then $Z=(1,1,U)$ with $U$ uniform on $[0,1]$, since
+$H_{\lfloor d^u\rfloor}/H_d\to u$ for $0\le u\le1$.
+
+Use the nested cut families in the table and the same exponent $r>0$
+on each permitted cut. Write $[z]_0^1=\min(1,\max(0,z))$.
+The middle column gives the least common exponent on a flat target with
+weights $(1,1,u)$. The last column gives the limiting squared fidelity.
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Allowed cuts & Flat exponent $R(u)$ & $\lim F_d(r)$\\
+\midrule
+$B$ & $2+u$ & $[r-2]_0^1$\\
+$B,C$ & $\sqrt{1+(1+u)^2}$ & $[\sqrt{(r^2-1)_+}-1]_0^1$\\
+$B,C,D$ & $(u+\sqrt{u^2+8})/2$ & $[r-2/r]_0^1$\\
+$A,B,C,D$ & $\sqrt{2+u^2}$ & $[\sqrt{(r^2-2)_+}]_0^1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed, $B,C$ group the first pair against the last two, of combined
+weight $1+u$. The other rows use direct expansion, \eqref{eq:curve}
+and orthogonal directions, respectively. If $r>R(u)$, a sufficiently small common dilation
+of the three weights preserves strict slack. If $r<R(u)$ the corresponding
+directional test gives a strict obstruction. The boundary has probability
+zero. Proposition~\ref{prop:transfer} therefore gives $\Pr(R(U)<r)$,
+which yields the formulas above by inversion.
+\begin{center}
+\includegraphics[width=.97\linewidth]{fidelity.pdf}\par
+\small\emph{Figure 2.} Limiting squared fidelity as a function of $r$.
+At $r=\sqrt3$ the four values are $0,\sqrt2-1,1/\sqrt3,1$, respectively.
+\end{center}
+
+\pbreak
+\section{Relation to prior work and verification}
+For $n=3$ unit pairs the least common exponents with one, two, three
+or four distinct cuts are, respectively,
+\[
+ 3,\qquad \sqrt5,\qquad 2,\qquad \sqrt3 .
+\]
+One cut gives an identity matrix up to a permutation. Two cuts group the
+pairs into weights $1,2$ in \eqref{eq:arc}. The four-cut case is the
+full partial-transpose rank result of Sra \cite{sra}. For fixed arity the
+sum and the maximum of the widths differ by a bounded factor.
+Our focus is the simultaneous assignment of individual exponents, including
+vanishing summands. The setting is related to the restricted partition
+rank of products of diagonal tensors \cite{peng}. Houlberg \cite{houl}
+studies fidelity and cancellation for bipartite products under a common
+rank budget. The cycle problem in \cite[Section 8.4]{zrl} has a different
+incidence pattern.
+
+The simultaneous geometric obstruction and the equilateral threshold
+are already in \cite{ell}. The construction combines shifted crossing
+\cite{euc,zrl} with grouped substitution \cite{sra,pok}. The quantitative
+estimates apply Feng's entropy argument \cite{feng} to explicit price gaps.
+No independent proof of the spectral or modular comparison theorems is
+claimed here.
+
+\phead{Verification scope.}
+A separate Lean development checks the finite substitution and
+fusion identities over a commutative semiring. It checks the mean-square
+construction assuming the two-cut upper theorem. It also checks
+Theorem~\ref{thm:four}, the omission statement \eqref{eq:curve} in
+inequality form, and \eqref{eq:except} under two explicit inputs, crossing
+sufficiency and the simultaneous direction obstruction. Equal first
+dimensions are used in that file. Different dimensions of equal exponent
+reduce to this case by padding to their maximum for the construction and
+restricting to their minimum for the converse.
+
+For products the files verify the profile construction and the scalar
+max--min argument, with the geometric realization and the local inputs
+stated as hypotheses. The formalization also checks the scalar inferences in Proposition~\ref{prop:finite}
+from the comparison inequality. The cited theorems, the tensor-power
+comparison itself and Proposition~\ref{prop:transfer} are outside that check. Finite checks use exact integer
+identities and rational inequalities, separately from decimal illustrations.
+
+\phead{Use of artificial intelligence.}
+An OpenAI Codex assistant developed the formulations and arguments in this
+draft from a research direction proposed by a human user. It searched the
+literature, wrote the mathematical arguments, Lean files and numerical tests,
+and drafted the manuscript. No human has yet checked and understood any part of this draft.
+
+\pbreak
+\begin{thebibliography}{9}
+\setlength{\itemsep}{11pt}
+\raggedright
+\bibitem{feng}
+Pengbin Feng.
+\emph{Arithmetic Tensor Geometry and the Cost of Sharing Information}.
+\href{https://arxiv.org/abs/2612.21913v1}{arXiv:2612.21913v1},
+14 December 2026. See Lemma 14.3b and Corollary 14.4.
+
+\bibitem{houl}
+Anders Houlberg.
+\emph{Approximation by sums across transversal cuts}.
+Version 1.1.0, 14 December 2026.
+\href{https://doi.org/10.5281/zenodo.25212221}{doi:10.5281/zenodo.25212221}.
+\href{https://aixiv.online/pdf/2612.06598}{Full text}.
+
+\bibitem{ell}
+liyunyi.
+\emph{The Antipodal Elliptope Theorem: Semidefinite Geometry,
+Walsh--Hadamard Optimality, and Exact Thresholds for Arbitrary
+$m$-Way Competing Tensor Factorizations}.
+17 December 2026.
+\href{https://doi.org/10.5281/zenodo.25313109}{doi:10.5281/zenodo.25313109}.
+\href{https://github.com/earthking11/aimath/blob/main/paper/elliptope_crossing.tex}{Source of Theorems 1.1 and 1.4}.
+
+\bibitem{euc}
+OpenAI (with community contributions).
+\emph{Euclidean geometry in the asymptotic spectrum of tensors}.
+\href{https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{PDF dated 10 December 2026}.
+See Theorems 1.1, 4.1 and 5.3.
+
+\bibitem{atg}
+OpenAI.
+\emph{Arithmetic tensor geometry}.
+\href{https://mathcommunity.github.io/oai-math-revised/papers/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{PDF dated 9 December 2026}.
+See Theorems 5.8 and 8.1.
+
+\bibitem{peng}
+Xuyang Peng.
+\emph{Restricted partition rank of products of diagonal tensors}.
+\href{https://hexagonmath.org/pdf/2611.01470v1}{Hexagon 2611.01470v1}, 2026.
+
+\bibitem{pok}
+Sebastian Pokutta.
+\emph{Exact-energy crossing decompositions and balanced fusion}.
+\href{https://lemmata.iol.berlin/energy-shell-crossings/}{Lemmata Repository},
+version 1, 27 November 2026. See Theorem 2.
+
+\bibitem{sra}
+Suvrit Sra.
+\emph{Euclidean Tensor Prices and Sharp Multiquadratic Composition Bounds}.
+\href{https://hexagonmath.org/pdf/2611.01066v1}{Hexagon 2611.01066v1},
+25 November 2026. See Theorem 1.1 and Lemma 4.2.
+
+\bibitem{zrl}
+Zetong Zhu, Jiankang Ren and Qianli Liu.
+\emph{Sharp Two-Cut Trade-offs and Three-Cut Separations for Restricted Partition Rank}.
+\href{https://arxiv.org/abs/2612.31998v1}{arXiv:2612.31998v1},
+19 December 2026. See Lemma 2.1, Theorem 2.2 and Corollary 7.2.
+\end{thebibliography}
+\end{document}
