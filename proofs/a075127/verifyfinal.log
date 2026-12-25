@@ -1,0 +1,2 @@
+'safeConditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerGapBridge.gapTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
