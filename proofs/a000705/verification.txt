@@ -1,0 +1,114 @@
+A000705 | Independent verification of the assembled proof
+Final theorem   A000705.fromOAI
+Result          PASS, 134290 declarations, 0 errors, 3 standard Lean axioms
+No premise for the four exponentials theorem in this final result.
+The two source trees were linked in Lean export format. WithOAI.lean is an illustration only.
+No Left to Solve submission or site verification is implied.
+
+1. Local conditional proof and audit
+Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6), Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+lean -j 4 -R work/v4 -o work/v4/A000705.olean work/v4/A000705.lean   [exit 0]
+'A000705.no_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A000705.prime_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j 3 -R work/v4 -o work/v4/Audit.olean work/v4/Audit.lean   [exit 0]
+'A000705.Audit.checkedH3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A000705.Audit.checkedH2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A000705.Audit.checkedTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j 2 --run work/Replay.lean   [exit 0]
+Replayed A000705 using LeanChecker.replayFromImports
+Replayed Audit using LeanChecker.replayFromImports
+
+2. Comparison against the Left to Solve statement and reductions
+Matched (whitespace normalized): original IsSHC and local IsSHC
+Matched (whitespace normalized): original target and Audit.Target
+Matched (whitespace normalized): original target and prime_ratio conclusion
+Matched (whitespace normalized): original target and WithOAI statement
+Matched (whitespace normalized): R1.H2 and Audit.H2
+Matched (whitespace normalized): R1.H2.R2.H3 and Audit.H3
+Target: ∀ m n : ℕ, IsSHC m → IsSHC n → m < n → (∀ k, m < k → k < n → ¬ IsSHC k) → ∃ p : ℕ, p.Prime ∧ n = p * m
+
+3. Input checks and link
+Upstream proof  https://math.mit.edu/~drew/schanuel/exports/FourExponentials.solution.ndjson.zst
+Lean 4.34.1, OpenAI math 0a7d702ba75d, Mathlib d13f23b7
+Only the solution was used as the upstream proof. SHA-256 after decompression
+challenge 6f5e99cbce51210bc1ed6f13d37413c658fcba9f2d8917453245a5826f55b06a OK
+solution c6f576896a96c802a19c76ddf4357753ec233faff2b315e798f239bd3f0dcc53 OK
+node --max-old-space-size=4096 join.cjs index / join / audit   [each exit 0]
+[
+  [ 'A000705.FourExponentials', 'definition matched', 2043445 ],
+  [ 'OMA.S_oeis_a000705.IsSHC', 'definition matched', 25167768 ]
+]
+Checked 116 appended declarations, zero new axioms.
+Exact expression match for the entire conclusion of A000705.prime_ratio, type index 25175825
+A000705.fromOAI = A000705.prime_ratio applied to OAI.NumberTheory.Transcendence.Exponential.four_exponentials_conjecture
+File hashes (SHA-256)
+37c5505a2125cdfbda239e94ba7c4c6604219bb314ec00eca1936a485a638a3d  joint.ndjson
+398041baed3cdd12face0d2c005cfb2ac286ac1bc0c78558ebe0d5c01f10b77d  proof-tail.ndjson
+8ccc49795ae6a9658979a16c6692ba555bcec73eaddc653c843ba73cb180d34d  local.ndjson
+
+4. Independent kernel check of joint.ndjson
+Nanoda 0.4.17, included in Lean v4.36.0 Windows
+Binary SHA-256    a76bed8bc1091842ea7f85996464687ca3945edc6f8194237bf6963503d2d31b
+nanoda_bin.exe parallel.json   [exit 0, identical config shipped as check.json]
+The printer suppresses the proof bodies with underscores.
+def OMA.S_oeis_a000705.IsSHC (a._@._internal._hyg.0 : Nat) : Prop :=
+  And (LE.le (OfNat.ofNat 1) a._@._internal._hyg.0)
+    (Exists
+      (fun (ε : Real) =>
+      And (LT.lt (OfNat.ofNat 0) ε)
+        (forall (k : Nat),
+        LE.le (OfNat.ofNat 1) k → LE.le
+          (HDiv.hDiv (Nat.cast (Finset.card (Nat.divisors k))) (HPow.hPow (Nat.cast k) ε))
+          (HDiv.hDiv (Nat.cast (Finset.card (Nat.divisors a._@._internal._hyg.0)))
+            (HPow.hPow (Nat.cast a._@._internal._hyg.0) ε)))))
+
+def A000705.FourExponentials :
+  Prop :=
+  forall (x y : Fin (OfNat.ofNat 2) → Complex),
+  LinearIndependent Rat x → LinearIndependent Rat y → Exists
+    (fun (i : Fin (OfNat.ofNat 2)) =>
+    Exists (fun (j : Fin (OfNat.ofNat 2)) => Transcendental Rat (Complex.exp (HMul.hMul (x i) (y j)))))
+
+theorem A000705.prime_ratio (four : A000705.FourExponentials) :
+  forall (m n : Nat),
+  OMA.S_oeis_a000705.IsSHC m → OMA.S_oeis_a000705.IsSHC n → LT.lt m n → (forall (k : Nat),
+    LT.lt m k → LT.lt k n → Not (OMA.S_oeis_a000705.IsSHC k)) →
+  Exists (fun (p : Nat) => And (Nat.Prime p) (Eq n (HMul.hMul p m))) :=
+  _
+
+theorem A000705.fromOAI :
+  forall (m n : Nat),
+  OMA.S_oeis_a000705.IsSHC m → OMA.S_oeis_a000705.IsSHC n → LT.lt m n → (forall (k : Nat),
+    LT.lt m k → LT.lt k n → Not (OMA.S_oeis_a000705.IsSHC k)) →
+  Exists (fun (p : Nat) => And (Nat.Prime p) (Eq n (HMul.hMul p m))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 134290 declarations with no errors
+
+5. Reconstructed offline from the downloaded MIT .zst and included proof-tail.ndjson
+node restore.cjs ../FourExponentials.solution.ndjson.zst   [exit 0, SHA-256 identical]
+node verify.cjs ../nanoda_bin.exe   [exit 0]
+Checked upstream proof and combined SHA-256. Checking proof terms...
+Checked 134290 declarations with no errors
+Verified A000705.fromOAI.
+Reverse extraction of the MIT prefix via extract-base.cjs also matched its expected SHA-256.
+
+6. Hashes of supporting files (Chinese guide updated for this public edition)
+0b2b56aca64e332eb8641f2f2134c0c8ba6878b0d1706c54722be484286f17e3  A000705-证明.md
+3327f9effb58af2d969c4b599b417ff0697b4c1a5910285653dc0a98459224b3  A000705.lean
+cfe7db510eda880fa24adb04a8a3ed7d79ac8dfec145027928f69da9028d8de0  Audit.lean
+727a8fd9e733d4e77a630dbac1b848b1cd89d58760b4e89637b7730f5dca2b83  check.json
+d587115e69630c843d9d32b457a0f61077334e64351d7d05afea843f9ca98c82  extract-base.cjs
+38f35292158ce8d1a26408bf4b93de1e6a32eb3eb5a32ce758029c9089956e71  join.cjs
+cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  LICENSE.txt
+aa99385910011986f5275b5b98a22fcc7c720f2fb3ae3a9b182db212608b1104  Replay.lean
+da6c40de114784078b5cf11d6fd38f3ecb4b2df8e512d66a92effd7903adeb58  restore.cjs
+1bb00a6b05a5ba9d9cfec9d33d0e282668139affabb8a486ff8229e7e91a34f6  SHA256SUMS.txt
+9803c3bbe4ebdbc7c251a11deb37255c8a726e69d4d6060ca51b99f9d7bbcf67  verify.cjs
+8ae5fbcdacc2b113a721489d19c78f9a7386139c203351cf021648d49a4b1295  WithOAI.lean

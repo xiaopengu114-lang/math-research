@@ -1,0 +1,20 @@
+{
+  "export_file_path": "joint.ndjson",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "print_success_message": true,
+  "pp_declars": [
+    "OMA.S_oeis_a000705.IsSHC",
+    "A000705.FourExponentials",
+    "A000705.prime_ratio",
+    "A000705.fromOAI"
+  ],
+  "pp_to_stdout": true,
+  "num_threads": 10
+}

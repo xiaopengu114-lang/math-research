@@ -19,6 +19,7 @@
 
 | 题目 | 结论与范围 | 证明、笔记与复核 |
 | --- | --- | --- |
+| **OEIS A000705 · 相邻超级高合成数之比** | 得到 $n=pm$，其中 $p$ 为素数。接入四指数定理的证明后，Nanoda 两次核验通过。**外部证明，待独立复核。** | [中文证明](proofs/a000705/A000705-证明.md) · [复现与源码](proofs/a000705/) · [核验日志](proofs/a000705/verification.txt) · [题面](https://lefttosolve.com/p/oeis-a000705) |
 | **MO 156846 · 修正版线性方程组** | **修正版完整解。** 任意维数均有唯一显式解，不用矩阵求逆；以精确分数复算至 100 维。旧 Lean 反驳针对印错常数的版本。 | [完整证明](notes/mo-156846/result.md) · [Python 复核](notes/mo-156846/verify.py) · [上游 Issue #221141](https://github.com/lefttosolve2/open-math-agents/issues/221141) |
 | **MSE 2076778 / 群星 QX-P-000614** | n=11 的显式构造：边长 1 到 11 各一块，组成一个连通拼块，用其平移与半转副本铺满平面。不做全阶分类，不主张首发。 | [构造及坐标](https://github.com/xiaopengu114-lang/open-math-agents/blob/two-subresults-2026-12-07/writeups/2026-12-07-two-subresults/mse-2076778.md) · [Python 复核](https://github.com/xiaopengu114-lang/open-math-agents/blob/two-subresults-2026-12-07/writeups/2026-12-07-two-subresults/verify-tiling.py) · [题卡补充 Issue #9](https://github.com/qunxingmath-org/qunxing-data/issues/9) |
 | **MO 431996 · 矩阵不等式** | 给出 3×3 反例，否定评论中的逐特征值加强版；原迹不等式未解决。 | [反例与论证](https://github.com/xiaopengu114-lang/open-math-agents/blob/two-subresults-2026-12-07/writeups/2026-12-07-two-subresults/mo-431996.md) |
