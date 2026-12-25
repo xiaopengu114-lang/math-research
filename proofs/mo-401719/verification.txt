@@ -1,0 +1,290 @@
+MO 401719 | Verification record | 2026-12-25
+Proof development by @xiaopengu114-lang with OpenAI Codex (GPT-6).
+Result: PASS. The six final theorems have no ExpOverLog premise.
+Local verification. No claim of novelty, repository acceptance or platform verification.
+The Lean sources for the local argument and the upstream proof were linked in Lean export format.
+WithOAI.lean is a source-level illustration. It was not built in the upstream checkout.
+The compiler and checker binaries are not included. See README.md for reproduction.
+
+1. Reference statements
+-----------------------
+https://github.com/lefttosolve2/open-math-agents/blob/36824b72b1a3fd93c17e1c291b2175d1fcd8d73b/statements/mo-401719.lean#L34-L44
+https://github.com/lefttosolve2/open-math-agents/blob/36824b72b1a3fd93c17e1c291b2175d1fcd8d73b/reductions/mo-401719.R2.lean
+node targets.cjs <statement> <reduction>  [exit 0]
+Matched L, main and R2.H2 to the pinned target excerpts at 36824b72b1a3fd93c17e1c291b2175d1fcd8d73b.
+Checked pinned source and declaration in statements/mo-401719.lean.
+Checked pinned source and declaration in reductions/mo-401719.R2.lean.
+
+2. Local Lean source compilation and replay
+-------------------------------------------
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+lean4export source tag v4.33.0 built with Lean v4.33.1
+node compile.cjs rebuild <lean4export> <lean>  [exit 0]
+Running lean.exe --version
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Running lean.exe -j 4 -R . -o ExpInput.olean ExpInput.lean
+Running lean.exe -j 4 -R . -o MO401719.olean MO401719.lean
+'MO401719.injective_of_expOverLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO401719.independent_of_expOverLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO401719.independent_qbar_of_expOverLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO401719.quotient_of_expOverLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO401719.step_of_expOverLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+Running lean.exe -j 4 -R . -o Audit.olean Audit.lean
+'MO401719.Audit.check_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO401719.Audit.check_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO401719.Audit.check_independent_qbar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO401719.Audit.check_quotient_transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO401719.Audit.check_step_R2_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO401719.Audit.check_rational_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Running lean.exe -j 3 --run Replay.lean
+Replayed ExpInput using LeanChecker.replayFromImports
+Replayed MO401719 using LeanChecker.replayFromImports
+Replayed Audit using LeanChecker.replayFromImports
+Running lean4export.exe MO401719 -- Quot Quot.mk Quot.lift Quot.ind MO401719.injective_of_expOverLog MO401719.independent_of_expOverLog MO401719.independent_qbar_of_expOverLog MO401719.quotient_of_expOverLog MO401719.step_of_expOverLog MO401719.rational_exp_independent MO401719.logField_spec MO401719.expOverLog_spec propext Quot.sound Classical.choice Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce Nat String String.mk Char optParam autoParam semiOutParam outParam
+local.ndjson SHA-256 55487085495e74886bda7d89830f49715fce6a86bbcb2079ec0b34fc8cf40126
+Identical to the distributed local export.
+
+3. Upstream export and assembly
+-------------------------------
+https://math.mit.edu/~drew/schanuel/
+OpenAI math 0a7d702ba75db81ba09de7600adeefcd637588c1
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+Lean v4.34.1, lean4export format 3.1.0
+node unpack.cjs <ExponentialPowers.solution.ndjson.zst>  [exit 0]
+Uncompressed MIT solution verified d8e2fd36bc8c5c7c614774a4962ec98801169bc0f10c1a8c0ba985288e228c98 1532512175
+node join.cjs index  [exit 0]
+local counts [ 146202, 1381, 2176500 ]
+upstream verified SHA256 d8e2fd36bc8c5c7c614774a4962ec98801169bc0f10c1a8c0ba985288e228c98 axioms [ 'Classical.choice', 'Quot.sound', 'propext' ] ExpOverLog {
+  all: [ 912296 ],
+  levelParams: [],
+  name: 912296,
+  type: 2279336,
+  value: 27028050
+} counts 912730 9968 27037045
+node join.cjs join  [exit 0]
+Shared declarations 23590 Roots 8 New names before pruning 407
+{ dc: 48, cnt: [ 912878, 9968, 27041494 ], len: 257546 }
+node join.cjs audit  [exit 0]
+Identical definition (type and body): Rat.cast
+Identical definition (type and body): Function.Injective
+Identical definition (type and body): Complex.ofReal
+Identical definition (type and body): IsAlgebraic
+Identical definition (type and body): LinearIndependent
+Identical definition (type and body): OAI.NumberTheory.Transcendence.qbar
+Identical definition (type and body): Transcendental
+Identical definition (type and body): Complex.exp
+The upstream definition of OAI.NumberTheory.Transcendence.logField is used. See the checked equality witness below.
+The upstream definition of OAI.NumberTheory.Transcendence.Exponential.ExpOverLog is used. See the checked equality witness below.
+Identical definition (type and body): ArithmeticFunction
+Identical definition (type and body): Nat.divisors
+Identical definition (type and body): ArithmeticFunction.sigma
+Identical definition (type and body): harmonic
+Identical definition (type and body): Real.exp
+Identical definition (type and body): Real.log
+Exact type and body match: OMA.S_mo_401719.L 27037128
+Included rfl witness for kernel verification: MO401719.logField_spec
+Included rfl witness for kernel verification: MO401719.expOverLog_spec
+Exact conclusion match: MO401719.injective = MO401719.injective_of_expOverLog applied to OAI.NumberTheory.Transcendence.Exponential.ExpOverLog.assembled type 27040774
+Exact conclusion match: MO401719.independent = MO401719.independent_of_expOverLog applied to OAI.NumberTheory.Transcendence.Exponential.ExpOverLog.assembled type 27040400
+Exact conclusion match: MO401719.independent_qbar = MO401719.independent_qbar_of_expOverLog applied to OAI.NumberTheory.Transcendence.Exponential.ExpOverLog.assembled type 27040987
+Exact conclusion match: MO401719.quotient_transcendental = MO401719.quotient_of_expOverLog applied to OAI.NumberTheory.Transcendence.Exponential.ExpOverLog.assembled type 27041069
+Exact conclusion match: MO401719.step_R2_H2 = MO401719.step_of_expOverLog applied to OAI.NumberTheory.Transcendence.Exponential.ExpOverLog.assembled type 27041451
+Exact conclusion match: MO401719.rational_exp = MO401719.rational_exp_independent applied to OAI.NumberTheory.Transcendence.Exponential.ExpOverLog.assembled type 27039415
+Checked 48 appended declarations, no new axioms.
+Reproduced proof-tail.ndjson 30c4750cc9b0324de21e9a3bdaa207baa5d1110785bda68428cae2ba03fe5c97
+Reproduced joint.ndjson d13713307d77cdc5b13a891a02e5428785f1dcdb368b3149e55144c72966d7f9
+
+4. Small archive reconstruction and inventory
+---------------------------------------------
+node restore.cjs <ExponentialPowers.solution.ndjson.zst>  [exit 0]
+Checked the MIT export and reconstructed joint.ndjson. Next run verify.cjs.
+Recovered digest d13713307d77cdc5b13a891a02e5428785f1dcdb368b3149e55144c72966d7f9
+node extract-base.cjs  [exit 0]
+Extracted and checked the original MIT proof file.
+Extracted SHA-256 d8e2fd36bc8c5c7c614774a4962ec98801169bc0f10c1a8c0ba985288e228c98
+node inventory.cjs <reconstructed joint.ndjson>  [exit 0]
+Lean export metadata {
+  exporter: { name: 'lean4export', version: '3.1.0' },
+  format: { version: '3.1.0' },
+  lean: {
+    githash: '5045d0056413266e57c625dcd7c365b10e377c52',
+    version: '4.34.1'
+  }
+}
+Declaration records 137847 {
+  inductive: 2210,
+  quot: 4,
+  def: 26171,
+  thm: 109391,
+  axiom: 3,
+  opaque: 68
+}
+Contents of inductive blocks { types: 2210, ctors: 2427, recs: 2212 }
+Distinct declared constants 142486
+Axioms [ 'Classical.choice', 'Quot.sound', 'propext' ]
+Final theorems [
+  'MO401719.injective',
+  'MO401719.independent',
+  'MO401719.independent_qbar',
+  'MO401719.quotient_transcendental',
+  'MO401719.step_R2_H2',
+  'MO401719.rational_exp'
+]
+con-leche count (declaration records other than quot): 137843
+Nanoda count (including quot and expanding inductive blocks): 142486
+
+5. Nanoda, complete joined proof
+--------------------------------
+Nanoda 0.4.17 from Lean v4.36.0 for Windows.
+nanoda_bin.exe check3.json  [exit 0, configuration shipped as check.json]
+The displayed underscores are Nanoda pretty-printer omissions.
+The checker used the complete proof bodies from joint.ndjson.
+
+def OAI.NumberTheory.Transcendence.qbar : IntermediateField Rat Complex := algebraicClosure Rat Complex
+
+def OAI.NumberTheory.Transcendence.logField :
+  IntermediateField (Subtype (fun (x : Complex) => Membership.mem OAI.NumberTheory.Transcendence.qbar x)) Complex :=
+  IntermediateField.adjoin (Subtype (fun (x : Complex) => Membership.mem OAI.NumberTheory.Transcendence.qbar x))
+    (Set.ofPred (fun (z : Complex) => Membership.mem OAI.NumberTheory.Transcendence.qbar (Complex.exp z)))
+
+def OAI.NumberTheory.Transcendence.Exponential.ExpOverLog :
+  Prop :=
+  forall (β : Subtype (fun (x : Complex) => Membership.mem OAI.NumberTheory.Transcendence.qbar x)),
+  Ne β (OfNat.ofNat 0) → Transcendental
+    (Subtype (fun (x : Complex) => Membership.mem OAI.NumberTheory.Transcendence.logField x))
+    (Complex.exp (Subtype.val β))
+
+theorem OAI.NumberTheory.Transcendence.Exponential.ExpOverLog.assembled :
+  OAI.NumberTheory.Transcendence.Exponential.ExpOverLog :=
+  _
+
+theorem MO401719.logField_spec :
+  Eq OAI.NumberTheory.Transcendence.logField
+    (IntermediateField.adjoin (Subtype (fun (x : Complex) => Membership.mem OAI.NumberTheory.Transcendence.qbar x))
+      (Set.ofPred (fun (z : Complex) => Membership.mem OAI.NumberTheory.Transcendence.qbar (Complex.exp z)))) :=
+  _
+
+theorem MO401719.expOverLog_spec :
+  Eq OAI.NumberTheory.Transcendence.Exponential.ExpOverLog
+    (forall (β : Subtype (fun (x : Complex) => Membership.mem OAI.NumberTheory.Transcendence.qbar x)),
+    Ne β (OfNat.ofNat 0) → Transcendental
+      (Subtype (fun (x : Complex) => Membership.mem OAI.NumberTheory.Transcendence.logField x))
+      (Complex.exp (Subtype.val β))) :=
+  _
+
+def harmonic (den : Nat) : Rat :=
+  Finset.sum (Finset.range den) (fun (i : Nat) => Inv.inv (Nat.cast (HAdd.hAdd i (OfNat.ofNat 1))))
+
+def ArithmeticFunction.sigma (k : Nat) : ArithmeticFunction Nat :=
+  ZeroHom.mk (fun (n : Nat) => Finset.sum (Nat.divisors n) (fun (d : Nat) => HPow.hPow d k)) _
+
+def OMA.S_mo_401719.L (a._@._internal._hyg.0 : Nat) : Real :=
+  HDiv.hDiv
+    (HSub.hSub (Nat.cast (DFunLike.coe (ArithmeticFunction.sigma (OfNat.ofNat 1)) a._@._internal._hyg.0))
+      (Rat.cast (harmonic a._@._internal._hyg.0)))
+    (HMul.hMul (Real.exp (Rat.cast (harmonic a._@._internal._hyg.0)))
+      (Real.log (Rat.cast (harmonic a._@._internal._hyg.0))))
+
+theorem MO401719.injective :
+  forall (m n : Nat),
+  LE.le (OfNat.ofNat 2) m → LE.le (OfNat.ofNat 2) n → Eq (OMA.S_mo_401719.L m) (OMA.S_mo_401719.L n) → Eq m n :=
+  _
+
+theorem MO401719.independent :
+  LinearIndependent (Subtype (fun (x : Complex) => Membership.mem OAI.NumberTheory.Transcendence.logField x))
+    (fun (n : Subtype (fun (n : Nat) => LE.le (OfNat.ofNat 2) n)) =>
+    Complex.ofReal (OMA.S_mo_401719.L (Subtype.val n))) :=
+  _
+
+theorem MO401719.independent_qbar :
+  LinearIndependent (Subtype (fun (x : Complex) => Membership.mem OAI.NumberTheory.Transcendence.qbar x))
+    (fun (n : Subtype (fun (n : Nat) => LE.le (OfNat.ofNat 2) n)) =>
+    Complex.ofReal (OMA.S_mo_401719.L (Subtype.val n))) :=
+  _
+
+theorem MO401719.quotient_transcendental :
+  forall (m n : Nat),
+  LE.le (OfNat.ofNat 2) m → LE.le (OfNat.ofNat 2) n → Ne m n → Transcendental
+    (Subtype (fun (x : Complex) => Membership.mem OAI.NumberTheory.Transcendence.logField x))
+    (HDiv.hDiv (Complex.ofReal (OMA.S_mo_401719.L m)) (Complex.ofReal (OMA.S_mo_401719.L n))) :=
+  _
+
+theorem MO401719.step_R2_H2 :
+  forall (m n : Nat),
+  LE.le (OfNat.ofNat 2) m → LT.lt m n → LT.lt (DFunLike.coe (ArithmeticFunction.sigma (OfNat.ofNat 1)) m)
+      (DFunLike.coe (ArithmeticFunction.sigma (OfNat.ofNat 1)) n) →
+  Ne (OMA.S_mo_401719.L m) (OMA.S_mo_401719.L n) :=
+  _
+
+theorem MO401719.rational_exp :
+  forall {ι : Type 0} (r : ι → Rat),
+  (forall (i : ι), LE.le (OfNat.ofNat 0) (r i)) → Function.Injective r → LinearIndependent
+    (Subtype (fun (x : Complex) => Membership.mem OAI.NumberTheory.Transcendence.logField x))
+    (fun (i : ι) => Complex.exp (Neg.neg (Rat.cast (r i)))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 142486 declarations with no errors
+
+6. Con-leche, complete joined proof
+-----------------------------------
+con-leche.exe --verified --jobs=6 --progress=20000 joint.ndjson  [exit 0]
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: parse done: 137873 fold records — 137865 declarations after the 8 built-in prelude records (8 stream copies of prelude records dropped) t=11.6s (parse 11.6s)
+con-leche: install 0/137873 basis block ConLeche.BasisKind.eqK t=11.6s
+con-leche: install 20000/137873 def emptyRelation t=18.5s
+con-leche: install 40000/137873 theorem Fin.reverseInduction._proof_11 t=22.4s
+con-leche: install 60000/137873 theorem instRingPadic._proof_15 t=26.8s
+con-leche: install 80000/137873 theorem _private.Mathlib.AlgebraicGeometry.Morphisms.Smooth.0.AlgebraicGeometry.instHasRingHomPropertySmoothOfRelativeDimensionLocallyIsStandardSmoothOfRelativeDimension._proof_8 t=34.3s
+con-leche: install 100000/137873 theorem OAI.NumberTheory.Transcendence.Curves.Line.unit_of_eval_ne t=40.8s
+con-leche: install 120000/137873 theorem _private.OAI.NumberTheory.Transcendence.Tensor.Tropical.Crossing.0.OAI.NumberTheory.Transcendence.Tensor.Tropical.Basket.pack.eq_1 t=49.2s
+con-leche: install done: 137873/137873 declarations installed, 135643 checks pending t=56.4s (install 44.8s)
+con-leche: check 20000/135643 theorem ULift.orderIso._proof_2 t=62.2s
+con-leche: check 40000/135643 theorem MeasureTheory.AEEqFun.pair._proof_1 t=69.8s
+con-leche: check 60000/135643 definition normFromConst t=78.8s
+con-leche: check 80000/135643 theorem Nat.log.go.fun_cases_unfolding t=99.8s
+con-leche: check 100000/135643 theorem OAI.NumberTheory.Transcendence.Curves.pathGenerated_le t=116.8s
+con-leche: check 120000/135643 theorem _private.Mathlib.MeasureTheory.Function.AEEqOfIntegral.0.MeasureTheory.ae_eq_zero_of_forall_setIntegral_isCompact_eq_zero._simp_1_1 t=135.2s
+con-leche: check done: 135643/135643 t=146.2s (check 89.8s)
+con-leche: done: parse 11.6s, install 44.8s, check 89.8s, 6 workers t=146.2s
+con-leche: accepted 137843 declarations (--verified)
+
+7. Lean paranoid kernel, reconstructed proof
+--------------------------------------------
+leanchecker-paranoid.exe --from-export test/joint.ndjson  [exit 0]
+This is the paranoid binary from Lean 4.36.0. Its message comes from the shared LeanChecker driver.
+Lean default kernel accepts the solution
+Exit 0 after 782.967 seconds
+
+Independent reproduction using the packaged verifier
+----------------------------------------------------
+node test/verify.cjs ../nanoda_bin.exe  [exit 0]
+Verified SHA-256 hashes of the upstream proof, the proof tail and the combined export.
+The Nanoda output matched section 5 verbatim after line-ending normalization.
+PASS. All six MO401719 conclusions and both interface equalities were checked.
+
+Negative controls in disposable copies
+--------------------------------------
+Only a test copy was modified. The upstream argument of MO401719.injective was replaced
+with the function being applied. The tests below concern the audit scripts.
+PASS. The structural audit rejected the altered application of MO401719.injective.
+PASS. The file-integrity check rejected the altered proof tail before invoking a kernel.
+
+File identities
+---------------
+SHA-256                                                            Bytes  File
+d8e2fd36bc8c5c7c614774a4962ec98801169bc0f10c1a8c0ba985288e228c98  1532512175  ExponentialPowers.solution.ndjson
+55487085495e74886bda7d89830f49715fce6a86bbcb2079ec0b34fc8cf40126   126059520  local.ndjson
+30c4750cc9b0324de21e9a3bdaa207baa5d1110785bda68428cae2ba03fe5c97      257546  proof-tail.ndjson
+d13713307d77cdc5b13a891a02e5428785f1dcdb368b3149e55144c72966d7f9  1532769721  joint.ndjson
+02e9f6ef27643eeb5c7c27dfe50602c305c86741b6e4a8421181934c7e31bb35   196958727  ExponentialPowers.solution.ndjson.zst
+a76bed8bc1091842ea7f85996464687ca3945edc6f8194237bf6963503d2d31b     1088512  nanoda_bin.exe
+5dc6d10f2608e217464b92fbcf823dbff3fc82f80f2610654da5d0b5f58e8538    23436288  con-leche.exe
+da83411a78b444a2df5d6cd12dfdfde2ecbcc811798b531e51d20093537f7154      333312  lean4export.exe
+14dee0138b153f2408d0f8d35a1e2733fe596e47cf6cc3d8c1715320db1af810         860  check.json
+982581199b1b464b227d78eabcd3ff840aa365a15b264afc9a87448eb2b46c37     9332224  leanchecker-paranoid.exe

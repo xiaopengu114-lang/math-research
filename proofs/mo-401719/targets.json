@@ -1,0 +1,17 @@
+{
+  "repo": "lefttosolve2/open-math-agents",
+  "commit": "36824b72b1a3fd93c17e1c291b2175d1fcd8d73b",
+  "statement": {
+    "path": "statements/mo-401719.lean",
+    "blob": "349be5e30fa3382f0f6bad39625300cef4c97165",
+    "credit": "@deepqntm",
+    "definition": "noncomputable def L (n : ℕ) : ℝ :=\n  (((ArithmeticFunction.sigma 1 n : ℕ) : ℝ) - (harmonic n : ℝ)) /\n    (Real.exp (harmonic n : ℝ) * Real.log (harmonic n : ℝ))",
+    "goal": "∀ m n : ℕ, 2 ≤ m → 2 ≤ n → L m = L n → m = n"
+  },
+  "reduction": {
+    "path": "reductions/mo-401719.R2.lean",
+    "blob": "46fddb7a32a7f63110b9504fe260f47f3e024e6f",
+    "credit": "@bigdegenenergy",
+    "goal": "∀ m n : ℕ, 2 ≤ m → m < n →\n    ArithmeticFunction.sigma 1 m < ArithmeticFunction.sigma 1 n → L m ≠ L n"
+  }
+}

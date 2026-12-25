@@ -1,0 +1,31 @@
+{
+  "export_file_path": "joint.ndjson",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "print_success_message": true,
+  "pp_declars": [
+    "OAI.NumberTheory.Transcendence.qbar",
+    "OAI.NumberTheory.Transcendence.logField",
+    "OAI.NumberTheory.Transcendence.Exponential.ExpOverLog",
+    "OAI.NumberTheory.Transcendence.Exponential.ExpOverLog.assembled",
+    "MO401719.logField_spec",
+    "MO401719.expOverLog_spec",
+    "harmonic",
+    "ArithmeticFunction.sigma",
+    "OMA.S_mo_401719.L",
+    "MO401719.injective",
+    "MO401719.independent",
+    "MO401719.independent_qbar",
+    "MO401719.quotient_transcendental",
+    "MO401719.step_R2_H2",
+    "MO401719.rational_exp"
+  ],
+  "pp_to_stdout": true,
+  "num_threads": 10
+}

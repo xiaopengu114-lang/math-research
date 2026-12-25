@@ -1,0 +1,2 @@
+# Keep the byte-for-byte proof and manifest checks valid on Windows.
+* -text
