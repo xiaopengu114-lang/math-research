@@ -31,6 +31,7 @@
 | --- | --- | --- |
 | **MO 156846 · 修正版线性方程组** | **修正版完整解。** 12月7日已公开本仓闭式，12月19日他人提供修正版存在性论证；目前未查到早于本仓的同一显式闭式。任意维数均有唯一显式解，不用矩阵求逆；精确分数复算至 100 维；完整 Lean 在 4.33.1 复编译通过。纠正目标待人工审查。 | [完整证明](notes/mo-156846/result.md) · [Python 复核](notes/mo-156846/verify.py) · [完整 Lean 与复现（固定提交）](https://github.com/xiaopengu114-lang/math-research/tree/1033a10cc2cbf100bb28ed39b443fc0dc005ef0d/notes/mo-156846/lean) · [上游 PR #363221](https://github.com/lefttosolve2/open-math-agents/pull/363221) |
 | **MO 224351 · Simsun 加权和** | 新的精确有限和、带修正项渐近式及比值趋一的上界；根极限为 $8/e^3$。前人已有粗界和零收敛半径证明，本稿不重复认领。书面证明待独立审查，有限公式独立复算至 p=64；原 Lean 题面错误，未计分。 | [研究笔记与核验](notes/mo-224351/) · [原题面审查 #122138](https://github.com/lefttosolve2/open-math-agents/issues/122138) · [先行粗界 #316234](https://github.com/lefttosolve2/open-math-agents/issues/316234) |
+| **OEIS A379817 · 四个斯特林公式** | 前三式是已知文献的反演推论；第四式补齐缺失初值后给出一般前缀完整证明，并回答 A329369 猜想9的对应式。另有参数推广、精确分母、Smith 标准形。书面证明待外部复核；原 Lean 题面仅自反等式，未计分。 | [研究稿及核验](notes/a379817/) · [原题面纠正 #136048](https://github.com/lefttosolve2/open-math-agents/issues/136048) · [邻题先行证明 #132179](https://github.com/lefttosolve2/open-math-agents/pull/132179) |
 | **匹配张量的横截切分秩预算** | 三对单位权重、只允许三种切分时，最小公共秩指数为 2。**Hexagon v1 已公开**，部分结论经 Lean 条件核验。文稿主要由 AI 生成，投稿时尚未人工核查。 | [预印本 2612.07775](https://hexagonmath.org/2612.07775) · [论文与源码](proofs/matching-cuts/) · [Lean 与数值复核](proofs/matching-cuts/verification/) |
 
 ## 原创部分成果候选
