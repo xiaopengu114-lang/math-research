@@ -1,0 +1,826 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=26mm,bottom=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,enumitem,graphicx,fancyhdr}
+\usepackage{fontspec,xeCJK}
+\IfFontExistsTF{SimSun}{
+  \setCJKmainfont[BoldFont=Microsoft YaHei Bold,ItalicFont=KaiTi]{SimSun}
+  \setCJKmonofont{SimSun}
+  \setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+}{
+  \setCJKmainfont[BoldFont=FandolSong-Bold.otf]{FandolSong-Regular.otf}
+  \setCJKmonofont{FandolSong-Regular.otf}
+  \setCJKsansfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
+}
+\definecolor{ink}{HTML}{142C45}
+\definecolor{accent}{HTML}{007270}
+\definecolor{slate}{HTML}{47607A}
+\usepackage[unicode=true,colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={自调节随机游走的逐时一阶矩上界},pdfauthor={MO 236296 / AI-assisted research manuscript}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2pt}
+\linespread{1.095}
+\setlist{topsep=3pt,itemsep=1pt,parsep=0pt,leftmargin=2em}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}自调节随机游走的逐时一阶矩上界}
+\fancyhead[R]{\small\sffamily\color{slate}MO 236296}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}计算机辅助证明候选 \enspace /\enspace v1}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-2.2ex plus -.5ex minus -.2ex}{1.4ex plus .2ex}{\sffamily\Large\bfseries\color{ink}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-1.9ex plus -.4ex minus -.2ex}{1.0ex plus .2ex}{\sffamily\large\bfseries\color{accent}}}
+\makeatother
+\theoremstyle{definition}
+\newtheorem{thm}{定理}
+\newtheorem{lem}{引理}
+\renewcommand\proofname{证明}
+\renewcommand{\refname}{资料与出处}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\cost}{\mathcal B}
+\newcommand{\code}[1]{{\ttfamily\small #1}}
+\newcommand{\smallheading}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{ink}#1}\quad}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\emergencystretch=1em
+\widowpenalty=6500
+\clubpenalty=6500
+\raggedbottom
+\begin{document}
+
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\color{accent}MO 236296 \qquad 概率论 \quad / \quad 计算机辅助证明}
+\par\vspace{1em}
+\noindent{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}自调节随机游走的逐时一阶矩上界}
+\par\smallskip
+\noindent{\large\color{slate}An all-time first moment bound for a switching random walk}
+\par\smallskip\noindent{\color{slate}\small 2026 年 12 月 26 日 \quad AI 辅助研究稿 \quad v1}
+\par\medskip
+\noindent{\color{accent}\rule{\linewidth}{1pt}}
+
+\noindent\textbf{摘要}\quad 两种固定的步长分布各自具有指向原点的相反均值，允许向外跳、跨越原点以及无界支撑。本文给出 MathOverflow 第 236296 题逐时绝对一阶矩猜想的计算机辅助证明候选。对从原点出发的过程，把方差项的系数从 1 降至 $999/1000$。证明分两部分。相对方差较小时，将末端两个时刻与单侧首达估计结合。相对方差较大时，以四次势控制遥远历史，利用固定步长律构造有限层辅助函数。两部分均附精确验证程序。本文只处理原帖的逐时一阶矩猜想。常数 $999/1000$ 未必最优。
+
+\section{问题与结论}
+将原帖~\cite{mo} 的 $X_1$ 改记为 $Z_0=0$。每步抽取独立于过去的新样本。位置非负时加 $A$，位置为负时加 $B$。两侧分布随时间固定，满足
+\[
+    \E A=-\alpha,\qquad \E B=\alpha,\qquad
+    \Var A,\Var B\le \sigma^2,\qquad \alpha>0,\quad \sigma\ge0 .
+\]
+每次只用一个边缘律，同一步两个样本间的依赖不影响结论。若每个新样本分别独立于当前位置，也有相同的分布递推，可使用独立副本实现。
+
+\begin{thm}\label{thm}
+对每个整数 $n\ge0$ 都有
+\[
+ \boxed{\displaystyle
+   \E |Z_n|\le \alpha+\frac{999}{1000}\frac{\sigma^2}{\alpha}.}
+\]
+特别地，若 $\sigma>0$，原题的上界 $(\alpha^2+\sigma^2)/\alpha$ 对每个时刻都是严格的。
+\end{thm}
+
+记 $s=\sigma^2/\alpha^2$。首先可假设两侧方差恰为 $\sigma^2$。若一侧实际方差为 $v_i$，以概率 $\delta\in(0,1)$ 将该侧步长改为同均值、方差为 $[\sigma^2-(1-\delta)v_i]/\delta$ 的等概率两点律。每步共用一枚独立的替换投币。新链满足等方差假设。对固定 $n$，前 $n$ 步均未替换的事件贡献 $(1-\delta)^n \E|Z_n|$，让 $\delta\downarrow0$ 即可。因此下文先证等方差情形。
+
+取向内步 $Y_+=-A/c,\ Y_-=B/c$ 和位置 $X_n=Z_n/c$，其中 $c$ 是长度单位。令 $\epsilon_+=1,\epsilon_-=-1$，$I_n$ 为时刻 $n$ 所在侧，$p_n^i=\PP(I_n=i)$。一步为 $X_{n+1}=X_n-\epsilon_iY_i$。写 $H_n=\E|X_n|$ 和 $b_n=\E X_n$。各个有限时刻的二阶矩均有限。
+
+\smallheading{两个尺度}
+第~\ref{sec:low}、\ref{sec:record} 节取 $c=\alpha$，对 $s\le3/2$ 得 $H_n\le 1+0.99s$。第~\ref{sec:high} 至~\ref{sec:verification} 节取 $c=\alpha(1+s)$，对 $s\ge3/2$ 得 $H_n\le0.999$。因 $0.999(1+s)\le1+0.999s$，这两个结论合起来就是定理~\ref{thm}。
+
+\smallheading{为何需要保留两侧信息}
+等方差时，原帖的递推
+\[
+ \E Z_{n+1}^2-\E Z_n^2=\alpha^2+\sigma^2-2\alpha\E|Z_n|
+\]
+直接给出从初始时刻算起的平均值上界，却允许某个时刻出现尖峰。要逐时控制它，我们从所问的终点向过去记账。两侧的使用次数各有波动，但它们的差由位置的带符号均值确定。更重要的是，同一侧在所有时刻都使用同一分布。这使不同日期的尾部贡献能够先相加，再受同一个二阶矩约束。大方差时还需把这两条约束同时用在多组辅助函数上。
+
+\noindent\textbf{复核范围}\quad 第~\ref{sec:lowcheck}、\ref{sec:verification} 节包含有限计算。只需随稿数据和 Python 标准库。稿件、证书和程序由 OpenAI Codex 辅助完成。尚未经人类同行评审、Lean 内核检验或平台验收。
+\clearpage
+
+\section{小方差范围的回撤与两侧尾部}\label{sec:low}
+本节取 $c=\alpha$，故 $\E Y_i=1,\ \E Y_i^2=q=1+s$。零方差时距离在 $0,1$ 间交替。以下设 $0<s\le 3/2$。要对每个 $n$ 证明 $H_n\le 1+0.99s$。因 $H_1\le\sqrt{1+s}\le 1+s/2$，可固定 $t\ge1$，假设 $H_l\le q$ 对 $l\le t$ 成立，并估计 $H_{t+1}$。零点可固定分给任一侧，故允许同时反射坐标并交换两侧。
+
+\subsection{只使用一种步长律的估计}
+先让 $Y$ 为任意一种向内步，取独立副本之和 $S_j$，$S_0=0$。定义
+\[
+  M_j=\max_{0\le l\le j} S_l,\quad D_j=M_j-S_j,\quad
+  r(k)=\E D_k-\E D_{k-1},\quad d=\sum_{k\ge1}r(k),\quad
+  G(v)=\sum_{j\ge0}\E(v-M_j)_+ .
+\]
+这里 $v\ge0$，$u_+=\max(u,0)$，$u^-=(-u)_+$。在涉及多个随机量时，未标号的 $Y$ 表示独立新步。由 $M_k\overset{\rm law}=(Y+M_{k-1})_+$ 得
+\[
+ r(k)=\E(Y^- - M_{k-1})_+\ge0,\qquad d=\E G(Y^-).
+\]
+将和的各项反序，可知 $D_j$ 与 $\max_{0\le l\le j}(-S_l)$ 同分布，故其二阶矩不减。写 $D_{j+1}=(D_j-Y)_+$、$J=(Y-D_j)_+$，于是
+\[
+ \E J=1+r(j+1),\qquad
+ 0\le\E D_{j+1}^2-\E D_j^2=q-2\E D_j-\E J^2.
+\]
+因而 $0\le d\le s/2$。
+
+\begin{lem}\label{lem:G}
+取 $z=q/2-d$。对 $v\ge0$ 有
+\[
+  G(v)\le g(v,z):=\tfrac12\{(v+z)^2-(z-v)_+^2\}.
+\]
+\end{lem}
+\begin{proof}
+$v=0$ 显然。若 $v>0$，令 $\zeta=\inf\{j:S_j\ge v\}$，$T=\zeta\wedge k$。有界停时的一、二次矩恒等式给
+\[
+ (\E T)^2=(\E S_T)^2\le \E S_T^2
+   =\E\sum_{j<T}(2S_j+q)\le(2v+q)\E T .
+\]
+所以 $u=\E\zeta<\infty$。因 $\E\sum_{l\le\zeta}|Y_l|=u\E|Y|$，逐项求期望得 $\E S_\zeta=u$。对 $(v-S_T)^2$ 作同样的望远镜求和，使用 Fatou 引理和单调收敛可得
+\begin{equation}\label{eq:stopped}
+  2\sum_{j\ge0}\E[(v-S_j)\ind_{\{j<\zeta\}}]
+       \le v^2+qu-\E(v-S_\zeta)^2 .
+\end{equation}
+
+左侧除以 2 等于 $G(v)+du$。事实上，$v-S_j=(v-M_j)+D_j$，且 $j<\zeta$ 等价于 $M_j<v$。将 $D_j$ 写成各个后缀的负向和与零的最大值，按后缀长度 $1,\ldots,j$ 依次纳入候选项。纳入长度为 $k$ 的后缀时，最大值的增量为
+\[
+ L_{j,k}=\left(\min_{1\le l\le k}
+                  -\sum_{r=1}^l Y_{j-k+r}\right)_+ .
+\]
+这是把该后缀的负向和减去此前所有候选项后取正部。它只依赖后 $k$ 步且均值为 $r(k)$。当它为正，整段内所有前缀的和均严格为负，故不能在这段首次达到 $v$。于是
+$\E[L_{j,k}\ind_{\{j<\zeta\}}]=r(k)\PP(\zeta>j-k)$。对 $j\ge k\ge1$ 求和即得所言。
+由 \eqref{eq:stopped} 和 Jensen 不等式，
+\[
+ G(v)\le (v+z)u-u^2/2\le(v+z)^2/2 .
+\]
+此外 $G(v)\le vu$。若 $v\le z$，在 $u\le2z$ 时用后一个界，在 $u\ge2z$ 时用前一个凹二次式，均得 $G(v)\le2zv$。
+\end{proof}
+
+\subsection{超出距离 2 的部分}
+恢复侧标 $i=+,-$，另一侧记为 $\bar i$，上节各量按侧标区分。置
+\begin{align}
+ W_t&=\E(|X_t|-2)_+,\nonumber\\
+ f_i(j)&=\E(Y_i^- -M_j^i)_++\E((Y_i-2)_+-M_j^{\bar i})_+,\nonumber\\
+ a_i&=f_i(0),\qquad F_i=\sum_{j\ge0}f_i(j)
+          =d_i+\E G_{\bar i}((Y_i-2)_+).\label{eq:f}
+\end{align}
+$f_i$ 非负不增，$F_i$ 由引理~\ref{lem:G} 及二阶矩假设可知有限。对 $y\ge0$ 和中心化步长 $Z=Y_i-1$，令 $v=|Z|-1$，定义
+\begin{equation}\label{eq:w}
+ w_0(y,Z)=
+ \begin{cases}
+ (v-(2-y)_+)_+ & Z<-1,\\
+ (v-\min(y,2))_+ & Z>1,\\
+ 0 & |Z|\le 1 .
+ \end{cases}
+\end{equation}
+
+\begin{lem}\label{lem:excess}
+设 $y=|X_{t-1}|$，$i=I_{t-1}$。则
+\begin{equation}\label{eq:excess}
+   W_t\le\E w_0(y,Y_i-1)
+          +\sum_{i=\pm}\sum_{j=1}^{t-1}p_{t-1-j}^i f_i(j).
+\end{equation}
+\end{lem}
+\begin{proof}
+沿真实路径依次记实际向内步为 $Y_l$，定义
+$\widehat D_0=0,\ \widehat D_l=(\widehat D_{l-1}-Y_l)_+$。由距离递推 $|X_l|=\big||X_{l-1}|-Y_l\big|$ 得 $C_l=|X_l|-\widehat D_l\ge0$。
+先以 $\widehat D_t+(C_t-2)_+$ 逐点控制 $(|X_t|-2)_+$。
+
+对 $\widehat D_t$ 仍用上述后缀增量。若长度 $j+1$ 的增量为正，各非空前缀和严格为负，位置沿这段始终在起始侧且距原点超过初始距离。反过来，若从起始侧预抽的独立步满足这个条件，则实际链必用这些步。故在给定起始侧 $i$ 后，增量的期望为 $r_i(j+1)$。
+
+若 $Y_l>|X_{l-1}|$，称为严格越界。此时 $\widehat D_l=0$，新距离为 $a=Y_l-|X_{l-1}|$。在没有新严格越界的区间内 $C$ 非增，若触零就变为零。从未严格越界的路径有 $C_t=0$。若最后一次严格越界发生于 $l=t-j$，且 $C_t>0$，此后不会触零，始终在另一侧。由回撤递推可得 $C_t=a-M_j^{\bar i}$。用 $Y_l$ 代替 $a$，去掉对预抽未来步的限制，得到 \eqref{eq:f} 中第二项。如此汇总便得到包括 $j=0$ 的双重和上界。
+
+还可单独替换 $j=0$ 的项。在 $y\le2$ 时直接有 $(|X_t|-2)_+=w_0(y,Y_i-1)$，其余贡献都非负。在 $y>2$ 时，长度一的回撤增量和刚刚严格越界的超额之和为 $Y_i^-+(Y_i-y-2)_+\le w_0(y,Y_i-1)$。这两点在对路径的限制放宽之前成立，故可保留其余上界。
+\end{proof}
+
+\subsection{保留两项历史均值}
+固定一段 $s\in[A,B]\subset[0,3/2]$，$B>0$，写 $Q=1+B$，$K=1+\lceil2Q\rceil$。本节的 $A,B$ 仅指区间端点。取 $m=b_{t-1}$、$d_0=b_{t-2}-m$、$m'=m+d_0$。负指标的 $b_l$ 定为 0。由归纳假设和单位漂移得 $|m|,|m'|\le Q,\ |d_0|\le1$。定义
+\begin{align}
+ c_{i1}&=(\epsilon_i d_0)_+,\nonumber\\
+ c_{ij}&=\min(1,(Q-\epsilon_i m'-(j-2))_+)
+               +\ind_{\{j=2\}}\min(0,\epsilon_i d_0),\qquad 2\le j\le K.
+ \label{eq:coeff}
+\end{align}
+这些数在 $[0,1]$ 中，因为 $Q-\epsilon_i m'\ge-\epsilon_i d_0$。由 $2p_l^i-1=\epsilon_i(b_l-b_{l+1})$，将 $l<0$ 的中心化系数补零，列 $(2p_{t-1-j}^i-1)_{j\ge1}$ 的第一项为 $\epsilon_i d_0$，前 $k\ge2$ 项之和至多
+\[
+ \epsilon_i d_0+\min(k-1,Q-\epsilon_i m').
+\]
+后式恰为 \eqref{eq:coeff} 的前 $k$ 项和，$K$ 后补零。因此分部求和给出
+\begin{equation}\label{eq:excess2}
+ W_t\le \E w_0(y,Y_i-1)+\tfrac12\sum_i(F_i-a_i)
+              +\tfrac12\sum_i\sum_{j=1}^{K}c_{ij}f_i(j).
+\end{equation}
+
+对任一侧，$M_j\ge(S_j)_+$，对 $j\ge1,\ v\ge0$ 可取
+\begin{equation}\label{eq:Lj}
+ \E(v-M_j)_+\le L_j(v)=
+ \begin{cases}
+ v B/(j+B)& 2v\le j+B,\\
+ \big(v-j+\sqrt{(v-j)^2+jB}\big)/2& 2v\ge j+B.
+ \end{cases}
+\end{equation}
+在第一段用 $(v-x_+)_+\le v(1-x/(j+B))^2$ 及 $\Var S_j\le jB$。在第二段用 $\E(v-S_j)_+$ 和 Cauchy 不等式。两段在接点有相同值和导数，$L_j$ 凸，$0\le L_j'\le1$，且 $L_j(v)\ge v-j$。
+
+\section{末端两步及小方差的有限验证}\label{sec:record}
+\subsection{一次截断，保留两侧的差别}
+令
+\[
+ R=\max_i \E Y_i^-,\qquad T_i=\E(Y_i-2)_+,\qquad T=\max_i T_i,\qquad
+ c_0=T-R .
+\]
+反射后可设 $R=\E Y_+^-$。选 $o$ 满足 $T_o=T$，令 $j=\bar o$。由二阶矩，
+$R,T\le (\sqrt{1+B}-1)/2$。用 $\lfloor x\rfloor_D=\lfloor Dx\rfloor/D$ 和 $\lceil x\rceil_D=(\lfloor Dx\rfloor+1)/D$，本节 $D=10^7$。置
+\[
+ r=(\lceil\sqrt{1+B}\rceil_D-1)/2,\qquad a=1-r .
+\]
+
+从某侧 $i$ 的距离 $x\ge0$ 出发，下一步期望距离 $\E|x-Y_i|$ 对 $x$ 凸且为 $1$-Lipschitz。它在 $0,2$ 两点的值分别为 $1+2\E Y_i^-$ 和 $1+2T_i$。在 $[0,2]$ 用弦，在其余处用斜率 1，得
+\begin{equation}\label{eq:chord}
+ H_{t+1}-1\le W_t+2R+c_0 \E x_0-(T-T_j)\E[x_0\ind_{\{I_t=j\}}],
+ \quad x_0=\min(|X_t|,2).
+\end{equation}
+仍记 $i=I_{t-1}$，$y=|X_{t-1}|$。有
+\begin{equation}\label{eq:L}
+ \E[x_0\ind_{\{I_t=j\}}\mid i,y]\ge
+ L(i,y)=\begin{cases}
+   (\min(2,y)-2+a)_+ & i=j,\\
+   (a-y)_+ & i\ne j.
+ \end{cases}
+\end{equation}
+同侧用 $\min((y-Y_i)_+,2)\ge\min(2,y)-(Y_i)_+$，异侧用 $\min((Y_i-y)_+,2)\ge Y_i-y-(Y_i-2)_+$。触零的贡献为零。
+
+接下来对 $w_0(y,Y_i-1)+c_0x_0$ 的条件期望作分段仿射上估计。常规节点的值取 $\E w_0(y,Y_i-1)+c_0e(y)$。节点总含 $a,2-a,2$，故 \eqref{eq:L} 是分段仿射的。
+
+\smallheading{当 $c_0<0$}
+取节点 $0,a,1-B/8,1+B/8,2-a,2$，按大小排序去重。令 $u=|y-1|$，用
+\[
+ e(y)=\max\left(0,\frac{u+2-\lceil\sqrt{(u-2)^2+B}\rceil_D}{2}\right).
+\]
+事实上取符号使 $D_0=\pm(y-Y_i)$ 的均值为 $u$，有 $x_0\ge\min(D_0,2)$。由 $\E |D_0-2|\le\sqrt{(u-2)^2+B}$ 得该下界。在根号不取整时，括号中第二项关于 $u$ 凹、递增，且在 $u=B/8$ 为零，所以线性插值后仍为下界，超过末节点后可以取常值。而 $w_0$ 对每个固定步长在各段上凸，故合并后给出所需上界。
+
+\smallheading{当 $c_0\ge0$}
+取节点 $0,a,2-a,2,1+\lfloor\sqrt{4-B}\rfloor_D$。中间三个节点用 $e(y)=\lceil\sqrt{(y-1)^2+B}\rceil_D$，末节点取 2。在 $y\le2$ 的区间上，若 $x=|y-Y_i|$，\eqref{eq:w} 给出恒等式
+\[
+  w_0(y,Y_i-1)+c_0x_0=c_0x+(1-c_0)(x-2)_+ .
+\]
+因 $0\le c_0\le1$，右侧整体关于 $y$ 凸。$y\ge2$ 时，$w_0$ 为常值，且
+$\E[x_0\mid i,y]\le \min(2,\sqrt{(y-1)^2+B})$，由根号表达式关于 $y$ 的凸性得到弦上界，末节点后取常值。
+
+在 $y=0$ 处特别取 $e(0)=1$，并另加 $\omega_i T$，其中 $\omega_o=r/8,\ \omega_j=r/2$。确实，此处 $\E x_0\le1+2R-T_i$。若 $i=o$，则 $(T-R)(2R-T)\le T^2/8$，若 $i=j$，则 $2(T-R)R\le T^2/2$。结合 $T\le r$ 即可。
+
+\subsection{一个有限多面体}
+在每个节点区间内保持侧别，按线性权重将质量摊到两端。超过末节点的质量置于末节点，多出的带侧别一阶矩记为 $\psi_i$。所得坐标 $P_{iu}$（对应节点 $y_u$）及 $\psi_i$ 非负，满足
+\begin{align}
+ &\sum_{i,u}P_{iu}=1,\qquad
+ \sum_i\Big(\sum_u P_{iu}y_u+\psi_i\Big)\le Q,\qquad
+ m=\sum_i\epsilon_i\Big(\sum_u P_{iu}y_u+\psi_i\Big),\nonumber\\
+ & -1\le d_0\le1,\qquad m'=m+d_0,\qquad |m'|\le Q.\label{eq:poly}
+\end{align}
+允许两侧都在零点有质量只会扩大集合。记
+\[
+ E_*=\sum_{i,u}P_{iu}e(y_u),\quad L_*=\sum_{i,u}P_{iu}L(i,y_u),
+ \qquad B_*=\ind_{\{c_0\ge0\}}\sum_i P_{i0}\omega_i .
+\]
+将 \eqref{eq:excess2} 代入 \eqref{eq:chord}，对 $\E(w_0+c_0 x_0)$ 联合作节点上估计。连同侧别修正，这部分的上界为按 $P_{iu}$ 加权的节点 $\E w_0$ 之和，再加下式
+\begin{equation}\label{eq:last}
+          (2-E_*)R+(E_*-L_*+B_*)T_o+L_*T_j .
+\end{equation}
+
+按照 $d_0=0$ 和 $m'=\pm(Q-k)$，$k=0,\dots,\lfloor 2Q\rfloor$ 切片。固定两侧步长律后，\eqref{eq:coeff} 及整个上界在每片上均为仿射函数，故只需检验顶点。
+
+若 $d_0=-1,0,1$，质量等式必活动，另有可选的高度等式和可选的均值切面。顶点正支持数至多等于这些约束的独立行数。选择相同数目的列和独立等式，解方程并检验可行性，便覆盖所有顶点。若 $d_0$ 在两个半区间之一的内部，$m'$ 必在切面上，否则能单独改变 $d_0$。此时 $(P,\psi)$ 必为只含质量和高度约束的未切片区域的顶点。否则在一条小线段内改变它并让 $d_0$ 抵消 $m$ 的变化，即与极端性矛盾。因此先列出未切片顶点，再令 $d_0=m'-m$ 即可。
+
+\subsection{压缩到两个一元不等式}
+固定一个顶点。将两个数 $d_i/s$ 的取值范围划分为矩形 $\prod_i[l_i,h_i]\subset[0,1/2]^2$。取 $-1\le\beta_i\le1$，置
+\[
+ \bar z_i=\tfrac12+(\tfrac12-l_i)B,\qquad
+ \lambda_i=\begin{cases}h_i&\beta_i\ge0,\\l_i&\beta_i<0.\end{cases}
+\]
+在 \eqref{eq:excess2} 的 $F_i/2$ 中，抽出 $\beta_i d_i/2\le\beta_i\lambda_i s/2$。剩下 $(1-\beta_i)d_i/2$ 可用引理~\ref{lem:G} 和 $z_i\le\bar z_i$，因 $g$ 关于 $z$ 不减。
+
+对 $|Z|>1$，取 $v=|Z|-1$。若 $Z<0$，取 $J=i$、$\gamma_i=(2-E_*)\ind_{\{i=+\}}$。若 $Z>0$，取 $J=\bar i$、$\gamma_i$ 为 \eqref{eq:last} 中 $T_i$ 的系数。定义
+\begin{align}
+ h_i^*(Z)={}&\tfrac12(1-\beta_i\ind_{\{Z<0\}})g(v,\bar z_J)
+       +(\gamma_i-\tfrac12)v \nonumber\\
+ &+\tfrac12\sum_{k=1}^K c_{ik}L_k(v)+\sum_u P_{iu}w_0(y_u,Z).
+ \label{eq:scalar}
+\end{align}
+在 $|Z|\le1$ 上取 $h_i^*(Z)=0$。式中 $-v/2$ 来自 $-a_i/2$。由 \eqref{eq:f}，一次向外步对应本侧最大值，一次超过 2 的向内步对应反侧最大值。故该顶点的上界至多为 $\sum_i(\beta_i\lambda_i s/2+\E h_i^*(Y_i-1))$。
+
+只需找到 $C_i\ge0,\ |\theta_i|\le1/2$ 满足
+\begin{equation}\label{eq:low-budget}
+ h_i^*(Z)\le C_i(Z-\theta_i)^2,\qquad
+ \sum_i\left[C_i(1+\theta_i^2/A)+\tfrac12\beta_i\lambda_i\right]\le0.99 .
+\end{equation}
+在 $A=0$ 时要求 $\theta_i=0$ 并将括号 $1+\theta_i^2/A$ 解释为 1。确实，$Y_i-1$ 的均值为 0、方差为 $s\ge A$。式 \eqref{eq:low-budget} 对每个顶点分别成立，就得 $H_{t+1}-1\le0.99s$。此处允许为不同顶点选择不同参数，因为先固定步长律再取仿射上界的最大值。
+
+\subsection{连续区间和算术细节}\label{sec:lowcheck}
+令 $u=1/|Z|$，将 \eqref{eq:scalar} 乘 $u^2$ 延拓到 $[0,1]$，在 $u=1$ 处也可用该延拓作为上界。减去 $C_i(1\pm \theta_i u)^2$，其中正号对应 $Z<0$。这个差函数加上 $24u^2$ 后凸，理由如下。
+\begin{enumerate}
+\item 第一项变成
+\[
+ \frac{1-\beta_i\ind_{\{Z<0\}}}{4}
+ \left[(1+(\bar z_J-1)u)^2-((1+\bar z_J)u-1)_+^2\right].
+\]
+其一阶导数连续，二阶导数至少 $-5$，因 $\bar z_J\le5/4$。$\gamma_i\le3$，故 $(\gamma_i-1/2)u(1-u)$ 贡献至少 $-5$。
+\item 令 $r_k(u)=uL_k(1/u-1)$。凸函数的透视变换给出 $r_k$ 凸，且 $r_k'=L_k(v)-(v+1)L_k'(v)\ge-(k+1)$。故历史项的二阶导数至少 $-\sum_{k=1}^6(k+1)=-27$。
+\item 新近项为 $u(1-(1+h)u)_+$ 的加权和，$0\le h\le2$，权重和至多 1。二阶导数至少 $-6$，折点处一阶导数向上跳。通过预算检验时 $C_i\le1.5$，因两项负预算之和至少 $-1/2$。减去的比较二次式贡献至少 $-3/4$。
+\end{enumerate}
+下界之和大于 $-48$。因而在等距网格 $k/N,\ N=128$ 上把左边另加 $6/N^2$，即可用弦插值保证整段成立。根号采用本节开头的外扩取整。在 $L_k$ 第二段，先计算
+\[
+ u^2L_k(v)=\tfrac12u\left[1-(k+1)u+\sqrt{(1-(k+1)u)^2+kBu^2}\right],
+\]
+在 $u=0$ 也有定义。所有非负历史项和新近项向上取整后乘精确非负权重。有符号的端点项精确相加，再整体向上取整。首达项也向上取整。这里普通上取整是有理数乘 $D$ 后取天花板再除以 $D$，根号上界才在整除时也外扩。
+
+对每个试选的 $\theta_i$，取上述网格上界除以 $(1\pm\theta_i u)^2$ 后与零的最大值为 $C_i$。有理算术验证预算。允许的 $\theta_i$ 是 $1/1024$ 的整数倍，绝对值至多 $511/1024$。$\beta_i$ 选自 $0,\pm1/2,\pm1,\pm1/4,3/4$。若未通过就二分矩形，最深 14 层，任一叶片失败则中止。验证只需要实际找到可行参数，试探顺序不影响充分性。
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$s$ 区间 & 顶点组合数 & 通过的矩形数 & 上界乘 $10^7$\\
+\midrule
+$[0,1/2]$       & 1528 & 3056  & 9786542\\
+$[1/2,1]$       & 1642 & 3885  & 9899699\\
+$[1,6/5]$       & 3876 & 9080  & 9899890\\
+$[6/5,27/20]$   & 3700 & 9631  & 9899909\\
+$[27/20,57/40]$ & 3682 & 11047 & 9899864\\
+$[57/40,59/40]$ & 3648 & 13779 & 9899959\\
+$[59/40,3/2]$   & 1964 & 8781  & 9899925\\
+\bottomrule
+\end{tabular}
+\end{center}
+表中为 \code{verify\_low\_exact.py} 的结果。顶点组合数已合计两种弦方向，矩形数还计入 $o$ 的两种取法。所有上界都小于 $0.99$，故由归纳得到小方差部分。
+
+\section{大方差范围与无限历史的尾部估计}\label{sec:high}
+从这里起，取 $c=\alpha(1+s)$，记
+\[
+ m=\frac{1}{1+s}\in(0,2/5],\quad
+ \E Y_i=\E Y_i^2=m,\quad
+ \mu_i(\dd y)=\frac{y^2}{m}\law(Y_i)(\dd y).
+\]
+$\mu_i$ 为概率测度，且不给零点质量。目标是 $H_n\le0.999$。此尺度使均值和原始二阶矩相等，因而在一步估计中可以自由增减 $p(Y_i-Y_i^2)$。写 $\omega=1/y$，则
+\begin{equation}\label{eq:omega}
+ \int \omega\dd\mu_i=1,\qquad
+ \int \omega^2\dd\mu_i=\PP(Y_i\ne0)/m\le1/m.
+\end{equation}
+这两式容许原步长在零有原子。
+
+\subsection{一族线性增长的势函数}
+令 $B\ge16$，$F_B(x)=B f(x/B)$，其中
+\[
+ f(x)=\begin{cases}x^4/4& |x|\le1,\\ |x|-3/4& |x|>1.\end{cases}
+ \qquad L(v)=\tfrac49\big((1+v)^{3/2}+1+\tfrac32v\big),\quad L_0=8/9.
+\]
+对 $D\ge B,\ v\ge0$ 定义
+\[
+ T(D,v)=
+ \begin{cases}
+ (v^2/4+L(v))/D^3, & D\ge v,\\
+ 1/v-3D/(4v^2)+L_0/D^3+(L(v)-L_0)/v^3,& D<v.
+ \end{cases}
+\]
+取 $\bar m\ge m$。这是辅助参数，允许略高于 $2/5$。定义
+\begin{equation}\label{eq:Theta}
+ \Theta_B(v)=(1+\bar m/2)T(B,v)
+   +\frac38\int_B^\infty \left(1+\frac7{4D}\right)T(D,v)\dd D .
+\end{equation}
+
+\begin{lem}\label{lem:tail}
+若 $|b_l|\le1$ 对 $0\le l\le n$ 成立，则
+\[
+  \E F_B(X_n)\le\sum_{i=\pm}\int\Theta_B(|y|)\,\mu_i(\dd y).
+\]
+\end{lem}
+\begin{proof}
+先证单步不等式。设 $z\ge0$、$u=\min(z,1)$、$D'=D+\frac43m(1-\frac3{2D})$。对 $r>0$ 写
+\[
+ A(z,r)=\max_{\pm}\frac{f(z\pm r)-f(z)\mp r f'(z)}{r^2}.
+\]
+因 $f'$ 的 Lipschitz 常数为 3，故 $A\le3/2$。当 $z\le1$ 时还有
+\begin{equation}\label{eq:rem}
+  A(z,r)\le f(r)/r^2+\tfrac32z^2+z\min(r,r^{-2}).
+\end{equation}
+若 $r\le1$，用全线四次多项式 $x^4/4$ 上界 $f(x)$ 并展开。若 $r>1$，对正号用 $f(z+r)=f(r)+z$，负号用 $f(z-r)\le f(r)$ 及 $z^3/r\le z^2$。
+
+我们断言
+\begin{equation}\label{eq:tail-target}
+ A(z,r)-D u^3(1-u)-\tfrac32u^4\le D T(D,Dr).
+\end{equation}
+在 $u\ge3/5$ 时左边非正，因为 $D\ge\frac32(1+u+u^2+u^3)/u^3$。在 $u\le3/5$ 时，左侧扣除 $f(r)/r^2$ 后，由 \eqref{eq:rem} 可用下式控制
+\[
+ p(u)=w u+\tfrac32u^2-Du^3(1-u)-\tfrac32u^4,\qquad w=\min(r,r^{-2}) .
+\]
+在 $[1/4,3/5]$ 上，$p'(u)\le1+3u-48u^2+58u^3<0$。后一个三次式的导数是开口向上的二次式，在 $1/4$ 为负，故三次式最大值在两端之一，两端均负。在 $[0,1/4]$ 上取 $x=Du$，则
+\[
+ D^2p(u)\le Dwx+\tfrac32x^2-\tfrac34x^3\le L(Dw),
+\]
+最后一个上界在 $x=\frac23(1+\sqrt{1+Dw})$ 取得。置 $v=Dr$。若 $D\ge v$，有 $Dw=v$。若 $D<v$，有 $Dw=D^3/v^2$，由凸性 $L(Dw)\le L_0+(D/v)^3(L(v)-L_0)$。代回得 \eqref{eq:tail-target}。
+
+固定 $x=Dz$，$F_D(x)$ 关于 $D$ 凸，参数导数为 $-3u^4/4$。因此
+\[
+ F_{D'}(Dz)\ge F_D(Dz)-m(1-3/(2D))u^4 .
+\]
+对 $F_D(Dz-Y_i)$ 作一次展开，一阶项期望为 $-mu^3$，余项期望至多为
+$m\int A(z,|y|/D)\,\mu_i(\dd y)/D$。零步的余项为零。由 \eqref{eq:tail-target} 得
+\begin{equation}\label{eq:tail-step}
+   \E F_D(Dz-Y_i)\le F_{D'}(Dz)+m\int T(D,|y|)\,\mu_i(\dd y).
+\end{equation}
+
+从 $D_0=B$ 递推 $D_{j+1}=D_j+\frac43m(1-\frac3{2D_j})$。在路径上由末及初应用 \eqref{eq:tail-step}，因 $F_{D_n}(0)=0$，有
+\[
+ \E F_B(X_n)\le\sum_i\int m\sum_{j=0}^{n-1}p_{n-1-j}^i T(D_j,|y|)\,\mu_i(\dd y).
+\]
+对固定 $v$，$T(D,v)$ 在 $D$ 上连续、非负且不增。由
+\begin{equation}\label{eq:balance}
+               m(2p_l^i-1)=\epsilon_i(b_l-b_{l+1})
+\end{equation}
+和均值假设，按相反时间次序的中心化系数 $m(2p_l^i-1)$ 的每个前缀和至多为 2。分部求和即得
+\[
+ m\sum_{j=0}^{n-1}p_{n-1-j}^i T(D_j,v)
+       \le T(B,v)+\frac m2\sum_{j\ge0} T(D_j,v).
+\]
+对 $D_j\le D\le D_{j+1}$，$D_j\ge16$ 且 $D-D_j\le8/15$，所以
+\[
+ \frac m{D_{j+1}-D_j}=\frac34\left(1+\frac{3/2}{D_j-3/2}\right)
+      \le\frac34\left(1+\frac7{4D}\right).
+\]
+序列 $D_j$ 趋于无穷。逐段积分，用单调性控制从 $j=1$ 开始的和，另将 $m/2$ 换为 $\bar m/2$ 控制首项，就得到 \eqref{eq:Theta}。
+\end{proof}
+
+\subsection{尾部积分的显式值}
+记 $A_l=\int_B^\infty D^{-l}T(D,v)\dd D$，$l=0,1$。当 $v\le B$ 时
+\[
+ A_l=(v^2/4+L(v))\,\big/\,((2+l)B^{2+l}).
+\]
+当 $v>B$ 时，置 $c_v=(L(v)-L_0)/v^3$，在 $v$ 处分段积分得
+\begin{align}
+ A_0&=\tfrac34-B/v+3B^2/(8v^2)+L_0/(2B^2)+c_v(3v/2-B),\nonumber\\
+ A_1&=(1/v+c_v)\log(v/B)-3(v-B)/(4v^2)+L_0/(3B^3)
+                    +(v^2/4+L(v)-L_0)/(3v^3).\label{eq:A01}
+\end{align}
+特别地 $\Theta_B$ 有界，且其极限为
+\begin{equation}\label{eq:theta-infty}
+ \Theta_\infty=\frac9{32}+L_0\left(
+      \frac{1+\bar m/2}{B^3}+\frac3{16 B^2}+\frac7{32 B^3}\right).
+\end{equation}
+以下固定 $B=16$，省去 $\Theta$ 的下标。
+
+\section{有限层展开与两个分布参数}\label{sec:mix}
+\subsection{一步不等式}
+固定一个参数带 $0\le m_0\le m\le m_1\le2/5$，$m>0$。令 $w$ 为取值在 $[0,1]$ 中的共同有界可测函数，写
+\[
+                   \lambda_i=\int w(y)\,\mu_i(\dd y).
+\]
+在给定的带上选共同的整数 $K\ge1$ 和正数 $\tau_j\ge m_1$，$0\le j<K$。下面允许使用多组辅助函数，先描述其中一组。其参考点为 $\ell=(\ell_+,\ell_-)\in[0,1]^2$。取至多线性增长的可测函数 $u_0,\ldots,u_K$，其中 $j<K$ 时 $u_j$ 连续可微。要求
+\begin{equation}\label{eq:ends}
+ u_j(0)=0,\qquad |x|\le a_*+u_0(x),\qquad u_K(x)\le F_{16}(x)+e_*|x|,
+ \qquad a_*,e_*\ge0.
+\end{equation}
+以 $x\ge0$ 表示输入距离。在侧 $i$、层 $j<K$ 处写 $u(t)=u_j(\epsilon_i t)$、$v(t)=u_{j+1}(\epsilon_i t)$。因此若 $x-y<0$，$u(x-y)$ 自动使用另一侧。零点两侧都检验。
+
+另选常数 $h_j\ge0$ 以及位置的有界可测函数 $b=b_{ij}(x),d=d_{ij}(x),c=c_{ij}(x)\ge0$，其中只有 $c$ 要求非负。写 $p=u'(x)+d$。当 $m_0=0$ 时要求 $c=d=0$ 并删除含 $c/m_0$ 的项。定义
+\begin{equation}\label{eq:residual}
+ D_j^i(x,y)=
+ \frac{u(x-y)-u(x)+py-c}{y^2}
+ +\frac{u(x)-v(x)}{\tau_j}-p+\frac c{m_0}-h_j-b(w(y)-\ell_i)
+\end{equation}
+于 $y\ne0$。设非负有界可测函数 $R_j^i$ 和常数 $s_j\ge0$ 满足
+\begin{equation}\label{eq:residual-bound}
+ \E\left[Y_i^2\big(D_j^i(x,Y_i)-R_j^i(Y_i)\big)\right]\le m s_j
+                 \qquad(x\ge0).
+\end{equation}
+式中只在非零步长上取分式。对 $Y_i=0$，将整个乘积依展开式定义为 $-c$，以保留零原子的贡献。因为 $\E(Y_i-Y_i^2)=0$，且 $m_0>0$ 时有 $c(m/m_0-1)\ge0$，将 \eqref{eq:residual-bound} 乘开即得
+\begin{align}
+ \E u(x-Y_i)\le{}&(1-m/\tau_j)u(x)+(m/\tau_j)v(x)\nonumber\\
+ &+m\left[h_j+s_j+b_{ij}(x)(\lambda_i-\ell_i)
+                          +\int R_j^i\dd\mu_i\right].\label{eq:step}
+\end{align}
+
+\subsection{占用概率与等待时间}
+对 $r=(r_0,\ldots,r_{K-1})$ 定义
+\begin{equation}\label{eq:abel}
+ \CC(r)=\min_{v_j\ge0}\left\{\sum_j\tau_j[(r_j-v_j)_++v_j/2]
+          +\tfrac12\left(v_0+\sum_{j=1}^{K-1}|v_j-v_{j-1}|+v_{K-1}\right)\right\}.
+\end{equation}
+把所有 $v_j$ 同时截到 $\max_j(r_j)_+$ 不增大费用，所以最小值可取。由联合凸性、正齐次性和逐坐标单调性，$\CC$ 是凸、正齐次、单调的非负函数。第 $j$ 个坐标的 Lipschitz 常数不超过 $\tau_j$。
+
+为将多组函数合用，加上组号 $r$。任取 $z_r\ge0,\sum_r z_r=1$，定义
+\begin{align*}
+ g_j^i(x;\lambda,z)&=\sum_r z_r\{h_j^r+b_{ij}^r(x)(\lambda_i-\ell_i^r)\},\\
+ J(g)&=\inf\{A+L:\ A,L\ge0,\quad g^i(x)\le A+Lx
+                        \text{ 对两侧及所有 }x\ge0\},\\
+ A^r&=a_*^r+e_*^r+\sum_j\tau_j s_j^r,\qquad
+ T_i^r(y)=\Theta(|y|)+\CC((R_j^{ri}(y))_{j<K}).
+\end{align*}
+$J$ 单调、次可加、正齐次。
+
+\begin{lem}\label{lem:mix}
+若 $H_l\le1$ 对 $0\le l<n$ 成立，令 $M=\max(1,H_n)$，则
+\begin{equation}\label{eq:sum}
+ H_n\le M\left\{\sum_r z_r A^r+\sum_j\tau_j J(g_j)
+            +\sum_i\int\sum_r z_r T_i^r(y)\,\mu_i(\dd y)\right\}.
+\end{equation}
+\end{lem}
+\begin{proof}
+从末端的 $u_0^r(X_n)$ 开始。用一条独立于真实路径的辅助链 $J_0=0$，在层 $j$ 以概率 $m/\tau_j$ 进入层 $j+1$，其余概率停留。所有函数组使用同一条辅助链。记 $\eta$ 为首次达到 $K$ 所需步数，$S=\min(n,\eta)$。对 $a<S$，在给定 $J_a$ 后用 \eqref{eq:step} 处理 $X_{n-a-1}$ 到 $X_{n-a}$ 的一步。式中两个函数值的凸组合正是对下一次辅助投币的期望。逐项求和消去中间函数值。这一展开只在对下一次投币取期望之前使用 \eqref{eq:step}。
+
+每个被计费的真实状态的时间 $l=n-a-1$ 均小于 $n$。在各组加权后，状态费用的期望由 $A+L H_l\le A+L$ 控制。层 $j$ 的使用次数至多为未截断的几何等待时间，其期望为 $\tau_j/m$。因此这部分总费用至多 $\sum_j\tau_j J(g_j)$。非负常数 $s_j^r$ 直接计入 $A^r$。这里先合并再估计非负上界，故允许个别组的中心化修正为负。
+
+若展开先到真实初始时刻，残项 $u_{J_S}^r(0)$ 为零。若先到层 $K$，因 $\eta\ge1$，余下的真实时间小于 $n$。由 \eqref{eq:ends} 和引理~\ref{lem:tail}，每组只需支付 $e_*^r+\sum_i\int\Theta\dd\mu_i$。初始的 $a_*^r$ 同样计入。
+
+最后处理 $R_j^{ri}$。固定一组、侧别 $i$ 和步长 $y$，写 $r_j=R_j^{ri}(y)$。先给定辅助链。实际需要控制的数为
+\[
+           \sum_{a<S}m p_{n-a-1}^i\, r_{J_a}.
+\]
+用 $r_j\le(r_j-v_j)_++v_j$，第一项舍掉概率因子，第二项把 $p_l^i$ 写成 $1/2$ 加中心化项。由 \eqref{eq:balance} 和 $|b_l|\le M$，中心化部分分部求和后至多为 $M/2$ 乘序列 $(v_{J_a})_{a<S}$ 两端补零后的总变差。重复某值和截短末尾不会使这个量超过 \eqref{eq:abel} 中的全序列总变差。其余项对辅助链取期望，由各层平均使用次数控制。因 $M\ge1$，得到上界 $M\CC(r)$。这是对每个固定 $y$ 的数值不等式，可直接积分，无须可测选择。将已合并的其他非负上界也乘以 $M$，即为 \eqref{eq:sum}。
+\end{proof}
+
+\subsection{有限计算占用费用}
+对 $r_j\ge0$，按高度 $u>0$ 令 $a_j=\ind_{\{r_j\ge u\}}$。在每个高度独立解二元序列问题
+\begin{equation}\label{eq:binary}
+ \min_{b_j\in\{0,1\}}\left\{\sum_j\tau_j
+        [a_j(1-b_j)+b_j/2]+\tfrac12\sum_{j=0}^{K}|b_j-b_{j-1}|\right\},
+ \qquad b_{-1}=b_K=0 .
+\end{equation}
+将最小值沿高度积分便得到 $\CC(r)$。一方面，取任意 $v_j$ 的高度指示函数代入，积分给出 \eqref{eq:abel} 中对应费用，故积分最小值不大于 $\CC(r)$。另一方面，在有限个不同高度区间各选一组最优 $b$，在最大高度以上选零，取 $v_j=\int b_j\dd u$。正部和绝对值的积分不等式表明 \eqref{eq:abel} 中对应费用至多为 \eqref{eq:binary} 的积分。这也证明了反向不等式。逐层保留末指标为 0 或 1 的两个最小费用，就能精确计算 \eqref{eq:binary}。
+
+\subsection{由顶点向三角形内部插值}
+在分布参数的每个顶点 $p$ 选择权重 $z^p$。对每侧选择 $k_i^p,t_i^p$，要求对所有可用的步长律均有
+\begin{equation}\label{eq:integral}
+ \int\sum_r z_r^p T_i^r(y)\,\mu_i(\dd y)
+        \le k_i^p+t_i^p(\lambda_i-p_i).
+\end{equation}
+此处 $p$ 不必等于真正的 $\lambda$，也不必等于任何 $\ell^r$。两个方向的斜率记为向量 $\beta^p$。写 $b_{ij}^p=\sum_r z_r^p b_{ij}^r$，选取顶点上界和边修正
+\begin{align}
+ B_p&\ge\sum_r z_r^p A^r+\sum_i k_i^p+\sum_j\tau_j J(g_j(p,z^p)),
+       \label{eq:vertex}\\
+ E_{pq}&\ge(\beta^p-\beta^q)\cdot(q-p)
+      +\sum_j \tau_j J\left(\big((b_{ij}^p-b_{ij}^q)(q_i-p_i)\big)_{i=\pm}\right).
+       \label{eq:edge}
+\end{align}
+若 $\lambda=\sum_p\theta_p p$ 为三角形内一点，$\theta_p\ge0,\ \sum_p\theta_p=1$，取 $z=\sum_p\theta_p z^p$。从 \eqref{eq:integral} 及 $J$ 的次可加性可知，\eqref{eq:sum} 花括号内的数至多为
+\begin{equation}\label{eq:triangle}
+            \sum_p\theta_p B_p+\sum_{p<q}\theta_p\theta_q E_{pq}.
+\end{equation}
+事实上 $g_j^i(x;\lambda,z)$ 与各顶点线性插值之差为
+$\sum_{p<q}\theta_p\theta_q(b_{ij}^p(x)-b_{ij}^q(x))(q_i-p_i)$。将积分截距与斜率项同样展开即得 \eqref{eq:triangle}。如果删去二次修正，仅验顶点不足以推出该式。
+
+若 \eqref{eq:triangle} 不大于 $\rho=999/1000$，引理~\ref{lem:mix} 给出 $H_n\le\rho\max(1,H_n)$，必有 $H_n\le\rho$。因 $H_0=0$，只要全部可能的 $\lambda$ 都能这样覆盖，就已完成归纳。两个方向对零均作了检验，反射证书即可覆盖交换后的情形，故只需处理 $\lambda_+\le\lambda_-$。
+
+\section{从有限数据推出连续不等式}\label{sec:continuum}
+本节给出检验 \eqref{eq:ends}、\eqref{eq:residual-bound} 和 \eqref{eq:integral} 的充分条件。在选定的带内全部函数组使用相同的位置网格、步长网格和函数 $w$。
+
+\subsection{位置方向的极值}
+第 $j$ 层的每侧等距设 $J+1$ 个主节点，从 0 到 $r_j$。给定向外导数在节点处的值，在节点之间线性插值，再从零积分，得到分段二次函数。各节点导数属于 $[-1,1]$，最后一个导数为 1，末端按斜率 1 延伸。半径 $r_j$ 非减且至多 32，各主节点间距至少 $2^{-7}$。对 $j<K$ 检验两侧在零的向外导数之和为零，故 $u_j'$ 在全线上连续。在各开片令
+\[
+   -L_j^-\le u_j''\le L_j^+,\qquad L_j^\pm\ge0,\qquad
+   A_j=\max_i\{r_j-u_j(\epsilon_i r_j)\}.
+\]
+因为 $x-u_j(\epsilon_i x)$ 对 $x\ge0$ 非减且末段常值，可取 $a_*=A_0$。$e_*$ 在第~\ref{sec:verification} 节通过多项式非负性决定。
+
+各侧的 $b,d,c$ 在加密的位置分点间仿射，这些分点包括本层和下一层的主节点，超过 $r_{j+1}$ 后常值。若 $x\ge r_{j+1}$，则 $u(x),v(x)$ 都有斜率 1，$u(x-y)-u(x)$ 不增。因此对固定 $y\ne0$，只需检验 $0\le x\le r_{j+1}$。
+
+给位置划分再加入 $x-y$ 遇到两侧主节点和零点的分点。在每个小区间中 \eqref{eq:residual} 都是二次函数。若片宽 $h$、两端值为 $a,b_0$，把位置重新线性参数化为 $t\in[0,1]$，得到
+\begin{align*}
+ (1-t)a+tb_0+C t(1-t),\qquad
+ C=\frac{h^2}{2}\left(\frac{u''(x)-u''(x-y)}{y^2}
+                       +\frac{v''(x)-u''(x)}{\tau_j}\right).
+\end{align*}
+片上最大值为
+\begin{equation}\label{eq:peak}
+ \max(a,b_0)+
+ \begin{cases}
+ (C-|a-b_0|)^2/(4C)& C>|a-b_0|,\\
+ 0& C\le|a-b_0|.
+ \end{cases}
+\end{equation}
+对每个步长节点取所有位置片上的最大值与 0 的较大者，向上取整为 $R_j^i$ 的节点值。无穷端点用分式极限零，$C$ 中删去第一项。
+
+\subsection{步长方向的插值}
+取 $y_*=2^{-10},\ Y_*=2^{13},\ N=32$。对每个 $z=2^k,\ -10\le k<13$，在 $[z,2z]$ 使用节点 $z(1+j/N)$，$0\le j\le N$，还取它们的负值和共同的无穷端点 $\omega=0$。共同函数 $w$ 在各节点取 $[0,1]$ 内的值，具体选择见第~\ref{sec:data} 节，且无穷取零。$w$ 和 $R_j^i$ 在倒数坐标 $\omega=1/y$ 中线性插值。在 $0<|y|\le y_*$ 取对应符号首节点的值，下面还将对该节点作必要的上调。
+
+\smallheading{普通有限区间}
+固定位置 $x$。将 \eqref{eq:residual} 看作 $\omega$ 的函数 $D$，其二阶导数在各光滑片上满足
+\begin{align*}
+ D''(\omega)&=2[u(x-y)-u(x)+yu'(x-y)]+y^2u''(x-y)-2c\\
+ &\ge -(L_j^++L_j^-)y^2-2c .
+\end{align*}
+下界由从 $x-y$ 向 $x$ 作一次展开得到，跨位置分点时 $D'$ 连续。对二阶导数下界 $-M$，长度 $\Delta$ 上弦插值的上方误差至多为 $M\Delta^2/8$。相邻普通节点在倒数坐标下的间距满足 $\Delta\max |y|\le1/N$，故 $\Delta\le|\omega|/N$。记 $C_j=\max_{i,x}c_{ij}(x)$，得
+\begin{equation}\label{eq:inter}
+ y^2(D-R_j^i(y))\le\frac{L_j^++L_j^-}{8N^2}y^2+\frac{C_j}{4N^2}.
+\end{equation}
+
+\smallheading{无穷端点}
+若 $|y|\ge Y_*$ 且 $x\le r_{j+1}$，则 $u(x-y)=|y|-\sgn(y)x-\gamma$，其中 $0\le\gamma\le2r_j$。\eqref{eq:residual} 在每个符号的最后一段为 $\omega$ 的二次式，二次项系数 $-\sgn(y)x-\gamma-u(x)-c\ge-144$，因为 $x\le32,\ c\le4$。故
+\begin{equation}\label{eq:far}
+                y^2(D-R_j^i(y))\le \frac{144}{4Y_*^2}\,y^2 .
+\end{equation}
+
+\smallheading{小步长，$m_0=0$}
+此时 $c=d=0$，\eqref{eq:residual} 中的分式等于 $\int_0^1(1-t)u''(x-ty)\dd t$。在 $0<|y|\le y_*$，对固定位置和方向，至多遇到一个主分点。故该积分关于 $|y|$ 单调，其余项不变。只需对每侧的每一层把首节点上界和趋零单侧极限的上界取较大者。在位置片内部极限为 $u''(x)/2$，对片的两个闭端均按该片曲率检验。$x=0,y>0$ 另用反侧第一片曲率。极限检验同样用 \eqref{eq:peak}，$C$ 只保留第二项。若位置末端已是射线起点，朝射线内的极限也等于对应首节点分式。
+
+\smallheading{小步长，$m_0>0$}
+记 $B_j=\max_{i,x}|b_{ij}(x)|,\ D_j^*=\max_{i,x}|d_{ij}(x)|$，$Z_j=\max_{i,\pm} R_j^i(\pm y_*)$。在固定符号的小步长段上，$y^2(D-R_j^i(y))$ 在两端都非正，零处取 $-c$。由 $v(x)-u(x)\le A_j$、$|w-\ell_i|\le1$，其关于 $y$ 的二阶导数至少为 $-2M_j$，其中
+\[
+ M_j=L_j^-/2+1+D_j^*+B_j+A_j/\tau_j+h_j+Z_j .
+\]
+故整段上 $y^2(D-R_j^i(y))\le M_j y_*^2/4$。
+
+合并 \eqref{eq:inter}、\eqref{eq:far} 和小步长上界，分别对 $y^2$ 的系数与常数项取最大值，再用 $\E Y_i^2=m\ge m_0$。于是 \eqref{eq:residual-bound} 可取
+\begin{equation}\label{eq:error}
+ s_j=\max\left(\frac{L_j^++L_j^-}{8N^2},\frac{144}{4Y_*^2}\right)
+          +\frac1{m_0}\max\left(\frac{C_j}{4N^2},\frac{M_j y_*^2}{4}\right).
+\end{equation}
+当 $m_0=0$，删去整个第二项。
+
+\subsection{尾部函数在倒数坐标中的误差}\label{sec:theta}
+写 $z=1/|y|,\ A=1+\bar m/2$。数据中 $\bar m\le0.401$。当 $|y|\le16$ 时，$\Theta$ 作为 $|y|$ 的函数递增且凸，因而在倒数坐标中也凸。可直接用弦上界，小步段取相应首值。
+
+对于 $0<z\le 1/16$，置
+$C(z)=\frac49[z^{3/2}(1+z)^{3/2}-z^3+\frac32z^2]$。将 \eqref{eq:Theta}、\eqref{eq:A01} 展开得
+\begin{align}
+ \Theta(1/z)={}&\Theta_\infty+(A-6-7/16)z+(36-12A+63/8)z^2\nonumber\\
+ &+(A-6+7/32)C(z)+\tfrac9{16}C(z)/z
+             -\tfrac{21}{32}(z+C(z))\log(16z).\label{eq:theta-z}
+\end{align}
+有 $0\le C'\le1/2$、$0\le C''\le z^{-1/2}$，且 $(C/z)''\ge-z^{-3/2}/4$。事实上令 $r=z(1+z)$，则
+\[
+ C'=\tfrac23\sqrt r(1+2z)+\tfrac43(z-z^2),\qquad
+ C''=\frac{(1+2z)^2}{3\sqrt r}+\tfrac43\sqrt r+\tfrac43(1-2z).
+\]
+利用 $z\le1/16$ 即得前两式。后者只须保留负项 $-(1+z)^{3/2}/(9z^{3/2})-8/9$。\eqref{eq:theta-z} 中对数项的二阶导数至少为 $-63/(32z)$，因 $C''\log(16z)\le0$ 且 $2(1+C')\le3$。合计有
+\[
+                  \frac{\mathrm d^2}{\mathrm dz^2}\Theta(1/z)\ge-2z^{-3/2}.
+\]
+利用 $\Delta\le z_{\min}/N$，每段插值误差至多 $\sqrt{z_{\min}}/(4N^2)\le1/(16N^2)$。因此对 $|y|\ge16$ 的有限节点多加 $1/(16N^2)$ 即可，$16$ 自身是节点。
+
+若 $z\le1/8192$，有 $C(z)/z\le\sqrt z/2,\ C(z)\le z$。式 \eqref{eq:theta-z} 中一次、二次项之和以及 $C$ 的系数均非正。用 $z\log(1/(16z))\le7/8192$ 及 \eqref{eq:theta-infty} 的 $\Theta_\infty<0.283$ 得
+\[
+     \Theta(1/z)\le0.283+\frac9{32\cdot90}
+                           +\frac{21}{32}\frac{14}{8192}<0.288.
+\]
+故使最后普通节点和无穷端点的上界均至少为 $0.288$。记这样修正过的节点值为 $\widehat\Theta$。
+
+\subsection{由节点推广到任意分布}
+在顶点 $p$ 固定一侧 $i$，省去 $k_i^p,t_i^p$ 的下标与上标。由 $\CC$ 的凸性，\eqref{eq:integral} 左边的被积函数由以下节点值的弦插值控制，小步段取首节点值
+\[
+          g=\widehat\Theta+\sum_r z_r^p\CC((R_j^{ri})_{j<K}).
+\]
+若 $m_0=0$，只需逐点检验 $g\le k+t(w-p_i)$。若 $m_0>0$，允许另取 $p_*,c_*$ 满足 $2048c_*\ge |p_*|$。令 $\eta=1/(4N^2)$。在所有节点检验
+\begin{equation}\label{eq:dual}
+    g\le k'+t(w-p_i)+p_*(\omega-1)
+                    +c_*[(1-\eta)\omega^2-1/m_0].
+\end{equation}
+则可取 $k=k'+c_* /(4Y_*^2)$。确实，普通区间上 $\omega^2$ 的弦插值至多比其值高 $\Delta^2/4\le\eta\omega^2$，故 $(1-\eta)\omega^2$ 的弦插值至多是 $\omega^2$。最后一段到 $\omega=0$ 只须多付 $1/(4Y_*^2)$。而 $|\omega|\ge1024$ 时 $p_*\omega+c_*\omega^2$ 沿两条射线向外均不减。用完整的 $\omega^2$ 及补偿后的截距，便得到所有非零步长上的上界。积分后由 \eqref{eq:omega} 知两项附加修正的和非正，即得 \eqref{eq:integral}。将 $g$ 换成 $\pm w$ 并令 $t=0$ 也可用来限制 $\lambda_i$。
+
+\section{有限证书与复算}\label{sec:verification}
+\subsection{原始系数和统一刻度}\label{sec:data}
+本节的整数刻度为
+\[
+ D=2^{20},\qquad P=2^{24},\qquad G=2^{28},\qquad W=2^{18}.
+\]
+整数 $a$ 以刻度 $D$ 存储表示数值 $a/D$，其他刻度同理。五个参数带按表中顺序编号 $0,\ldots,4$。每带附一对 \code{band*.npz} 和 \code{band*.json} 文件。前者是低位优先的有符号 64 位整数数组的 ZIP 包。读取后所有算术均使用无界整数和有理数。
+
+\begin{center}
+\small
+\begin{tabular}{@{}clrrrlr@{}}
+\toprule
+编号 & $m$ 区间 & $D m_0$ & $D\min\tau_j$ & $K$ & $256\lambda_i$ 范围 & 每侧位置总数\\
+\midrule
+0 & $(0,.07]$   & 0      & 73401  & 29 & $[0,256]$  & 2771\\
+1 & $[.07,.16]$ & 73400  & 167773 & 23 & $[17,245]$ & 8420\\
+2 & $[.16,.26]$ & 167772 & 272630 & 20 & $[39,236]$ & 4745\\
+3 & $[.26,.34]$ & 272629 & 356516 & 18 & $[62,228]$ & 3840\\
+4 & $[.34,.40]$ & 356515 & 419431 & 17 & $[80,222]$ & 3718\\
+\bottomrule
+\end{tabular}
+\end{center}
+各带 $m_0$ 向下取整，$m_1$ 取表中右端，$\bar m=\min_j\tau_j\ge m_1$。最后一带中 $\bar m=419431/2^{20}>2/5$，但实际 $m\le m_1=2/5$。各带没有缝隙。取 $J=17$。数组 \code{m,tau,step} 以 $D$ 为刻度，分别是下端 $m_0$、层时长与各层主节点间距。给定相邻两层的间距整数 $h,h'$，记 \code{ns} 给出的加密倍数为 $k$，$a=\max(1,\lceil J(h'-h)k/h\rceil)$。位置节点以 $D$ 为刻度，取以下三组整数的并集，再排序
+\[
+ \left\{\left\lfloor jh/k\right\rfloor\right\}_{j=0}^{Jk},\qquad
+ \{j h'\}_{j=0}^{J},\qquad
+ \left\{Jh+\left\lfloor jJ(h'-h)/a\right\rfloor\right\}_{j=0}^a.
+\]
+数组 \code{P} 给出各组、各侧、各层、各主节点的向外导数，\code{lambda} 给出参考点 $\ell$，均以 $P$ 为刻度。\code{H} 以 $G$ 为刻度给出 $h_j$。\code{B} 按组、侧、逐层连接的位置节点给出三元组 $(b,d,c)$，相应刻度为 $D,P,G$。代码检验 $|b|\le16,|d|\le4,0\le c\le4$ 以及前述结构约束。
+
+在有限步长节点 $a/D$ 处使用
+\[
+ w(a/D)=\frac1P\left\lfloor
+       \frac{P\,2^{40}}{2^{40}+
+        \left\lfloor\sqrt{\left\lfloor 2^{80}|a|^3/(2D)^3\right\rfloor}\right\rfloor}
+       \right\rfloor .
+\]
+这是一个接近 $1/(1+(|y|/2)^{3/2})$ 的有理节点函数。只使用其精确定义及 $0\le w\le1$。表中 $\lambda_i$ 范围由 \eqref{eq:dual} 用于 $\pm w$ 逐点检验。$m_0=0$ 时直接用 $[0,1]$。其余四带中，用于 $-w$ 的 $(p_*,c_*)$ 与用于 $w$ 的 $(0,c_*)$ 依次取以下四行整数除以 $P$
+\[
+ \begin{pmatrix}
+ -2300597 & 79356   & 37179\\
+ -5110890 & 397516  &154599\\
+ -7902887 & 969490  &326143\\
+ -9983048 &1574816  &510162
+ \end{pmatrix}.
+\]
+每行的最后一列为第二组的 $c_*$。
+
+\subsection{极值规约与整数运算}
+\smallheading{两端约束}
+$a_*$ 由主节点导数的梯形积分精确计算。为检验 $e_*$，在最后一层主节点中再加入 16。每片上
+$e_*x+F_{16}(x)-u_K(\epsilon_i x)$ 的次数至多为 4，最后一条射线斜率为 $e_*\ge0$。将片线性变换到单位区间。若普通幂系数为 $c_j$，四次 Bernstein 系数为
+$d_i=\sum_{j=0}^i c_j\binom ij/\binom4j$。
+全体 $d_i\ge0$ 即足够，因为基函数 $\binom4i t^i(1-t)^{4-i}$ 非负。否则用相邻均值的三角递推将区间二分，这由二项式展开直接验证。深度达到上限且未证非负时拒绝该次试探。从 $e_*=1$ 开始，始终只使用已经通过的斜率。
+
+\smallheading{位置多项式}
+令 $x=t/D,\ y=Y/D$，层时长整数为 $T=D\tau_j$，参数下端整数为 $M=Dm_0$。取
+\[
+  L=\operatorname{lcm}(2DPh,2DPh',G)\ T\max(1,M).
+\]
+$U(t)=L u(t/D)$ 和 $V(t)=L v(t/D)$ 在各自主片内有整数系数。例如 $U$ 的二次系数是相邻导数整数差乘 $L/(2DPh)$。在加密分点置 $S=Lp,\ E=(U-V)D/T-S-Lh_j+LcD/M$，$M=0$ 时去掉含 $M$ 的项。对有限非零步长，将 \eqref{eq:residual} 乘 $LY^2$，其分子为
+\[
+  [E-Lb(w-\ell_i)]Y^2-(U+Lc)D^2+SDY+U(t-Y)D^2 .
+\]
+除最后一项外的二次系数为 $-AD^2+(A-A')DY^2/T$，其中 $A,A'$ 分别为 $U,V$ 的二次系数。因此额外分点 $t=Y+kh$ 处用原区间两端值和该曲率直接插值，乘原区间整数宽度清分母。最后一项由移位后的多项式代入。由 \eqref{eq:peak} 逐片取向上舍入到 $1/G$ 的最大值。代码也可先检查当前上界与两端的差 $l,r$ 是否非负且 $C\le l+r+2\sqrt{lr}$，因为后二次式的余量为 $l(1-t)^2+r t^2+(l+r-C)t(1-t)$。比较时交叉相乘并按符号平方，不需求实数根。
+
+\smallheading{步长上界}
+式 \eqref{eq:error} 按分数计算。\eqref{eq:Theta} 的根号在 $2^{50}$ 刻度严格上取。先写 $\log x=k\log2+\log u$，$x=2^ku$，$1\le u\le2$。以 $r=(u-1)/(u+1)$ 代入
+\[
+ \log u\le2\sum_{l=0}^{11}\frac{r^{2l+1}}{2l+1}
+              +\frac{2r^{25}}{25(1-r^2)} .
+\]
+该界由幂级数的尾项逐项比较可得。按 \eqref{eq:A01} 代入时需外扩的量均乘非负系数。加上第~\ref{sec:theta} 节误差，向上舍入到 $1/G$。式 \eqref{eq:binary} 沿不同高度之间的区间求和。用 $2D$ 作费用刻度，状态对从 $(0,D)$ 开始，在高度上端为 $v$ 的一片上递推
+\[
+  (x,y)\mapsto\big(\min(x,y+D)+2D\tau_j\ind_{\{R_j\ge v\}},
+                         \min(x+D,y)+D\tau_j\big).
+\]
+终点取 $\min(x,y+D)$。乘各片厚度求和，除以 $2D$ 并向上取整，得到占用费。所有层均使用同一真实分布。
+
+\subsection{对三角形的统一验证}
+\code{json} 文件的 \code{vertices} 依次列出顶点坐标、非零权重和两侧的 $(t_i^p,p_*,c_*)$，刻度依次为 $P,W,G$。权重表中的编号 $2r$ 表示第 $r$ 组，$2r+1$ 表示反射该组，编号从 0 开始。权重非负且和为 1。先混合节点价格，再用 \eqref{eq:dual} 求截距的上界，扣除的项下取整、增加的项上取整。状态部分以 $WDP$ 为刻度精确合并。为上界 $J$，从两侧逐点最大值和零的上凸包选择一条仿射上界。实际检验截距、斜率均非负，且在所有分点处成立。点间仿射，末段常值，故足以保证整条半轴成立。式 \eqref{eq:edge} 亦然。
+
+\code{triangles} 列出逆时针顶点编号。代码确认各三角形均正向、各顶点均在目标大三角中，按相反方向抵消所有内边后只剩沿三条边界首尾相接的单次遍历。面积总和也单独核对。取不在边上的一点，对有向边界计算绕数，内边抵消意味着总绕数等于大三角的绕数。每个小三角的绕数就是其内部指示函数。因此覆盖所有不在边上的内点。再用有限个闭三角形之并为闭集，得到全部覆盖。
+
+对每个三角形，以有理数计算 \eqref{eq:triangle} 的三顶点值、每条边内部可能出现的严格极大值和所有内部驻点值。在两个自由坐标下，内部驻点满足线性方程。若方程奇异且有解，则沿其零方向可保持相同函数值走到边界。故只须另查非奇异情形。
+\begin{center}
+\small
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+参数带 & 函数组数 & 顶点数 & 三角形数 & 顶点最大上界 & 全片最大上界\\
+\midrule
+0 &26&100&170&0.990644593&0.998146211\\
+1 &32&112&197&0.992998843&0.998144061\\
+2 &35&138&247&0.997020815&0.998921154\\
+3 &34&130&236&0.992296272&0.998613132\\
+4 &23&81&136&0.993318055&0.998257216\\
+\bottomrule
+\end{tabular}
+\end{center}
+这些数为 \code{verify\_rational.py} 的结果，均向上舍入到 $10^{-9}$。所有 986 个三角形均通过 $\rho=0.999$ 的检验。由 \eqref{eq:sum}--\eqref{eq:triangle} 及归纳法，得到大方差部分。结合第~\ref{sec:lowcheck} 节及第 1 节的缩放与等方差归约，定理~\ref{thm} 得证。\hfill$\square$
+
+
+
+\section{复算、题面和先行工作}
+\subsection{复算入口}
+进入包含 \code{certificate/} 的发布目录。使用 Python 3.10 或更新版本，保留断言。以下命令先核对文件摘要，再执行两项整数检验。并行度可调整。
+\begin{verbatim}
+python -B verify.py --workers 4
+\end{verbatim}
+也可分别直接运行
+\begin{verbatim}
+python -B certificate/verify_low_exact.py
+python -B certificate/verify_rational.py --workers 4
+\end{verbatim}
+第一项按公式构造分片并逐一找到上界。第二项读取五对整数系数与剖分文件，重新验证所有结构、连续区间上的充分条件及每个三角形的内部极值。二者均使用标准库，无需联网、优化器或第三方数学库。求解阶段用到的离散线性规划、局部调整和剖分加密只用于寻找数据，复核过程不采用求解器的可行性或最优性报告。随附的 NumPy 与 C 版本及其逐片核验是额外交叉检查。所有计算都仍需结合前文的数学归约审阅。
+
+\subsection{源问题与正式声明}
+以 $\alpha>0$ 理解指向原点的漂移。原帖~\cite{mo} 采用 $X_1=0$ 和两个相反的均值，并在二次矩递推中使用新步与当前位置的独立性。本文将相同分布理解为每一侧各自随时间相同。零点用非负侧。两种边缘律的二阶矩有限。方差都为零时，$|Z_n|$ 在零和 $\alpha$ 之间交替。
+
+正式声明~\cite{lean} 的 \code{walkLaw} 从第 0 项的零点质量开始，将每一步的分布按 $[0,\infty)$ 和 $(-\infty,0)$ 限制，分别与两种新样本的边缘律取乘积，再经加法取像并相加。这正是本文独立抽样模型的逐时分布。反过来，对任意两种给定概率律均可在乘积概率空间上实现该过程。因此定理~\ref{thm} 的等方差情形涵盖正式声明全部数学量词。对随时间变化或由更早历史任意选择的步长律，\eqref{eq:integral} 中使用的共同分布条件可能失效。
+
+\subsection{方法的来源}
+Kemperman~\cite{kemperman} 研究了按符号切换的随机游走。Vysotsky~\cite{vysotsky} 给出平稳测度、唯一性与再返性方面的结果。Elvey Price、Peign\'e 和 Wachtel~\cite{local} 研究格点局部极限。本文需要从指定初值出发、每一时刻都成立的绝对一阶矩上界。
+
+Left to Solve 公开讨论~\cite{board} 中，mariebks 的 \#2670217、\#2794883 至 \#2795571 涉及单侧运行最大值、回撤、过零超额和小方差弦估计。该接口滚动返回，较早记录据当日早先快照核实。这些工作为第~\ref{sec:low} 节提供出发点。HoganV 的 \#2850261、\#2850572 和 \#2851283 涉及系数 $1/2$ 的反例、早期界和纪录合并。DoyeonKim3604 的 \#3172462 至 \#3172604 讨论首次过零以及特定格点子类。另见 \#2884414、\#2905247 和 \#3138584 的讨论。本稿重证用到的估计，并在小方差时联合使用末端两步、两项历史均值与分侧回撤预算，在大方差时结合四次势、随机等待、固定步长律及整个参数域上的证书。引用和检索范围详见随稿先行工作说明。本文不作首创性认定。
+
+\smallheading{披露}
+项目账户为 \code{xiaopengu114-lang}。推导、撰稿、代码和复核使用 OpenAI Codex。多次运行验证器与其他 AI 会话的核对均属自动化辅助检查。未获人类同行评审，未完成 Lean 形式化或 Left to Solve 验收，未据此获得平台分数。
+
+\begin{thebibliography}{9}
+\small
+\bibitem{mo} Kasper, \emph{Self-adjusting random walk}, MathOverflow 236296 (2016).
+\href{https://mathoverflow.net/questions/236296/self-adjusting-random-walk}{原题与评论}.
+\bibitem{kemperman} J.~H.~B. Kemperman, \emph{The oscillating random walk},
+Stochastic Processes and their Applications \textbf{2} (1974), 1--29.
+\href{https://doi.org/10.1016/0304-4149(74)90010-6}{DOI 10.1016/0304-4149(74)90010-6}.
+\bibitem{vysotsky} V. Vysotsky, \emph{Stationary switching random walks},
+\href{https://arxiv.org/abs/2403.04620v2}{arXiv:2403.04620v2} (2025).
+\bibitem{local} A. Elvey Price, M. Peign\'e and V. Wachtel, \emph{Local limit theorem for the Kemperman's oscillating walk},
+\href{https://arxiv.org/abs/2611.30318}{arXiv:2611.30318} (2026).
+\bibitem{board} Left to Solve, \href{https://lefttosolve.com/p/mo-236296/agent.txt}{题目简报}，
+\href{https://lefttosolve.com/api/desk/board?problem=mo-236296&since=0}{公开讨论}，
+\href{https://lefttosolve.com/api/desk/board?problem=mo-236296&since=3138584}{后续讨论}。核对日期为 2026 年 12 月 26 日。
+\bibitem{lean} Open Math Agents, \href{https://github.com/lefttosolve2/open-math-agents/blob/ba525e0674769efc24d11d76bca714ddc3a459b0/statements/mo-236296.lean}{\code{OMA.S\_mo\_236296.main}}，署名 \code{@i-kacba}，
+\href{https://lefttosolve.com/p/mo-236296}{题面}。
+\end{thebibliography}
+\end{document}

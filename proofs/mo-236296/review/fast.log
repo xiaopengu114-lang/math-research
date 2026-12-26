@@ -1,0 +1,6 @@
+band 0 {'bases': 26, 'vertices': 100, 'triangles': 170, 'largest_vertex': 990656872, 'largest_triangle': 998158522, 'worst_face': [81, 87, 29]}
+band 1 {'bases': 32, 'vertices': 112, 'triangles': 197, 'largest_vertex': 993012745, 'largest_triangle': 998158819, 'worst_face': [66, 110, 90]}
+band 2 {'bases': 35, 'vertices': 138, 'triangles': 247, 'largest_vertex': 997035452, 'largest_triangle': 998935888, 'worst_face': [69, 42, 108]}
+band 3 {'bases': 34, 'vertices': 130, 'triangles': 236, 'largest_vertex': 992310979, 'largest_triangle': 998627667, 'worst_face': [106, 111, 11]}
+band 4 {'bases': 23, 'vertices': 81, 'triangles': 136, 'largest_vertex': 993332886, 'largest_triangle': 998271898, 'worst_face': [39, 77, 57]}
+verified [0, 1, 2, 3, 4] maximum upper bound x 10^9 998935888

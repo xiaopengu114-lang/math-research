@@ -1,0 +1,5 @@
+# Preserve exact certificate bytes and the checksums across platforms.
+* -text
+**/* -text
+*.pdf binary
+*.npz binary

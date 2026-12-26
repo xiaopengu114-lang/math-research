@@ -1,0 +1,6 @@
+band 0 vertices 100 faces 170 disjoint pairs 14365 leaves 371 depth 11 bound_x_1e9 998146211
+band 1 vertices 112 faces 197 disjoint pairs 19306 leaves 460 depth 15 bound_x_1e9 998144061
+band 2 vertices 138 faces 247 disjoint pairs 30381 leaves 627 depth 25 bound_x_1e9 998921154
+band 3 vertices 130 faces 236 disjoint pairs 27730 leaves 481 depth 13 bound_x_1e9 998613132
+band 4 vertices 81 faces 136 disjoint pairs 9180 leaves 313 depth 13 bound_x_1e9 998257216
+PASS 986 faces 100962 pairs 2252 leaves 25 maximum depth

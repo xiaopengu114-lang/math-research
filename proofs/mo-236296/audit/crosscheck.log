@@ -1,0 +1,11 @@
+Low supports including d as a free column: 20040
+Selected scalar grid comparisons: 14448
+Small Abel objectives checked by direct enumeration: 360
+High band 0 covered and selected residuals reproduced
+High band 1 covered and selected residuals reproduced
+High band 2 covered and selected residuals reproduced
+High band 3 covered and selected residuals reproduced
+High band 4 covered and selected residuals reproduced
+Triangle count: 986 pairwise separation tests: 100962
+Exact residual maxima on selected step nodes: 375 pieces: 121697
+PASS

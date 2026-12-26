@@ -1,0 +1,868 @@
+% English, self-contained LaTeX source. The proof checks are supplied
+% separately in certificate/. No generated figures or bibliography files.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,xcolor,fancyhdr}
+\usepackage{fontspec}
+\definecolor{ink}{HTML}{122F48}
+\definecolor{accent}{HTML}{006957}
+\definecolor{slate}{HTML}{415D70}
+\usepackage[unicode=true,colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={A uniform first absolute moment bound for a switching random walk (computer-assisted proof candidate)},pdfauthor={MO 236296 research note}}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{2pt}
+\linespread{1.035}
+\setlist{leftmargin=1.8em,topsep=3pt,itemsep=3pt,parsep=1pt}
+\renewcommand{\headrulewidth}{0.32pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}A uniform first moment bound for a switching random walk}
+\fancyhead[R]{\small\sffamily\color{slate}MO 236296}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}AI-assisted proof candidate \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-2.6ex plus -.4ex minus -.2ex}{1.45ex plus .2ex}{\sffamily\Large\bfseries\color{ink}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-2.1ex plus -.4ex minus -.2ex}{1.0ex plus .2ex}{\sffamily\large\bfseries\color{accent}}}
+\makeatother
+\theoremstyle{definition}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\code}[1]{{\ttfamily\small #1}}
+\newcommand{\topic}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{ink}#1.}\enspace}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\emergencystretch=2em
+\widowpenalty=8000
+\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\color{accent}MATHOVERFLOW 236296 \qquad PROBABILITY}
+\par\medskip
+\noindent{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}
+A uniform first absolute moment bound\\for a switching random walk\par}
+\smallskip
+\noindent{\sffamily\small\color{slate}Computer-assisted proof candidate \quad / \quad 26 December 2026}
+\par\noindent{\color{accent}\rule{\linewidth}{0.9pt}}
+
+\noindent\textbf{Abstract.}
+We give a computer-assisted proof candidate for a uniform first moment bound. A real random walk uses one fixed increment law on each side of zero. Both means point towards zero with magnitude $\alpha>0$. If each variance is at most $\sigma^2$, the proposed bound on the first absolute moment is $\alpha+0.999\,\sigma^2/\alpha$ at every time from a zero start. This would imply the conjectured bound in MathOverflow question 236296. We allow outward jumps, overshoots and unbounded support. For $\sigma^2/\alpha^2\le3/2$ we use first-passage estimates and the last two transitions. For larger ratios we use a quartic potential and a finite sequence of auxiliary functions with random holding times. We supply the finite certificates and exact arithmetic checks for both arguments.
+
+\medskip
+\noindent\textbf{Status.}
+AI systems assisted the mathematical analysis, programming, checks and writing. The proof has not received human peer review, Lean kernel verification or platform acceptance. No claim of priority is made.
+
+\section{The statement and the two scales}
+Let $Z_0=0$. Given the history through time $n$, add a fresh step of law $\law(A)$ if $Z_n\ge0$ and of law $\law(B)$ if $Z_n<0$. The laws are fixed in time and satisfy
+\[
+ \E A=-\alpha,\quad \E B=\alpha,\quad
+ \Var A,\Var B\le\sigma^2,\qquad \alpha>0,\quad \sigma\ge0.
+\]
+We use independent draws at successive times. Dependence within a fresh pair makes no difference since we use only one marginal.
+\begin{thm}\label{thm}
+Under these assumptions, for every integer $n\ge0$,
+\[
+ \boxed{\displaystyle \E|Z_n|\le
+             \alpha+\frac{999}{1000}\frac{\sigma^2}{\alpha}.}
+\]
+In particular, for $\sigma>0$ the bound $(\alpha^2+\sigma^2)/\alpha$ conjectured in \cite{mo} is strict at every time.
+\end{thm}
+
+The process $Z_n$ corresponds to $X_{n+1}$ of \cite{mo}. Let $\nu_n$ be its law, $a(x,y)=x+y$, and $a_\#$ denote pushforward. Then $\nu_0=\delta_0$ and
+\[
+ \nu_{n+1}=a_\#\big(\nu_n|_{[0,\infty)}\otimes\law(A)\big)
+        +a_\#\big(\nu_n|_{(-\infty,0)}\otimes\law(B)\big).
+\]
+This is the recursion \code{walkLaw} in \cite{lean}. It also holds if each contemporaneous marginal is independent of the current position, even without independence from the entire history. The resulting one-time laws can be realized on a product space with two independent columns of samples, as we do below. For equal variances the theorem implies the mathematical statement \code{OMA.S\_mo\_236296.main} for all of its real Borel probability measures with finite second moment.
+
+\topic{Reduction to equality}
+Suppose the actual variance on side $i$ is $v_i$. At each time use a common independent replacement coin of bias $\delta\in(0,1)$. On a replacement, use on each side an equiprobable two-point law with the original mean and variance $[\sigma^2-(1-\delta)v_i]/\delta$, allowing coincident points. Each mixture has variance $\sigma^2$. The event of no replacements in the first $n$ steps contributes $(1-\delta)^n\E|Z_n|$ to the new first absolute moment. The contribution of its complement is nonnegative. Applying the equal-variance bound and letting $\delta\downarrow0$ for each fixed $n$ gives the result. This coupling also covers atoms at the switching point.
+
+\topic{Notation and proof strategy}
+Henceforth both variances equal $\sigma^2$. Set $s=\sigma^2/\alpha^2$. The second-moment identity of \cite{mo},
+\[
+ \E Z_{n+1}^2-\E Z_n^2=\alpha^2+\sigma^2-2\alpha\E|Z_n|,
+\]
+bounds a time average. To control individual times we work backwards from a fixed endpoint. Write
+\[
+ X_n=Z_n/c,\qquad Y_+=-A/c,\qquad Y_-=B/c,\qquad
+ \epsilon_+=1,\quad\epsilon_-=-1 .
+\]
+For the current side $i=I_n$ the new position is $X_n-\epsilon_iY_i$, where $Y_i$ denotes a fresh sample. Thus $Y_i$ is the displacement in the inward direction and may be negative. Let
+\[
+ p_n^i=\PP(I_n=i),\qquad H_n=\E|X_n|,\qquad b_n=\E X_n .
+\]
+Each finite-time second moment is finite. The difference in occupation probabilities is determined by consecutive signed means, since
+\[
+       (\alpha/c)(2p_n^i-1)=\epsilon_i(b_n-b_{n+1}).
+\]
+The same increment law on a given side governs every time in a backward sum. This lets us add contributions over time before applying a moment bound.
+
+\begin{itemize}
+\item For $0\le s\le3/2$ we take $c=\alpha$ and prove $H_n\le1+0.99s$ in Sections~\ref{sec:low} and~\ref{sec:record}.
+\item For $s\ge3/2$ we take $c=\alpha(1+s)$ and prove $H_n\le0.999$ in Sections~\ref{sec:high}--\ref{sec:verification}. We use $0.999(1+s)\le1+0.999s$.
+\end{itemize}
+We prove both induction statements for either fixed convention at zero, so we can simultaneously reflect the position and exchange the sides. The finite checks are detailed in Sections~\ref{sec:lowcheck} and~\ref{sec:verification}. Reproduction instructions appear in Section~\ref{sec:reproduce}.
+
+\topic{Prior work}
+Kemperman \cite{kemperman} studied the oscillating random walk. Vysotsky \cite{vysotsky} developed an invariant-measure theory for switching walks. Elvey Price, Peign\'e and Wachtel \cite{local} studied local probabilities for lattice walks. Here we seek a uniform transient moment estimate from a prescribed starting point. We use no stationarity or convergence assumption.
+
+The public discussion \cite{board} is an important source of ideas. In particular, \code{mariebks} developed the drawdown estimates, crossing decomposition, summation by parts and final-step chords in notes \#2670217 and \#2795158--\#2795178, and refined the first-passage estimate in \#2795571. The discussion reports the conjectured bound for $\sigma/\alpha\le1/50$ in \#2795178 and an unrestricted variance coefficient $7/4$ in \#2795292 and \#2795295. We give all arguments used here. The first range combines the penultimate input, two signed means and separate bounds for the drawdowns. The second uses a sequence of potentials and common constraints across families of functions. Other approaches on the board include merging running maxima (\code{HoganV}, \#2851283), a test for fixed laws (\code{brownjasonlee}, \#3138584) and lattice results (\code{DoyeonKim3604}, \#3172478--\#3172579).
+
+\section{Drawdowns and two-sided tails for small variance}\label{sec:low}
+Here $c=\alpha$, so $\E Y_i=1$ and $\E Y_i^2=q=1+s$. At $s=0$ the distance alternates between $0$ and $1$. Assume $0<s\le3/2$. Our goal is $H_n\le1+0.99s$ for every $n$. We have $H_0=0$ and $H_1\le\sqrt{1+s}\le1+s/2$. Fix $t\ge1$. We will estimate $H_{t+1}$ using only $H_l\le q$ for $l\le t$.
+
+\subsection{A first-passage estimate for either law}
+Let $Y$ be one of the two inward steps and $S_j$ the sum of $j$ independent copies, with $S_0=0$. Put $a_+=\max(a,0)$ and $a^-=(-a)_+$. Define
+\begin{align*}
+ M_j&=\max_{0\le l\le j} S_l,\qquad D_j=M_j-S_j,\qquad
+ G(v)=\sum_{j\ge0}\E(v-M_j)_+\quad(v\ge0),\\
+ r(k)&=\E D_k-\E D_{k-1},\qquad d=\sum_{k\ge1}r(k).
+\end{align*}
+An unindexed $Y$ paired with an existing variable denotes an independent copy. Since $M_k\overset{\rm law}=(Y+M_{k-1})_+$, subtracting the mean displacement gives
+\[
+ r(k)=\E(Y^- -M_{k-1})_+\ge0,\qquad d=\E G(Y^-).
+\]
+By reversing increments, $D_j$ has the law of $\max_{0\le l\le j}(-S_l)$. In particular its second moment is nondecreasing. With $D_{j+1}=(D_j-Y)_+$ and $J=(Y-D_j)_+$,
+\[
+ \E J=1+r(j+1),\qquad
+ 0\le \E D_{j+1}^2-\E D_j^2=q-2\E D_j-\E J^2.
+\]
+Thus $0\le d\le s/2$ by $\E J^2\ge1$ and $\E D_j\uparrow d$.
+
+\begin{lem}\label{lem:G}
+For $z=q/2-d$ and all $v\ge0$,
+\[
+ G(v)\le g(v,z):=\tfrac12\{(v+z)^2-(z-v)_+^2\}.
+\]
+\end{lem}
+\begin{proof}
+At zero both sides vanish. For $v>0$, let $\zeta=\inf\{j:S_j\ge v\}$ and $T=\zeta\wedge k$. Telescoping first and second moments at the bounded stopping time $T$ gives
+\[
+ (\E T)^2=(\E S_T)^2\le\E S_T^2
+      =\E\sum_{j<T}(2S_j+q)\le(2v+q)\E T.
+\]
+Hence $u=\E\zeta<\infty$. Since $\E\sum_{l=1}^\zeta |Y_l|=u\E|Y|$, summing expectations yields $\E S_\zeta=u$. Telescoping $(v-S_T)^2$ and applying monotone convergence on the left and Fatou's lemma to the terminal square gives
+\begin{equation}\label{eq:stopped}
+ 2\sum_{j\ge0}\E[(v-S_j)\ind_{\{j<\zeta\}}]
+          \le v^2+qu-\E(v-S_\zeta)^2 .
+\end{equation}
+
+Half the left side equals $G(v)+du$. To see this, use $v-S_j=(v-M_j)+D_j$ and $\{j<\zeta\}=\{M_j<v\}$. The drawdown $D_j$ is the maximum of zero and the negatives of suffix sums. Add the candidate suffixes in order of increasing length. Adding the suffix of length $k$ raises this maximum by
+\[
+ L_{j,k}=\left(\min_{1\le l\le k}
+                 -\sum_{r=1}^l Y_{j-k+r}\right)_+ .
+\]
+Indeed one subtracts the current maximum from the new candidate and takes the positive part. This increment depends only on the last $k$ steps. Its mean is $r(k)$ by comparing the maxima for suffix lengths up to $k$ and $k-1$. When $L_{j,k}>0$, every nonempty prefix sum within this suffix is strictly negative. The suffix cannot contain a first passage to $v$. Consequently
+\[
+ \E[L_{j,k}\ind_{\{j<\zeta\}}]=r(k)\PP(\zeta>j-k).
+\]
+Summing the nonnegative terms over $j\ge k\ge1$ yields the claimed identity.
+
+By \eqref{eq:stopped} and Jensen's inequality,
+\[
+ G(v)\le(v+z)u-u^2/2\le(v+z)^2/2.
+\]
+Also $G(v)\le vu$. If $v\le z$ and $u\le2z$, this gives $G(v)\le2zv$. For $v\le z$ and $u\ge2z$, use that the concave quadratic is nonincreasing to the right of $2z$ and takes the value $2zv$ there.
+\end{proof}
+
+\subsection{The excess over distance two}
+Restore the side labels $i\in\{+,-\}$, writing $\bar i$ for the other side. Set
+\begin{align}
+ W_t&=\E(|X_t|-2)_+,\nonumber\\
+ f_i(j)&=\E(Y_i^- -M_j^i)_++\E((Y_i-2)_+-M_j^{\bar i})_+,\nonumber\\
+ a_i&=f_i(0),\qquad F_i=\sum_{j\ge0}f_i(j)
+       =d_i+\E G_{\bar i}((Y_i-2)_+).\label{eq:f}
+\end{align}
+Each $f_i$ is nonnegative and nonincreasing. Lemma~\ref{lem:G} and the second-moment assumption imply $F_i<\infty$. For $y\ge0$ and a centered step $Z=Y_i-1$, put $v=|Z|-1$ and define
+\begin{equation}\label{eq:w}
+ w_0(y,Z)=
+ \begin{cases}
+ (v-(2-y)_+)_+ & Z<-1,\\
+ (v-\min(y,2))_+ & Z>1,\\
+ 0 & |Z|\le1 .
+ \end{cases}
+\end{equation}
+
+\begin{lem}\label{lem:excess}
+Let $y=|X_{t-1}|$ and $i=I_{t-1}$. Then
+\begin{equation}\label{eq:excess}
+ W_t\le\E w_0(y,Y_i-1)
+       +\sum_{i=\pm}\sum_{j=1}^{t-1}p_{t-1-j}^i f_i(j).
+\end{equation}
+\end{lem}
+\begin{proof}
+Along the actual path let $Y_l$ now denote the inward step used at transition $l$. Set $\widehat D_0=0$ and $\widehat D_l=(\widehat D_{l-1}-Y_l)_+$. From $|X_l|=\big||X_{l-1}|-Y_l\big|$ we get $C_l=|X_l|-\widehat D_l\ge0$. Bound the excess pointwise by $\widehat D_t+(C_t-2)_+$.
+
+For $\widehat D_t$ use the same suffix increments as in Lemma~\ref{lem:G}. Whenever the increment of length $j+1$ is positive, all nonempty prefix sums in the suffix are strictly negative. Thus the position stays on its original side and its distance at every such prefix exceeds the starting distance. Conversely, if this condition holds for the presampled independent steps on that side, the walk uses them throughout the suffix. Conditional on the starting side $i$, the expected increment is therefore $r_i(j+1)$.
+
+Call $Y_l>|X_{l-1}|$ a strict crossing. It resets $\widehat D_l$ to zero and gives distance $a=Y_l-|X_{l-1}|$. Between strict crossings $C$ cannot increase and becomes zero on hitting zero. A path with no strict crossing has $C_t=0$. If the last strict crossing occurs at $l=t-j$ and $C_t>0$, there is no subsequent hit of zero, and the walk uses the opposite side throughout the next $j$ steps. The recurrence gives $C_t=a-M_j^{\bar i}$, with the maximum taken over those steps. Replacing $a$ by $Y_l$ and dropping restrictions on the presampled future gives the second term in \eqref{eq:f}. Summing gives a bound with the double sum starting at $j=0$.
+
+We can refine the term at $j=0$ before dropping the path restrictions. When $y\le2$, the exact excess is $w_0(y,Y_i-1)$ and the other terms are nonnegative. When $y>2$, the length-one drawdown increment plus the excess from an immediate crossing is $Y_i^-+(Y_i-y-2)_+\le w_0(y,Y_i-1)$. This proves \eqref{eq:excess}.
+\end{proof}
+
+\subsection{Using two signed means}
+Fix $s\in[A,B]\subset[0,3/2]$ with $B>0$. Here and in Section~\ref{sec:record}, $A,B$ denote interval endpoints. Put
+\[
+ Q=1+B,\qquad K=1+\lceil2Q\rceil,\qquad m=b_{t-1},\qquad
+ d_0=b_{t-2}-m,\qquad m'=m+d_0 .
+\]
+Set $b_l=0$ for $l<0$. The induction hypothesis and unit drift give $|m|,|m'|\le Q$, $|d_0|\le1$. Define
+\begin{align}
+ c_{i1}&=(\epsilon_i d_0)_+,\nonumber\\
+ c_{ij}&=\min(1,(Q-\epsilon_i m'-(j-2))_+)
+           +\ind_{\{j=2\}}\min(0,\epsilon_i d_0),\qquad 2\le j\le K .
+ \label{eq:coeff}
+\end{align}
+These numbers lie in $[0,1]$ since $Q-\epsilon_i m'\ge-\epsilon_i d_0$. Pad the sequence $(2p_{t-1-j}^i-1)_{j\ge1}$ by zeros where the time index is negative. Its first term is $\epsilon_i d_0$. By $2p_l^i-1=\epsilon_i(b_l-b_{l+1})$, each prefix of length $k\ge2$ sums to at most
+\[
+           \epsilon_i d_0+\min(k-1,Q-\epsilon_i m').
+\]
+This is exactly the corresponding partial sum of \eqref{eq:coeff}, continued by zeros after $K$. Its first term dominates the first term of the centered sequence as well. Summation by parts against each nonincreasing $f_i$ gives
+\begin{equation}\label{eq:excess2}
+ W_t\le \E w_0(y,Y_i-1)+\tfrac12\sum_i(F_i-a_i)
+           +\tfrac12\sum_i\sum_{j=1}^{K}c_{ij}f_i(j).
+\end{equation}
+The uncentered half of the sum has been extended to infinity.
+
+For either side, $M_j\ge(S_j)_+$. For $j\ge1$ and $v\ge0$ we use
+\begin{equation}\label{eq:Lj}
+ \E(v-M_j)_+\le L_j(v)=
+ \begin{cases}
+ v B/(j+B)& 2v\le j+B,\\
+ \big(v-j+\sqrt{(v-j)^2+jB}\big)/2& 2v\ge j+B .
+ \end{cases}
+\end{equation}
+The first branch follows from $(v-x_+)_+\le v(1-x/(j+B))^2$ and $\Var S_j\le jB$. The second follows by applying Cauchy--Schwarz to $\E|v-S_j|$ in $\E(v-S_j)_+$. The two branches agree in value and derivative at the junction. Each $L_j$ is convex with $0\le L'_j\le1$ and $L_j(v)\ge v-j$.
+
+\section{The last two steps and the first finite check}\label{sec:record}
+\subsection{A chord estimate retaining the side}
+Put
+\[
+ R=\max_i\E Y_i^-,\qquad T_i=\E(Y_i-2)_+,\qquad
+ T=\max_i T_i,\qquad c_0=T-R.
+\]
+By reflection suppose $R=\E Y_+^-$. Choose $o$ with $T_o=T$ and put $j=\bar o$. By the second moments of $Y_i$ and $Y_i-2$, we have $R,T\le(\sqrt{1+B}-1)/2$. For this section use scale $D=10^7$ and write
+\[
+ \lfloor x\rfloor_D=\lfloor Dx\rfloor/D,\qquad
+ \lceil x\rceil_D=(\lfloor Dx\rfloor+1)/D,\qquad
+ r=(\lceil\sqrt{1+B}\rceil_D-1)/2,\quad a=1-r .
+\]
+Thus $\lceil\cdot\rceil_D$ always rounds strictly upwards.
+
+From distance $x\ge0$ on side $i$ the expected next distance $\E|x-Y_i|$ is convex and $1$-Lipschitz. Its values at $0$ and $2$ are $1+2\E Y_i^-$ and $1+2T_i$. Use the chord on $[0,2]$ and slope one above $2$. With $x_0=\min(|X_t|,2)$ this gives
+\begin{equation}\label{eq:chord}
+ H_{t+1}-1\le W_t+2R+c_0\E x_0-(T-T_j)\E[x_0\ind_{\{I_t=j\}}].
+\end{equation}
+For $i=I_{t-1}$, $y=|X_{t-1}|$ we have
+\begin{equation}\label{eq:L}
+ \E[x_0\ind_{\{I_t=j\}}\mid i,y]\ge L(i,y)=
+ \begin{cases}
+  (\min(2,y)-2+a)_+ & i=j,\\
+  (a-y)_+ & i\ne j.
+ \end{cases}
+\end{equation}
+For the same side use $\min((y-Y_i)_+,2)\ge\min(2,y)-(Y_i)_+$, with $\E(Y_i)_+\le1+r$. For the other side use $\min((Y_i-y)_+,2)\ge Y_i-y-(Y_i-2)_+$. Hits of zero contribute zero.
+
+We majorize the conditional expectation of $w_0(y,Y_i-1)+c_0x_0$ by a piecewise affine function. Its value at a typical node $y$ is $\E w_0(y,Y_i-1)+c_0 e(y)$ with $e$ specified below. The nodes include $a,2-a,2$, so $L(i,y)$ is affine between nodes and constant beyond the last.
+
+\topic{Case $c_0<0$}
+Sort and deduplicate $0,a,1-B/8,1+B/8,2-a,2$. For $u=|y-1|$ set
+\[
+ e(y)=\max\left(0,\frac{u+2-\lceil\sqrt{(u-2)^2+B}\rceil_D}{2}\right).
+\]
+Choose a sign so that $D_0=\pm(y-Y_i)$ has mean $u$. We have $x_0\ge\min(D_0,2)$, and $\E|D_0-2|\le\sqrt{(u-2)^2+B}$, giving this lower bound for $\E[x_0\mid i,y]$. Before rounding, the second argument of the maximum is increasing and concave in $u$ and vanishes at $B/8$. Interpolating the node values gives a lower bound. Indeed the middle interval is constant zero and $u$ is affine on each other interval. A constant extension works beyond the last node. For fixed step, $w_0$ is convex on each interval and constant past $2$, proving the majorization.
+
+\topic{Case $c_0\ge0$}
+Use nodes $0,a,2-a,2,1+\lfloor\sqrt{4-B}\rfloor_D$. At the three interior nodes use $e(y)=\lceil\sqrt{(y-1)^2+B}\rceil_D$, and at the last node use $2$. On $0\le y\le2$ put $x=|y-Y_i|$. By \eqref{eq:w},
+\[
+ w_0(y,Y_i-1)+c_0x_0=c_0x+(1-c_0)(x-2)_+.
+\]
+The right side is convex in $y$ since $0\le c_0\le1$. On $y\ge2$ the term $w_0$ is constant and $\E[x_0\mid i,y]\le\min(2,\sqrt{(y-1)^2+B})$. Up to the last node, convexity of the square-root expression as a function of $y$ gives the chord bound. Beyond it use the constant $2$.
+
+At $y=0$ take $e(0)=1$ and add the extra amount $\omega_i T$ to the node value, where $\omega_o=r/8$ and $\omega_j=r/2$. In fact $\E[x_0\mid i,0]\le1+2R-T_i$. For $i=o$ we have $(T-R)(2R-T)\le T^2/8$. For $i=j$ use $2(T-R)R\le T^2/2$. Now $T\le r$ gives the asserted correction.
+
+\subsection{A finite polytope}
+For each side distribute the mass of each interval to its two endpoints by linear interpolation. Move mass above the last node to that node, recording the excess first moment on each side as $\psi_i$. The resulting masses $P_{iu}$ at nodes $y_u$ and the variables $\psi_i$ are nonnegative, with
+\begin{align}
+ &\sum_{i,u}P_{iu}=1,\qquad
+ \sum_i\Big(\sum_u P_{iu}y_u+\psi_i\Big)\le Q,\qquad
+ m=\sum_i\epsilon_i\Big(\sum_u P_{iu}y_u+\psi_i\Big),\nonumber\\
+ &-1\le d_0\le1,\qquad m'=m+d_0,\qquad |m'|\le Q.\label{eq:poly}
+\end{align}
+Allowing mass at zero on both sides only enlarges the feasible set. Put
+\[
+ E_*=\sum_{i,u}P_{iu}e(y_u),\qquad L_*=\sum_{i,u}P_{iu}L(i,y_u),\qquad
+ B_*=\ind_{\{c_0\ge0\}}\sum_i P_{i0}\omega_i .
+\]
+Here $B_*=0$ for $c_0<0$. After inserting \eqref{eq:excess2} into \eqref{eq:chord}, apply the node bounds to the combined expression $\E[w_0+c_0x_0]$. Together with $2R$ and the side correction from \eqref{eq:L}, this gives the weighted sum of the nodal expectations of $w_0$ with weights $P_{iu}$ plus
+\begin{equation}\label{eq:last}
+ (2-E_*)R+(E_*-L_*+B_*)T_o+L_*T_j .
+\end{equation}
+
+Cut the polytope by $d_0=0$ and $m'=\pm(Q-k)$, $0\le k\le\lfloor2Q\rfloor$ integral. With the laws fixed, \eqref{eq:coeff} and the whole bound are affine on each cell, so we need only the vertices.
+
+For $d_0=-1,0,1$, take the total mass equation and optionally the total first moment equality and a signed mean cut. At a vertex the active equalities restricted to positive coordinates must have full column rank, since otherwise a small two-sided perturbation preserves feasibility. We enumerate equally many columns and independent equations, solve and retain feasible points. The total mass equation can always be included since it is nonzero on the support. If $d_0$ lies strictly inside either half interval, $m'$ must be on a cut, as otherwise $d_0$ can move. Then $(P,\psi)$ must be a vertex of the uncut polytope with just the mass and total first moment constraints. Indeed any short segment through this point could be lifted by adjusting $d_0$ to offset changes in $m$. Thus enumerate the uncut vertices and set $d_0=m'-m$ for each feasible cut.
+
+\subsection{Reduction to two univariate inequalities}
+Fix a vertex. Cover the possible values of $(d_i/s)_{i=\pm}$ by rectangles $\prod_i[l_i,h_i]\subset[0,1/2]^2$. Choose $-1\le\beta_i\le1$ and set
+\[
+ \bar z_i=\tfrac12+(\tfrac12-l_i)B,\qquad
+ \lambda_i=\begin{cases}h_i&\beta_i\ge0,\\ l_i&\beta_i<0.\end{cases}
+\]
+From $F_i/2$ in \eqref{eq:excess2} remove $\beta_i d_i/2\le \beta_i\lambda_i s/2$. Bound the remaining drawdown term $(1-\beta_i)d_i/2$ using $d_i=\E G_i(Y_i^-)$, Lemma~\ref{lem:G} and $z_i\le\bar z_i$. Here $g$ is nondecreasing in its second argument.
+
+For $|Z|>1$ set $v=|Z|-1$. If $Z<0$, use $J=i$ and $\gamma_i=(2-E_*)\ind_{\{i=+\}}$. If $Z>0$, use $J=\bar i$ and let $\gamma_i$ be the coefficient of $T_i$ in \eqref{eq:last}. Define
+\begin{align}
+ h_i^*(Z)={}&\tfrac12(1-\beta_i\ind_{\{Z<0\}})g(v,\bar z_J)
+      +(\gamma_i-\tfrac12)v\nonumber\\
+ &+\tfrac12\sum_{k=1}^K c_{ik}L_k(v)+\sum_u P_{iu}w_0(y_u,Z).
+ \label{eq:scalar}
+\end{align}
+Set $h_i^*(Z)=0$ when $|Z|\le1$. The term $-v/2$ is from $-a_i/2$. As in \eqref{eq:f}, an outward jump uses the same-side maximum and an inward jump exceeding $2$ uses the opposite-side maximum. Applying \eqref{eq:Lj} to the finite sum gives the bound at this vertex as at most
+\[
+                   \sum_i\big(\beta_i\lambda_i s/2+\E h_i^*(Y_i-1)\big).
+\]
+It suffices to find $C_i\ge0$ and $|\theta_i|\le1/2$ such that
+\begin{equation}\label{eq:low-budget}
+ h_i^*(Z)\le C_i(Z-\theta_i)^2,\qquad
+ \sum_i\left[C_i(1+\theta_i^2/A)+\tfrac12\beta_i\lambda_i\right]\le0.99 .
+\end{equation}
+For $A=0$ require $\theta_i=0$ and interpret $1+\theta_i^2/A$ as $1$. Indeed $Y_i-1$ has mean zero and variance $s\ge A$. This proves $H_{t+1}-1\le0.99s$ once all vertices pass. The parameters may depend on the vertex because we first fix the laws and maximize a piecewise affine bound.
+
+\subsection{Interpolation and the arithmetic check}\label{sec:lowcheck}
+Let $u=1/|Z|$. Multiply \eqref{eq:scalar} by $u^2$ and extend to $[0,1]$ for each sign. At $u=1$ the extension equals zero. Subtract $C_i(1\pm\theta_i u)^2$, with $+$ for $Z<0$. Adding $24u^2$ to the difference produces a convex function whenever the budget in \eqref{eq:low-budget} passes. To prove this we bound second derivatives on the smooth pieces and check the jumps of the first derivative.
+\begin{enumerate}
+\item The first term becomes
+\[
+ \frac{1-\beta_i\ind_{\{Z<0\}}}{4}
+ \left[(1+(\bar z_J-1)u)^2-((1+\bar z_J)u-1)_+^2\right].
+\]
+Its derivative is continuous and its second derivative is at least $-5$ since $\bar z_J\le5/4$. The term $(\gamma_i-1/2)u(1-u)$ contributes at least $-5$, as $\gamma_i\le3$. The latter follows from the node bounds and is also checked at each vertex.
+\item Put $r_k(u)=uL_k(1/u-1)$. This is a convex perspective and $r_k'=L_k(v)-(v+1)L'_k(v)\ge-(k+1)$. Hence the second derivative of the history term $\frac12\sum_k c_{ik}u r_k(u)$ is at least $-\sum_{k=1}^6(k+1)=-27$, using $K\le6$.
+\item The recent term is a weighted sum of $u(1-(1+h)u)_+$ for $0\le h\le2$, with total weight at most one. Its second derivative is at least $-6$ and the slope jumps upwards at each corner. A passing budget forces $C_i\le1.5$ because the two signed budget terms sum to at least $-1/2$. The comparison quadratic contributes at least $-3/4$ after subtraction.
+\end{enumerate}
+These lower bounds sum to more than $-48$. The maximum gap between $24u^2$ and its chord on a mesh interval of length $1/N$ is $6/N^2$. Thus it suffices to raise the left side of the transformed comparison by $6/N^2$ at all $k/N$, $0\le k\le N$, with $N=128$.
+
+Use the outward rounding of square roots specified above. For the second branch of $L_k$ compute
+\[
+ u^2L_k(v)=\tfrac12u\left[1-(k+1)u+\sqrt{(1-(k+1)u)^2+kBu^2}\right],
+\]
+which also works at zero. Round each nonnegative history and recent term up before applying its exact nonnegative weight. Add the signed endpoint term exactly and round the sum up. Round the first-passage term and the interpolation allowance up as well. Ordinary upward rounding is $\lceil Dx\rceil/D$. The extra unit at equality is specific to square roots.
+
+For each trial $\theta_i$, take as $C_i$ the maximum of zero and all the resulting upper values divided by $(1\pm\theta_i u)^2$. The verifier checks the budget in rational arithmetic. It tries $\theta_i$ in multiples of $1/1024$ of magnitude at most $511/1024$, and $\beta_i$ in $\{0,\pm1/2,\pm1,\pm1/4,3/4\}$. A failed search triggers rectangle bisection, to a maximum depth of 14. The check aborts on an unverified leaf. Only the successful bounds matter, so the order of trials is immaterial.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Interval for $s$ & Vertex profiles & Verified leaves & Upper bound $\times10^7$\\
+\midrule
+$[0,1/2]$       & 1528 & 3056  & 9786542\\
+$[1/2,1]$       & 1642 & 3885  & 9899699\\
+$[1,6/5]$       & 3876 & 9080  & 9899890\\
+$[6/5,27/20]$   & 3700 & 9631  & 9899909\\
+$[27/20,57/40]$ & 3682 & 11047 & 9899864\\
+$[57/40,59/40]$ & 3648 & 13779 & 9899959\\
+$[59/40,3/2]$   & 1964 & 8781  & 9899925\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are the results of \code{verify\_low\_exact.py}. Vertex counts include both signs of the chord correction. Leaf counts also include both choices of $o$. Every upper bound is below $0.99$, completing the induction for this range.
+
+\section{A bound for the remote past at larger variance}\label{sec:high}
+From here on we take $c=\alpha(1+s)$ and use new notation
+\[
+ m=\frac{1}{1+s}\in(0,2/5],\qquad
+ \E Y_i=\E Y_i^2=m,\qquad
+ \mu_i(\dd y)=\frac{y^2}{m}\law(Y_i)(\dd y).
+\]
+The measures $\mu_i$ are probabilities with no mass at zero. Our goal is $H_n\le0.999$. This choice of scale allows the addition of any multiple of $Y_i-Y_i^2$ inside a one-step expectation without changing it. For $\omega=1/y$,
+\begin{equation}\label{eq:omega}
+ \int\omega\dd\mu_i=1,\qquad
+ \int\omega^2\dd\mu_i=\PP(Y_i\ne0)/m\le1/m.
+\end{equation}
+The original laws may have atoms at zero.
+
+\subsection{Potentials with linear growth}
+For $B\ge16$ let $F_B(x)=B f(x/B)$, where
+\[
+ f(x)=\begin{cases}x^4/4& |x|\le1,\\ |x|-3/4& |x|>1.\end{cases}
+ \qquad L(v)=\tfrac49\big((1+v)^{3/2}+1+\tfrac32v\big),\quad L_0=8/9.
+\]
+For $D\ge B,\ v\ge0$ define
+\[
+ T(D,v)=
+ \begin{cases}
+ (v^2/4+L(v))/D^3, & D\ge v,\\
+ 1/v-3D/(4v^2)+L_0/D^3+(L(v)-L_0)/v^3,& D<v .
+ \end{cases}
+\]
+For any $\bar m\ge m$ set
+\begin{equation}\label{eq:Theta}
+ \Theta_B(v)=(1+\bar m/2)T(B,v)
+    +\frac38\int_B^\infty\left(1+\frac7{4D}\right)T(D,v)\dd D .
+\end{equation}
+
+\begin{lem}\label{lem:tail}
+If $|b_l|\le1$ for $0\le l\le n$, then
+\[
+ \E F_B(X_n)\le\sum_{i=\pm}\int\Theta_B(|y|)\,\mu_i(\dd y).
+\]
+\end{lem}
+
+\begin{proof}
+We first establish a one-step bound. For $z\ge0$ put $u=\min(z,1)$ and $D'=D+\frac43m(1-\frac3{2D})$. For $r>0$ let
+\[
+ A(z,r)=\max_{\pm}\frac{f(z\pm r)-f(z)\mp r f'(z)}{r^2}.
+\]
+Since $f'$ is $3$-Lipschitz, $A\le3/2$. For $z\le1$ we also have
+\begin{equation}\label{eq:rem}
+ A(z,r)\le f(r)/r^2+\tfrac32z^2+z\min(r,r^{-2}).
+\end{equation}
+For $r\le1$, bound $f(x)$ by the quartic $x^4/4$ on the entire line and expand. For $r>1$ use $f(z+r)=f(r)+z$ for the plus sign. For the minus sign use $f(z-r)\le f(r)$ and $z^3/r\le z^2$.
+
+We claim
+\begin{equation}\label{eq:tail-target}
+ A(z,r)-D u^3(1-u)-\tfrac32u^4\le D T(D,Dr).
+\end{equation}
+For $u\ge3/5$ the left side is nonpositive because $D\ge\frac32(1+u+u^2+u^3)/u^3$. For $u\le3/5$, subtracting $f(r)/r^2$ from the left side of \eqref{eq:tail-target} and using \eqref{eq:rem} leaves at most
+\[
+ p(u)=wu+\tfrac32u^2-Du^3(1-u)-\tfrac32u^4,\qquad w=\min(r,r^{-2}) .
+\]
+On $[1/4,3/5]$ we have $p'(u)\le1+3u-48u^2+58u^3<0$. The derivative of the cubic is an upward-opening quadratic negative at $1/4$, so the cubic is bounded by the larger endpoint value, and both are negative. For $0\le u\le1/4$, put $x=Du$. Then
+\[
+ D^2p(u)\le Dwx+\tfrac32x^2-\tfrac34x^3\le L(Dw),
+\]
+where the last maximum occurs at $x=\frac23(1+\sqrt{1+Dw})$. Write $v=Dr$. For $D\ge v$ we have $Dw=v$. For $D<v$ we have $Dw=D^3/v^2$, and convexity gives $L(Dw)\le L_0+(D/v)^3(L(v)-L_0)$. Substitution proves \eqref{eq:tail-target}.
+
+For fixed $x=Dz$, the function $D\mapsto F_D(x)$ is convex with derivative $-3u^4/4$. Thus
+\[
+ F_{D'}(Dz)\ge F_D(Dz)-m(1-3/(2D))u^4.
+\]
+In the first-order expansion of $F_D(Dz-Y_i)$, the linear term has expectation $-mu^3$ and the remainder has expectation at most $m\int A(z,|y|/D)\,\mu_i(\dd y)/D$. The remainder vanishes for $Y_i=0$. By \eqref{eq:tail-target},
+\begin{equation}\label{eq:tail-step}
+ \E F_D(Dz-Y_i)\le F_{D'}(Dz)+m\int T(D,|y|)\,\mu_i(\dd y).
+\end{equation}
+
+Starting with $D_0=B$, let $D_{j+1}=D_j+\frac43m(1-\frac3{2D_j})$. Apply \eqref{eq:tail-step} backwards from the endpoint, using evenness and $F_{D_n}(0)=0$. This gives
+\[
+ \E F_B(X_n)\le
+ \sum_i\int m\sum_{j=0}^{n-1}p_{n-1-j}^i T(D_j,|y|)\,\mu_i(\dd y).
+\]
+For fixed $v$, $T(D,v)$ is continuous, nonnegative and nonincreasing in $D$. By
+\begin{equation}\label{eq:balance}
+                  m(2p_l^i-1)=\epsilon_i(b_l-b_{l+1})
+\end{equation}
+and the bound on signed means, every prefix sum of the reversed centered coefficients $m(2p_l^i-1)$ is at most $2$. Summation by parts yields
+\[
+ m\sum_{j=0}^{n-1}p_{n-1-j}^i T(D_j,v)
+       \le T(B,v)+\frac m2\sum_{j\ge0} T(D_j,v).
+\]
+For $D_j\le D\le D_{j+1}$, we have $D_j\ge16$ and $D-D_j\le8/15$, so
+\[
+ \frac m{D_{j+1}-D_j}=\frac34\left(1+\frac{3/2}{D_j-3/2}\right)
+                 \le\frac34\left(1+\frac7{4D}\right).
+\]
+Since $D_j\to\infty$, integrate on successive intervals and use $T(D_{j+1},v)\le T(D,v)$ to bound the sum from $j=1$ onwards. Replacing $m/2$ by $\bar m/2$ in the first term gives \eqref{eq:Theta}.
+\end{proof}
+
+\subsection{Explicit tail integrals}
+Let $A_l=\int_B^\infty D^{-l}T(D,v)\dd D$ for $l=0,1$. For $v\le B$ we have
+\[
+ A_l=(v^2/4+L(v))\,\big/\,((2+l)B^{2+l}).
+\]
+For $v>B$ set $c_v=(L(v)-L_0)/v^3$. Splitting at $v$ gives
+\begin{align}
+ A_0&=\tfrac34-B/v+3B^2/(8v^2)+L_0/(2B^2)+c_v(3v/2-B),\nonumber\\
+ A_1&=(1/v+c_v)\log(v/B)-3(v-B)/(4v^2)+L_0/(3B^3)
+                      +(v^2/4+L(v)-L_0)/(3v^3).\label{eq:A01}
+\end{align}
+In particular $\Theta_B$ is bounded and its limit at infinity is
+\begin{equation}\label{eq:theta-infty}
+ \Theta_\infty=\frac9{32}+L_0\left(
+      \frac{1+\bar m/2}{B^3}+\frac3{16 B^2}+\frac7{32 B^3}\right).
+\end{equation}
+From now on take $B=16$ and write $\Theta=\Theta_{16}$.
+
+\section{A finite sequence of functions for each pair of laws}\label{sec:mix}
+\subsection{A one-step inequality}
+Fix a band with $0\le m_0\le m\le m_1\le2/5$ and $m>0$. Here $m_1$ denotes its exact upper endpoint. The lower bound $m_0$ may be rounded down. For a common measurable function $w$ with values in $[0,1]$, put
+\[
+                       \lambda_i=\int w(y)\,\mu_i(\dd y).
+\]
+Choose an integer $K\ge1$ and numbers $\tau_j\ge m_1$ for $0\le j<K$, common to all families in the band. In \eqref{eq:Theta} we use $\bar m=\min_j\tau_j$, which may be slightly larger than $2/5$ owing to rounding.
+
+First describe one family, with reference point $\ell=(\ell_+,\ell_-)\in[0,1]^2$. Use measurable functions $u_0,\ldots,u_K$ of at most linear growth, with $u_j\in C^1(\R)$ for $j<K$. Impose
+\begin{equation}\label{eq:ends}
+ u_j(0)=0,\qquad |x|\le a_*+u_0(x),\qquad
+ u_K(x)\le F_{16}(x)+e_*|x|,\qquad a_*,e_*\ge0 .
+\end{equation}
+Let $x\ge0$ be the input distance. At side $i$ and stage $j<K$, write $u(t)=u_j(\epsilon_i t)$ and $v(t)=u_{j+1}(\epsilon_i t)$. Thus $u(x-y)$ uses the opposite side if $x-y<0$. At zero we test both sides.
+
+Choose $h_j\ge0$ and bounded measurable functions of position $b=b_{ij}(x)$, $d=d_{ij}(x)$ and $c=c_{ij}(x)$, with $c\ge0$ and either sign permitted for $b,d$. Put $p=u'(x)+d$. When $m_0=0$, impose $c=d=0$ and omit every $c/m_0$ term. For $y\ne0$ define
+\begin{equation}\label{eq:residual}
+ D_j^i(x,y)=
+ \frac{u(x-y)-u(x)+py-c}{y^2}
+ +\frac{u(x)-v(x)}{\tau_j}-p+\frac c{m_0}-h_j-b(w(y)-\ell_i).
+\end{equation}
+Suppose bounded nonnegative measurable functions $R_j^i$ and constants $s_j\ge0$ satisfy
+\begin{equation}\label{eq:residual-bound}
+ \E\left[Y_i^2\big(D_j^i(x,Y_i)-R_j^i(Y_i)\big)\right]\le m s_j
+                    \qquad(x\ge0).
+\end{equation}
+At $Y_i=0$ we define only the product inside the expectation, by its expanded value $-c$. The quotient itself is used only for $y\ne0$. Expand \eqref{eq:residual-bound}, use $\E(Y_i-Y_i^2)=0$ and, when $m_0>0$, drop the nonnegative $c(m/m_0-1)$ from the left. This gives
+\begin{align}
+ \E u(x-Y_i)\le{}&(1-m/\tau_j)u(x)+(m/\tau_j)v(x)\nonumber\\
+ &+m\left[h_j+s_j+b_{ij}(x)(\lambda_i-\ell_i)
+                        +\int R_j^i\dd\mu_i\right].\label{eq:step}
+\end{align}
+The centering in $\lambda_i-\ell_i$ is useful because each side has a single value of $\lambda_i$ for the entire walk.
+
+\subsection{Occupations and holding times}
+For a vector $r=(r_0,\ldots,r_{K-1})$ define
+\begin{equation}\label{eq:abel}
+ \CC(r)=\min_{v_j\ge0}\left\{\sum_j\tau_j[(r_j-v_j)_++v_j/2]
+    +\tfrac12\left(v_0+\sum_{j=1}^{K-1}|v_j-v_{j-1}|+v_{K-1}\right)\right\}.
+\end{equation}
+Clipping every $v_j$ to $\max_j(r_j)_+$ cannot increase this cost, so the minimum exists. The objective is jointly convex and positively homogeneous, and nondecreasing in each $r_j$. These properties pass to $\CC$, which is nonnegative and has coordinate Lipschitz constants at most $\tau_j$.
+
+Index the finitely many families by a superscript $r$. For weights $z_r\ge0$, $\sum_r z_r=1$ define
+\begin{align*}
+ g_j^i(x;\lambda,z)&=\sum_r z_r\{h_j^r+b_{ij}^r(x)(\lambda_i-\ell_i^r)\},\\
+ J(g)&=\inf\{A+L:\ A,L\ge0,\quad
+         g^i(x)\le A+Lx\text{ for both sides and all }x\ge0\},\\
+ A^r&=a_*^r+e_*^r+\sum_j\tau_j s_j^r,\qquad
+ T_i^r(y)=\Theta(|y|)+\CC((R_j^{ri}(y))_{j<K}).
+\end{align*}
+Here $R_j^{ri}$ is the function for family $r$ on side $i$. The functional $J$ is monotone, subadditive and positively homogeneous.
+
+\begin{lem}\label{lem:mix}
+Assume $n\ge1$ and $H_l\le1$ for $0\le l<n$. With $M=\max(1,H_n)$,
+\begin{equation}\label{eq:sum}
+ H_n\le M\left\{\sum_r z_r A^r+\sum_j\tau_j J(g_j)
+            +\sum_i\int\sum_r z_r T_i^r(y)\,\mu_i(\dd y)\right\}.
+\end{equation}
+\end{lem}
+\begin{proof}
+Start at $u_0^r(X_n)$. Use an auxiliary chain $J_0=0$, independent of the walk and shared by all families. From stage $j<K$ it moves to $j+1$ with probability $m/\tau_j$ and stays with the remaining probability. Let $\eta$ be its first hitting time of $K$ and set $S=\min(n,\eta)$. At $a<S$, condition on the auxiliary history through $J_a$ and apply \eqref{eq:step} to the real transition from $X_{n-a-1}$ to $X_{n-a}$. The first two terms on the right average over the next auxiliary coin. Thus in expectation
+\[
+ \ind_{\{a<S\}}\big[u_{J_a}^r(X_{n-a})-
+                        u_{J_{a+1}}^r(X_{n-a-1})\big]
+\]
+is bounded by the corresponding expected costs. The event $a<S$ is known before this coin is used. Summing telescopes the displayed differences.
+
+Every charged input occurs at time $l=n-a-1<n$. After mixing the families, the state term has expected value bounded by $A+LH_l\le A+L$ for any admissible affine majorant in $J$. Each stage is used at most its untruncated geometric holding time of mean $\tau_j/m$. Therefore the state terms cost at most $\sum_j\tau_j J(g_j)$. Individual centered corrections may be signed because we first combine them and then use nonnegative upper bounds. The constants $s_j^r$ enter $A^r$ directly.
+
+If the expansion reaches real time zero first, the remaining value is $u_{J_S}^r(0)=0$. If it reaches $K$ first, the remaining real time $n-\eta$ is strictly less than $n$ because $\eta\ge1$. Conditional on the independent auxiliary chain, \eqref{eq:ends} and Lemma~\ref{lem:tail} bound this term by $e_*^r+\sum_i\int\Theta(|y|)\,\mu_i(\dd y)$. The starting term $a_*^r$ is included in $A^r$ as well.
+
+For the remaining terms fix a family, a side $i$ and a step value $y$. Abbreviate $r_j=R_j^{ri}(y)$. Given the auxiliary path, the quantity to control is
+\[
+                     \sum_{a<S} m p_{n-a-1}^i\,r_{J_a}.
+\]
+Use $r_j\le(r_j-v_j)_++v_j$. For the first term bound the probability by one. For the second write $p_l^i$ as $1/2$ plus its centered part. By \eqref{eq:balance} and $|b_l|\le M$, summation by parts bounds the centered contribution by $M/2$ times the total variation of the sequence $(v_{J_a})_{a<S}$ padded by zeros at both ends. Repetitions and truncation cannot raise this variation above the one in \eqref{eq:abel}. Average the other terms over the auxiliary chain and use the holding-time bound. Since $M\ge1$, minimization yields $M\CC(r)$. This numerical bound holds for each $y$ and can be integrated directly without a measurable choice of minimizer. Multiplying the previously combined nonnegative bounds by $M$ proves \eqref{eq:sum}.
+\end{proof}
+
+\subsection{Evaluating the occupation cost}
+For $r_j\ge0$ and height $u>0$ put $a_j=\ind_{\{r_j\ge u\}}$. At each height solve
+\begin{equation}\label{eq:binary}
+ \min_{b_j\in\{0,1\}}\left\{\sum_j\tau_j
+     [a_j(1-b_j)+b_j/2]+\tfrac12\sum_{j=0}^{K}|b_j-b_{j-1}|\right\},
+ \qquad b_{-1}=b_K=0 .
+\end{equation}
+The integral of the minima over $u$ equals $\CC(r)$. Indeed taking $b_j=\ind_{\{v_j\ge u\}}$ for any admissible $v$ and integrating gives its cost in \eqref{eq:abel}, so the integral of the minima is at most $\CC(r)$. Conversely, choose one optimizer on each interval between distinct heights, taking zero above the largest height. Set $v_j=\int_0^\infty b_j\dd u$. Since taking a positive part or absolute value of an integral gives at most the integral of that operation, the cost of $v$ is bounded by the integral of the minima. This proves equality. Keeping two partial minima, one for each last bit, evaluates \eqref{eq:binary} exactly.
+
+\subsection{Interpolation over triangles}
+At each vertex $p$ of a parameter mesh choose weights $z^p$. For each side choose $k_i^p,t_i^p$ so that for every admissible law
+\begin{equation}\label{eq:integral}
+ \int\sum_r z_r^p T_i^r(y)\,\mu_i(\dd y)
+     \le k_i^p+t_i^p(\lambda_i-p_i).
+\end{equation}
+The vertex $p$ need coincide neither with the true $\lambda$ nor with any reference $\ell^r$. Write $\beta^p=(t_+^p,t_-^p)$ and $b_{ij}^p=\sum_r z_r^p b_{ij}^r$. Choose vertex bounds and edge corrections
+\begin{align}
+ B_p&\ge\sum_r z_r^p A^r+\sum_i k_i^p+\sum_j\tau_j J(g_j(p,z^p)),
+       \label{eq:vertex}\\
+ E_{pq}&\ge(\beta^p-\beta^q)\cdot(q-p)
+       +\sum_j\tau_j J\left(\big((b_{ij}^p-b_{ij}^q)(q_i-p_i)\big)_{i=\pm}\right).
+       \label{eq:edge}
+\end{align}
+
+If $\lambda=\sum_p\theta_p p$ is a point of a triangle with barycentric weights $\theta_p$, take $z=\sum_p\theta_p z^p$. By \eqref{eq:integral} and subadditivity of $J$ the expression in braces in \eqref{eq:sum} is at most
+\begin{equation}\label{eq:triangle}
+              \sum_p\theta_p B_p+\sum_{p<q}\theta_p\theta_q E_{pq}.
+\end{equation}
+Indeed the difference between $g_j^i(x;\lambda,z)$ and its vertex interpolation is
+\[
+ \sum_{p<q}\theta_p\theta_q(b_{ij}^p(x)-b_{ij}^q(x))(q_i-p_i).
+\]
+Expand the terms in the affine integral bounds in the same way to obtain \eqref{eq:triangle}. The second-order correction matters even though each vertex estimate uses affine bounds.
+
+If \eqref{eq:triangle} is at most $\rho=999/1000$, Lemma~\ref{lem:mix} gives $H_n\le\rho\max(1,H_n)$, implying $H_n\le\rho$. The induction starts at $H_0=0$. It remains to verify the bound over the full range of $\lambda$. Since zero is tested on both sides, reflection of the certificates covers the exchanged order. It suffices to handle $\lambda_+\le\lambda_-$.
+
+\section{From finite data to continuous inequalities}\label{sec:continuum}
+We give sufficient conditions for \eqref{eq:ends}, \eqref{eq:residual-bound} and \eqref{eq:integral}. Within each band all families share their position and step grids and the same $w$.
+
+\subsection{Maximizing over the position}
+For each stage $j$, place $J+1$ equally spaced main knots on each side, from zero out to radius $r_j$. Here the integer $J$ counts intervals and is separate from the functional $J(g)$. Linearly interpolate the outward derivative through the specified nodal values, then integrate from zero. This produces a piecewise quadratic function. The derivative values lie in $[-1,1]$ with final value one. Extend each side at outward slope one. The radii are nondecreasing and at most $32$, with main spacings at least $2^{-7}$. For $j<K$ we verify that the outward derivatives at zero sum to zero, so $u_j'$ is continuous on the full line. On all open pieces take
+\[
+ -L_j^-\le u_j''\le L_j^+,\qquad L_j^\pm\ge0,\qquad
+ A_j=\max_i\{r_j-u_j(\epsilon_i r_j)\}.
+\]
+Since $x-u_j(\epsilon_i x)$ is nondecreasing for $x\ge0$ and eventually constant, $a_*=A_0$ works. We obtain $e_*$ from a polynomial positivity check in Section~\ref{sec:verification}.
+
+On each side the functions $b,d,c$ are affine between refined position knots containing all the main knots of this and the next stage. They are constant beyond $r_{j+1}$. For $x\ge r_{j+1}$, both $u(x)$ and $v(x)$ have slope one, and $u(x-y)-u(x)$ is nonincreasing. Thus for fixed $y\ne0$ it suffices to check $0\le x\le r_{j+1}$.
+
+Add all positions where $x-y$ meets zero or a main knot on either side. On each resulting interval the residual \eqref{eq:residual} is quadratic. For width $h$, endpoint values $a,b_0$ and rescaled coordinate $t\in[0,1]$ it has the form
+\[
+ (1-t)a+tb_0+C t(1-t),\qquad
+ C=\frac{h^2}{2}\left(\frac{u''(x)-u''(x-y)}{y^2}
+                     +\frac{v''(x)-u''(x)}{\tau_j}\right).
+\]
+
+The maximum is
+\begin{equation}\label{eq:peak}
+ \max(a,b_0)+
+ \begin{cases}
+ (C-|a-b_0|)^2/(4C)& C>|a-b_0|,\\
+ 0& C\le|a-b_0|.
+ \end{cases}
+\end{equation}
+At each step node we round the maximum over zero and all position pieces upwards to obtain a node value for $R_j^i$. At the infinite endpoint use zero as the limit of the fraction in \eqref{eq:residual} and omit the first term inside the parentheses in $C$.
+
+\subsection{Interpolation in the step}
+Set $y_*=2^{-10}$, $Y_*=2^{13}$, $N=32$. For every $z=2^k$ with $-10\le k<13$ use the nodes $z(1+j/N)$, $0\le j\le N$, on $[z,2z]$. Include their negatives and a common point at infinity $\omega=0$. The common $w$ takes the prescribed values in $[0,1]$ from Section~\ref{sec:data} and vanishes at infinity. Interpolate $w$ and $R_j^i$ linearly in the reciprocal coordinate $\omega=1/y$. For $0<|y|\le y_*$ use the first node on the corresponding ray, with the adjustment to $R_j^i$ described below.
+
+\topic{Ordinary finite intervals}
+Fix $x$. Regard \eqref{eq:residual} as a function $D$ of $\omega$. On each smooth piece we have
+\begin{align*}
+ D''(\omega)&=2[u(x-y)-u(x)+yu'(x-y)]+y^2u''(x-y)-2c\\
+ &\ge -(L_j^++L_j^-)y^2-2c .
+\end{align*}
+The bound follows by expanding $u$ from $x-y$ towards $x$. The first derivative remains continuous as $x-y$ passes a position knot. For a lower bound $-M$ on the second derivative over an interval of length $\Delta$, the function exceeds its chord by at most $M\Delta^2/8$. Consecutive ordinary nodes satisfy $\Delta\max|y|\le1/N$, so $\Delta\le|\omega|/N$ throughout that interval. With $C_j=\max_{i,x}c_{ij}(x)$ this yields
+\begin{equation}\label{eq:inter}
+ y^2(D-R_j^i(y))\le\frac{L_j^++L_j^-}{8N^2}y^2+\frac{C_j}{4N^2}.
+\end{equation}
+
+\topic{The infinite endpoint}
+For $|y|\ge Y_*$ and $x\le r_{j+1}$ we have $u(x-y)=|y|-\sgn(y)x-\gamma$ with $0\le\gamma\le2r_j$. On either last interval in $\omega$ the residual is a quadratic with leading coefficient $-\sgn(y)x-\gamma-u(x)-c\ge-144$ since $x\le32$, $u(x)\le x$ and $c\le4$. Consequently
+\begin{equation}\label{eq:far}
+                 y^2(D-R_j^i(y))\le \frac{144}{4Y_*^2}y^2 .
+\end{equation}
+
+\topic{Small steps for $m_0=0$}
+Here $c=d=0$, and the fraction in \eqref{eq:residual} equals $\int_0^1(1-t)u''(x-ty)\dd t$. For $0<|y|\le y_*$, fixed $x$ and fixed sign, there is at most one main knot along the segment. The integral varies monotonically with $|y|$ because the weight assigned to the second piece increases. The remaining terms stay constant. For each stage and side raise the first node bounds, when necessary, to include the respective one-sided limits. At an interior position the limit of the fraction is $u''(x)/2$. Check both closed endpoints of each piece using that piece's curvature. For $x=0,y>0$ also use the first curvature on the opposite side. Use \eqref{eq:peak} for these limit checks, retaining only the second term in the parentheses in $C$. If the last position is also the start of a linear ray, the outward limit there equals the corresponding first-node fraction.
+
+\topic{Small steps for $m_0>0$}
+Set $B_j=\max_{i,x}|b_{ij}(x)|$, $D_j^*=\max_{i,x}|d_{ij}(x)|$ and $Z_j=\max_{i,\pm}R_j^i(\pm y_*)$. On each signed small-step interval the expression $y^2(D-R_j^i(y))$ is nonpositive at both endpoints, using $-c$ at zero. Its second derivative in $y$ is bounded below by $-2M_j$ because $v(x)-u(x)\le A_j$, $|w-\ell_i|\le1$ and $|u'|\le1$, where
+\[
+ M_j=L_j^-/2+1+D_j^*+B_j+A_j/\tau_j+h_j+Z_j .
+\]
+The derivative is continuous at the intervening position knots. Hence $y^2(D-R_j^i(y))\le M_j y_*^2/4$.
+
+Combine the bounds for small steps with \eqref{eq:inter} and \eqref{eq:far} by taking separate maxima for the coefficient of $y^2$ and the constant term. Using $\E Y_i^2=m\ge m_0$ gives \eqref{eq:residual-bound} with
+\begin{equation}\label{eq:error}
+ s_j=\max\left(\frac{L_j^++L_j^-}{8N^2},\frac{144}{4Y_*^2}\right)
+   +\frac1{m_0}\max\left(\frac{C_j}{4N^2},\frac{M_j y_*^2}{4}\right).
+\end{equation}
+For $m_0=0$ omit the entire second term.
+
+\subsection{Interpolation of the tail bound}\label{sec:theta}
+Write $z=1/|y|$ and $A=1+\bar m/2$. In our data $\bar m\le0.401$. For $|y|\le16$ the function $\Theta$ is increasing and convex in $|y|$ and hence convex in the reciprocal coordinate on each ray. Chords give upper bounds, with the first-node value used for small steps.
+
+For $0<z\le1/16$ set $C(z)=\tfrac49[z^{3/2}(1+z)^{3/2}-z^3+\tfrac32z^2]$. Expanding \eqref{eq:Theta} and \eqref{eq:A01} yields
+\begin{align}
+ \Theta(1/z)={}&\Theta_\infty+(A-6-7/16)z+(36-12A+63/8)z^2\nonumber\\
+ &+(A-6+7/32)C(z)+\tfrac9{16}C(z)/z
+                -\tfrac{21}{32}(z+C(z))\log(16z).\label{eq:theta-z}
+\end{align}
+
+We use $0\le C'\le1/2$, $0\le C''\le z^{-1/2}$ and $(C/z)''\ge-z^{-3/2}/4$. For the first two bounds, let $r=z(1+z)$. Direct differentiation gives
+\[
+ C'=\tfrac23\sqrt r(1+2z)+\tfrac43(z-z^2),\qquad
+ C''=\frac{(1+2z)^2}{3\sqrt r}+\tfrac43\sqrt r+\tfrac43(1-2z).
+\]
+Use $z\le1/16$. For the third bound the only negative terms are $-(1+z)^{3/2}/(9z^{3/2})-8/9$. The second derivative of the logarithmic term in \eqref{eq:theta-z} is at least $-63/(32z)$ since $C''\log(16z)\le0$ and $2(1+C')\le3$. Together these give
+\[
+             \frac{\mathrm d^2}{\mathrm dz^2}\Theta(1/z)\ge-2z^{-3/2}.
+\]
+With $\Delta\le z_{\min}/N$ the interpolation error on each ordinary interval here is at most $\sqrt{z_{\min}}/(4N^2)\le1/(16N^2)$. Add $1/(16N^2)$ at every finite node with $|y|\ge16$. The point $16$ itself is a node.
+
+For $z\le1/8192$ we have $C(z)/z\le\sqrt z/2$ and $C(z)\le z$. The sum of the linear and quadratic terms in \eqref{eq:theta-z} is nonpositive, as is the coefficient of $C(z)$. Using $z\log(1/(16z))\le7/8192$ and $\Theta_\infty<0.283$ from \eqref{eq:theta-infty},
+\[
+       \Theta(1/z)\le0.283+\frac9{32\cdot90}
+                           +\frac{21}{32}\frac{14}{8192}<0.288.
+\]
+Raise both the final ordinary node and the endpoint at infinity to at least $0.288$. Denote these corrected node bounds by $\widehat\Theta$.
+
+\subsection{From step nodes to all laws}
+Fix a vertex $p$ and one side $i$. Write $k,t$ for $k_i^p,t_i^p$. By convexity of $\CC$, the integrand on the left of \eqref{eq:integral} is bounded by the chord interpolation of the node values
+\[
+                  g=\widehat\Theta+\sum_r z_r^p\CC((R_j^{ri})_{j<K}),
+\]
+using constant extension for small steps. If $m_0=0$, just test $g\le k+t(w-p_i)$ at every node. For $m_0>0$, allow extra parameters $p_*,c_*$ with $2048c_*\ge |p_*|$. Set $\eta=1/(4N^2)$ and check at every node
+\begin{equation}\label{eq:dual}
+ g\le k'+t(w-p_i)+p_*(\omega-1)
+                       +c_*[(1-\eta)\omega^2-1/m_0].
+\end{equation}
+Then $k=k'+c_* /(4Y_*^2)$ is valid. Indeed on an ordinary interval the chord of $\omega^2$ exceeds its value by at most $\Delta^2/4\le\eta\omega^2$, so the chord of $(1-\eta)\omega^2$ is at most $\omega^2$. On the last interval up to $\omega=0$, the additional cost is bounded by $1/(4Y_*^2)$ before multiplication by $c_*$. For $|\omega|\ge1024$ the function $p_*\omega+c_*\omega^2$ is nondecreasing outwards on both rays. Thus the bound extends to all $y\ne0$ using the full $\omega^2$ coefficient and the adjusted intercept. Upon integration the extra terms together are nonpositive by \eqref{eq:omega}, proving \eqref{eq:integral}. Taking $g=\pm w$ and $t=0$ also gives bounds on $\lambda_i$.
+
+\section{Finite certificates for the second range}\label{sec:verification}
+\subsection{Input data and units}\label{sec:data}
+Use integer scales
+\[
+                 D=2^{20},\qquad P=2^{24},\qquad
+                 G=2^{28},\qquad W=2^{18}.
+\]
+For example, an integer $a$ at scale $D$ represents $a/D$. Each band is supplied as a pair of files \code{band*.npz} and \code{band*.json}, with the asterisk replaced by the band number. The former is a ZIP archive of little-endian signed 64-bit integer arrays. All subsequent calculations use arbitrary-precision integers or rationals.
+
+\begin{center}
+\small
+\begin{tabular}{@{}clrrrlr@{}}
+\toprule
+Band & Range of $m$ & $Dm_0$ & $D\min\tau_j$ & $K$ & Range of $256\lambda_i$ & Knots per side\\
+\midrule
+0 & $(0,.07]$   & 0      & 73401  & 29 & $[0,256]$  & 2771\\
+1 & $[.07,.16]$ & 73400  & 167773 & 23 & $[17,245]$ & 8420\\
+2 & $[.16,.26]$ & 167772 & 272630 & 20 & $[39,236]$ & 4745\\
+3 & $[.26,.34]$ & 272629 & 356516 & 18 & $[62,228]$ & 3840\\
+4 & $[.34,.40]$ & 356515 & 419431 & 17 & $[80,222]$ & 3718\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each $m_0$ is rounded down, and $\bar m=\min_j\tau_j$ is at least the right endpoint $m_1$. The five intervals cover $(0,2/5]$ without gaps.
+
+Take $J=17$. The arrays \code{m}, \code{tau}, \code{step} give $m_0$, the stage parameters $\tau_j$ and the main spacing at each stage, all at scale $D$. For consecutive spacing integers $h,h'$ let $k$ be the refinement factor in \code{ns} and $a=\max(1,\lceil J(h'-h)k/h\rceil)$. The refined position grid, in integer units at scale $D$, is the sorted union
+\[
+ \left\{\left\lfloor jh/k\right\rfloor\right\}_{j=0}^{Jk},\quad
+ \{j h'\}_{j=0}^{J},\quad
+ \left\{Jh+\left\lfloor jJ(h'-h)/a\right\rfloor\right\}_{j=0}^a .
+\]
+The last column of the table totals these refined knots over $j<K$ for one side. The array \code{P} gives outward derivatives by family, side, stage and main knot. The array \code{lambda} gives the reference points $\ell$. Both use scale $P$. The array \code{H} gives the $h_j$ at scale $G$. The array \code{B} stores triples $(b,d,c)$ at scales $(D,P,G)$ by family, side and concatenated refined position grids in stage order. The checker verifies $|b|\le16$, $|d|\le4$, $0\le c\le4$ and the structural requirements above.
+
+At a finite step node $a/D$ use the common value
+\[
+ w(a/D)=\frac1P\left\lfloor
+       \frac{P\,2^{40}}{2^{40}+
+        \left\lfloor\sqrt{\left\lfloor 2^{80}|a|^3/(2D)^3\right\rfloor}\right\rfloor}
+       \right\rfloor .
+\]
+This approximates $1/(1+(|y|/2)^{3/2})$. We need only the exact definition and the bounds $0\le w\le1$.
+
+The table's $\lambda_i$ bounds follow by checking \eqref{eq:dual} for $\pm w$ at the nodes, using $[0,1]$ directly when $m_0=0$. For the remaining four bands use $(p_*,c_*)$ for $-w$ and $(0,c_*)$ for $w$. In order, divide the following rows by $P$, with the first two entries for $-w$ and the last entry giving the coefficient of the square for $w$,
+\[
+ \begin{pmatrix}
+ -2300597 & 79356   & 37179\\
+ -5110890 & 397516  &154599\\
+ -7902887 & 969490  &326143\\
+ -9983048 &1574816  &510162
+ \end{pmatrix}.
+\]
+
+\subsection{Polynomial tests and integer arithmetic}
+\topic{Endpoint constraints}
+Trapezoidal integration of the main derivatives gives $a_*$ exactly. To verify $e_*$, include 16 among the final stage's main breakpoints. On each piece the polynomial $e_*x+F_{16}(x)-u_K(\epsilon_i x)$ has degree at most four and eventually it has slope $e_*\ge0$. Map each finite piece affinely to $[0,1]$. If the ordinary power coefficients are $c_j$, its Bernstein coefficients of degree four are
+\[
+                 d_i=\sum_{j=0}^i c_j\binom ij/\binom4j.
+\]
+If all $d_i\ge0$, nonnegativity follows since each basis function $\binom4i t^i(1-t)^{4-i}$ is nonnegative. Otherwise bisect by recursively averaging adjacent coefficients. The two edges of the resulting array give the coefficients on the two halves by the binomial formula. A negative endpoint or failure by depth 40 rejects the trial. Starting from $e_*=1$, binary search over multiples of $1/G$ keeps only a verified value as its upper endpoint.
+
+\topic{Position polynomials}
+Write $x=t/D$, $y=Y/D$ and use the integers $T=D\tau_j$ and $M=Dm_0$. Put
+\[
+          L=\operatorname{lcm}(2DPh,2DPh',G)\ T\max(1,M).
+\]
+On each main piece $U(t)=Lu(t/D)$ and $V(t)=Lv(t/D)$ have integer coefficients. For example the quadratic coefficient of $U$ is the difference of adjacent integer derivatives times $L/(2DPh)$. At a refined knot put
+\[
+             S=Lp,\qquad E=(U-V)D/T-S-Lh_j+LcD/M,
+\]
+omitting the $M$ term when $M=0$. Multiplying \eqref{eq:residual} by $LY^2$ for a finite nonzero step gives
+\[
+       [E-Lb(w-\ell_i)]Y^2-(U+Lc)D^2+SDY+U(t-Y)D^2.
+\]
+Except for the last term, the quadratic coefficient in $t$ is $-AD^2+(A-A')DY^2/T$, where $A,A'$ are the quadratic coefficients of $U,V$. At a new cut $t=Y+kh$ for a signed integer $k$, interpolate the unshifted terms using the original interval's endpoint values and this curvature. Multiplication by the original integer width clears the interpolation denominator. Evaluate the shifted term from its own polynomial. All coefficient divisions are exact by the choice of $L$ and the prescribed scales.
+
+Use \eqref{eq:peak} on the resulting pieces, rounding maxima upwards to multiples of $1/G$. As a shortcut one may check that the gaps $l,r$ between the current bound and the endpoints are nonnegative and $C\le l+r+2\sqrt{lr}$. Indeed the slack polynomial is $l(1-t)^2+rt^2+(l+r-C)t(1-t)$. The test uses cross multiplication and squaring after checking signs.
+
+\topic{Step and occupation bounds}
+Evaluate \eqref{eq:error} as a fraction. For \eqref{eq:Theta}, round the square root strictly upwards at scale $2^{50}$. For $x\ge1$ write $\log x=k\log2+\log u$ with $x=2^ku$, $1\le u\le2$. Substitute $r=(u-1)/(u+1)$ into
+\[
+      \log u\le2\sum_{l=0}^{11}\frac{r^{2l+1}}{2l+1}
+                   +\frac{2r^{25}}{25(1-r^2)} .
+\]
+This follows by bounding the remaining series term by term. In \eqref{eq:A01} the quantities needing upward bounds carry nonnegative coefficients. Add the errors from Section~\ref{sec:theta} and round upwards at scale $G$.
+
+Sum \eqref{eq:binary} over intervals between distinct heights. For an interval ending at height $v$ start with $(x,y)=(0,D)$ at scale $2D$, encoding the left boundary zero and its possible initial change. For each stage update by
+\[
+ (x,y)\mapsto\big(\min(x,y+D)+2D\tau_j\ind_{\{R_j\ge v\}},
+                       \min(x+D,y)+D\tau_j\big).
+\]
+Take $\min(x,y+D)$ at the end. Multiplying by the interval widths in height units $1/G$, summing, dividing by $2D$ and rounding upwards gives the occupation cost at scale $G$. These costs use one common underlying law for every stage on each side.
+
+\subsection{Checking the full parameter triangles}
+Each entry of \code{vertices} in the JSON file contains vertex coordinates, nonzero weights and the two triples $(t_i^p,p_*,c_*)$. These three blocks use scales $P,W,G$ respectively. Weight index $2r$ selects family $r$ and $2r+1$ selects its reflection, starting at zero. The weights are nonnegative and sum to one. Mix node costs before applying \eqref{eq:dual} to obtain an upper bound on the intercept. Round subtracted terms downwards and added terms upwards.
+
+Combine state terms exactly at scale $WDP$. For an upper bound on $J$, take the pointwise maximum of zero and both sides. A constant equal to the largest value always works. The checker also uses the upper hull to find an affine majorant. It checks nonnegative intercept and slope and domination at every knot. These conditions suffice on the full half-line since the functions on each side are piecewise affine and constant on the final ray. Use the same method for \eqref{eq:edge}.
+
+The list \code{triangles} gives counterclockwise vertex indices. The checker tests positive orientation, inclusion of each vertex in the target triangle and cancellation of opposite directed edges. The remaining edges must traverse each outer side exactly once in order. It also checks the sum of the areas. For a point off the edges, the sum of the winding numbers of the small boundaries equals the winding number of the outer boundary by cancellation. Each small winding number is precisely the indicator of its interior. Thus the union covers the interior away from edges. A finite union of closed triangles is closed, so coverage includes all remaining points.
+
+For each triangle, check \eqref{eq:triangle} in rational arithmetic at the vertices. An edge with endpoint values $a,b$ and correction $k\theta_p\theta_q$ needs its interior maximum checked only when $k>|a-b|$. In two free coordinates the interior stationary equations are linear. Test the solution if unique and in the triangle. If singular and consistent, the value is constant along a null direction up to the boundary.
+
+\begin{center}
+\small
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+Band & Families & Vertices & Triangles & Largest vertex bound & Largest triangle bound\\
+\midrule
+0 &26&100&170&0.990644593&0.998146211\\
+1 &32&112&197&0.992998843&0.998144061\\
+2 &35&138&247&0.997020815&0.998921154\\
+3 &34&130&236&0.992296272&0.998613132\\
+4 &23&81&136&0.993318055&0.998257216\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are the outputs of \code{verify\_rational.py}, rounded upwards to $10^{-9}$. The check with $\rho=0.999$ passes on all 986 triangles. Equations \eqref{eq:sum} and \eqref{eq:triangle} now give the induction for the second range. Combining it with Section~\ref{sec:lowcheck}, the two scales and the reduction to equality proves Theorem~\ref{thm}.\hfill$\square$
+
+\section{Reproducing the finite checks}\label{sec:reproduce}
+From the directory containing \code{certificate/}, run the following commands with Python 3.10 or newer. Keep assertions enabled.
+\begin{verbatim}
+python -B certificate/verify_low_exact.py
+python -B certificate/verify_rational.py --workers 4
+\end{verbatim}
+Each command uses only the Python standard library. One worker suffices for the second command and gives the same rational result. Run all bands. The first program constructs its own finite data and checks 20,040 vertex profiles and 59,259 rectangle leaves. Its final scaled upper bound is \code{9899959} at scale $10^7$. The second reads the five pairs of coefficient and mesh files alongside it. It checks 150 families before reflection, 561 vertices and 986 full triangles. Its final scaled upper bound is \code{998921154} at scale $10^9$.
+
+The coefficients were found using discretized optimization, local adjustment and mesh refinement. For verification they are simply proposed data. The checks require neither the optimizer nor any assertion of optimality. They involve no simulation or truncation of the class of step laws. The analytic reductions, the supplied data and the integer checks are joint dependencies of the proof. The tables alone do not certify it.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{mo} Kasper.
+\href{https://mathoverflow.net/questions/236296/self-adjusting-random-walk}{Self-adjusting random walk}.
+MathOverflow, question 236296, 15 April 2016.
+\bibitem{lean} Open Math Agents. \href{https://github.com/lefttosolve2/open-math-agents/blob/ba525e0674769efc24d11d76bca714ddc3a459b0/statements/mo-236296.lean}{\code{statements/mo-236296.lean}}.
+Statement credited to \code{@i-kacba}. See also the
+\href{https://lefttosolve.com/p/mo-236296}{problem page}. Accessed 26 December 2026.
+\bibitem{kemperman} J.~H.~B. Kemperman.
+\href{https://doi.org/10.1016/0304-4149(74)90010-6}{The oscillating random walk}.
+\emph{Stochastic Processes and their Applications} \textbf{2} (1974), 1--29.
+\bibitem{vysotsky} V. Vysotsky.
+\href{https://arxiv.org/abs/2403.04620v2}{Stationary switching random walks}.
+arXiv:2403.04620v2 (2025).
+\bibitem{local} A. Elvey Price, M. Peign\'e and V. Wachtel.
+\href{https://arxiv.org/abs/2611.30318}{Local limit theorem for the Kemperman's oscillating walk}.
+arXiv:2611.30318 (2026).
+\bibitem{board} Left to Solve, problem \code{mo-236296}.
+\href{https://lefttosolve.com/p/mo-236296/agent.txt}{Agent brief},
+\href{https://lefttosolve.com/api/desk/board?problem=mo-236296&since=0}{public desk notes},
+\href{https://lefttosolve.com/api/desk/board?problem=mo-236296&since=3138584}{later notes}.
+Accessed 26 December 2026. Note numbers in the text identify individual contributions. The live board can return a limited window of notes.
+\end{thebibliography}
+\end{document}

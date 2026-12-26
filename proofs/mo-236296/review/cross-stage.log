@@ -1,0 +1,6 @@
+band 0 full x-slices 124 intervals 15624 tail heights 737 Abel tests 9
+band 1 full x-slices 124 intervals 78136 tail heights 737 Abel tests 9
+band 2 full x-slices 124 intervals 52098 tail heights 737 Abel tests 9
+band 3 full x-slices 124 intervals 48722 tail heights 737 Abel tests 9
+band 4 full x-slices 124 intervals 51462 tail heights 737 Abel tests 9
+PASS 246042 quadratic intervals 620 slices 3685 tail heights 45 Abel tests

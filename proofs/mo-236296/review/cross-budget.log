@@ -1,0 +1,8 @@
+upper 1/2 leaves 3056 max_x_1e9 978653804
+upper 1 leaves 3885 max_x_1e9 989969363
+upper 6/5 leaves 9080 max_x_1e9 989988429
+upper 27/20 leaves 9631 max_x_1e9 989990420
+upper 57/40 leaves 11047 max_x_1e9 989985930
+upper 59/40 leaves 13779 max_x_1e9 989995286
+upper 3/2 leaves 8781 max_x_1e9 989992092
+PASS 59259 leaves, overall upper x 1e9 989995286
