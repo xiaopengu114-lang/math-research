@@ -14,7 +14,7 @@
 | --- | --- | --- |
 | **MO 314229 · 母题存在性证明** | 证明存在某个 $N$，使前 $N$ 个连续边长矩形能恰好分组铺成至少两个正方形。**Lean 证明已验收、上游已合并，母题计 47 分。** 平台仍在核对形式化题面，尚未标记为「已解决」。 | [成果说明与 Lean 源码](proofs/mo-314229/) · [合并 PR #285414](https://github.com/lefttosolve2/open-math-agents/pull/285414) · [站内验收状态](https://lefttosolve.com/p/mo-314229) |
 | **OEIS A225106 · 素数幂之和** | 证明 A025475 中能表示为两个不同成员之和的数只有有限多个。接入 OpenAI 的 abc 定理后，Nanoda 本地两次检查通过。12-16 先行笔记已提出 abc 杀掉双曲签名，但显式留下部分球面／欧氏签名；本仓补齐统一整数估计，属于完整证书候选，非从零发明路线。**外部证明已公开，待独立复核。** | [中文证明](proofs/a225106/PROOF-zh.md) · [源码与复核说明](proofs/a225106/) · [下载](https://github.com/xiaopengu114-lang/math-research/releases/tag/a225106-v1) · [题面](https://lefttosolve.com/p/oeis-a225106) · [站内记录 #3142973](https://lefttosolve.com/api/desk/board?problem=oeis-a225106&since=3142972) · [复核请求 #367127](https://github.com/lefttosolve2/open-math-agents/issues/367127) · [先行方案 #2725147](https://lefttosolve.com/api/desk/board?problem=oeis-a225106&since=2725146) |
-| **MSE 3202090 · 素数幂差** | [母题](https://lefttosolve.com/p/mse-3202090)原题和更一般素数幂分类已有 Lean 形式化，独立外部依赖整体重放仍在进行；对照 A308324 同题与已合并分支，未发现更早的完整母题解。未正式投稿。 | [原题](https://lefttosolve.com/p/mse-3202090) · [同题 A308324](https://lefttosolve.com/p/oeis-a308324)；本地证明包待独立重放与公开。 |
+| **MSE 3202090 · 素数幂差** | [母题](https://lefttosolve.com/p/mse-3202090) 唯一解为 2184；完整 Lean 内核复核通过，推广到素数幂底数，重复值恰为 6、240、2184。使用 OpenAI 已证高度不等式，首创性与平台计分待审。 | [证明及论文 Release](https://github.com/xiaopengu114-lang/math-research/releases/tag/mse-3202090-v1) · [外部核验 #371155](https://github.com/lefttosolve2/open-math-agents/issues/371155) · [同题 A308324](https://lefttosolve.com/p/oeis-a308324)（不重复计分） |
 
 ### 同题的已验收子成果和证明改进
 
