@@ -1,0 +1,1 @@
+'A245046.norm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

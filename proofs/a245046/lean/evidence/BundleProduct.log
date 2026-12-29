@@ -1,0 +1,2 @@
+'A245046.canonical_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245046.adjunction_by_section' depends on axioms: [propext, Classical.choice, Quot.sound]

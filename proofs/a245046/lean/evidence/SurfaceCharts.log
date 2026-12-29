@@ -1,0 +1,4 @@
+'A245046.planeChart_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245046.planeChart_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245046.planeChart_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245046.planeChart_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]

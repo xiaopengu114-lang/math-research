@@ -1,0 +1,2 @@
+'A245046.curve_systems' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245046.surface_systems' depends on axioms: [propext, Classical.choice, Quot.sound]

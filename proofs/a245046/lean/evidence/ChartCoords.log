@@ -1,0 +1,1 @@
+'A245046.Ambient.affineChart_hasCoords' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'A245046.CanonicalLine.weighted_differential_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245046.CanonicalLine.canonical_of_two_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245046.CanonicalLine.relative_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245046.CanonicalLine.native_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]

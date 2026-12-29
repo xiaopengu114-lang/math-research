@@ -1,0 +1,2 @@
+'A245046.Ambient.properLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245046.Ambient.properSurface' depends on axioms: [propext, Classical.choice, Quot.sound]

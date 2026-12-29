@@ -1,0 +1,2 @@
+'A245046.surfaceSection_reg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245046.quartic_chart' depends on axioms: [propext, Quot.sound]

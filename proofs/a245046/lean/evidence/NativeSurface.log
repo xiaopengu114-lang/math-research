@@ -1,0 +1,2 @@
+'A245046.native_surface_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245046.native_surface_crossings' depends on axioms: [propext, Classical.choice, Quot.sound]

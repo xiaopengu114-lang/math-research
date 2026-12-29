@@ -1,0 +1,2 @@
+'A245046.quartic_axes' depends on axioms: [propext, Quot.sound]
+'A245046.raw_map' depends on axioms: [propext, Classical.choice, Quot.sound]

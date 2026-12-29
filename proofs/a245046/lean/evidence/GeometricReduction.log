@@ -1,0 +1,14 @@
+GeometricReduction.lean:16:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'A245046.geometric_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245046.by_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+A245046.by_equations (hK : A245046.CanonicalIdentity A245046.goldenProjection)
+  (curve : A245046.CurveEquation A245046.integersBase A245046.goldenProjection)
+  (surface : A245046.SurfaceEquation A245046.integersBase A245046.goldenProjection)
+  (snc : A245046.SurfaceCrossings A245046.integersBase) (n : ℕ) : 1 ≤ n → (A245046.catalogue n).Finite

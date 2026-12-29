@@ -1,0 +1,2 @@
+'A245046.RationalPoint.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245046.RationalPoint.discriminant_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]

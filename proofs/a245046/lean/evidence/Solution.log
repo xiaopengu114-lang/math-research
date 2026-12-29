@@ -1,0 +1,5 @@
+theorem OMA.solution : ∀ (n : ℕ), 1 ≤ n → (A245046.catalogue n).Finite :=
+A245046.by_equations (A245046.CanonicalLine.native_canonical A245046.goldenProjection A245046.absolutePair)
+  A245046.native_curve_equation A245046.native_surface_equation A245046.native_surface_crossings
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA.solution (n : ℕ) : 1 ≤ n → (A245046.catalogue n).Finite

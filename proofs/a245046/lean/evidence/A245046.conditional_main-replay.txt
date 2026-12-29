@@ -1,0 +1,7 @@
+Combined dependency closure for the selected targets
+Dependency closure contains 25966 declarations and 18052 theorems
+Axioms [Quot.sound, Classical.choice, propext]
+OAI source modules represented in this closure 0 (0 declarations)
+Of these, Transcendence.Tensor modules 0 (0 declarations)
+Starting kernel replay from the empty environment at trust level 0
+Fresh kernel accepted A245046.conditional_main

@@ -1,0 +1,2 @@
+'A245046.Ambient.avoid_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245046.Ambient.avoid_surface' depends on axioms: [propext, Classical.choice, Quot.sound]

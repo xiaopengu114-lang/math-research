@@ -1,0 +1,4 @@
+'A245046.LineSections.line_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245046.LineSections.surface_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245046.LineSections.curvePowerSections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245046.LineSections.surfaceDiagonalSections' depends on axioms: [propext, Classical.choice, Quot.sound]

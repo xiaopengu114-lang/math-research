@@ -1,0 +1,2 @@
+'A245046.Ambient.pairPoint_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245046.Ambient.affinePoint_over' depends on axioms: [propext, Classical.choice, Quot.sound]

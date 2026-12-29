@@ -1,0 +1,4 @@
+'A245046.surface_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245046.surface_chart_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245046.plane_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245046.surface_unit_range' depends on axioms: [propext, Classical.choice, Quot.sound]

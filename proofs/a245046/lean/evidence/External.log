@@ -1,0 +1,3 @@
+'A245046.external_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+A245046.external_reduction (surface : A245046.SurfaceSystems) (curve : A245046.CurveSystems) (n : ℕ) :
+  1 ≤ n → (A245046.catalogue n).Finite

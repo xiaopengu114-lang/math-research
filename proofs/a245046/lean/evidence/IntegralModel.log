@@ -1,0 +1,2 @@
+'A245046.IntegralModel.Base.productModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245046.IntegralModel.evalChart' depends on axioms: [propext, Classical.choice, Quot.sound]

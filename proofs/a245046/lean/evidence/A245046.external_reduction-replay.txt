@@ -1,0 +1,9 @@
+Combined dependency closure for the selected targets
+Dependency closure contains 155187 declarations and 119763 theorems
+Axioms [Quot.sound, Classical.choice, propext]
+OAI theorem present OAI.NumberTheory.Vojta.truncated_height_inequality
+OAI theorem present OAI.NumberTheory.Vojta.geometric_and_arithmetic_setup
+OAI source modules represented in this closure 1111 (30225 declarations)
+Of these, Transcendence.Tensor modules 114 (6341 declarations)
+Starting kernel replay from the empty environment at trust level 0
+Fresh kernel accepted A245046.external_reduction

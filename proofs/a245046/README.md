@@ -1,5 +1,20 @@
 # OEIS A245046 · 固定下标的有限性
 
+**第二版 · 完整 Lean 证明**
+
+对每个固定的正整数 $n$，满足 $k^2+F_n^2=F_iF_j$、$F_i\ne F_j$ 的非斐波那契自然数 $k$ 只有有限多个。这里没有断言有解的下标 $n$ 只有有限多个。
+
+[完整源码与复现说明](lean/README.md) · [总定理](lean/Solution.lean) · [内核重放日志](lean/evidence/OMA.solution-replay.txt) · [证明说明](lean/PROOF.md) · [源码压缩包](A245046-Solution.zip)
+
+总定理 `OMA.solution` 已消去第一版归约中的两项估计。Lean 4.34.1 在信任级别零的空环境中重放了 155,744 个声明，公理依赖只有 `propext`、`Classical.choice` 和 `Quot.sound`。这份记录由本地核验产生。平台的审核和记分状态请以 [Left to Solve](https://lefttosolve.com/p/oeis-a245046) 为准。
+
+**English.** The [unconditional Lean proof](lean/Solution.lean) treats the fixed-index conjecture. Both height estimates used in the first draft are now proved using the pinned OpenAI/math development. The original files below document the earlier stage.
+
+---
+
+## 第一版存档
+
+
 **v1 · 2026-12-29 · 公开初稿，待独立复核。** 本稿由 [@xiaopengu114-lang](https://github.com/xiaopengu114-lang) 发布。研究、写作和 Lean 形式化使用了 OpenAI Codex 辅助。公开记录用于标明本版本的内容和日期，尚未确认首创性。
 
 [英文证明稿](PROOF.md) · [Lean 归约](A245046.lean) · [核验脚本](Audit.lean) · [核验输出](Audit.log) · [OEIS 原题](https://oeis.org/A245046) · [Left to Solve 题面](https://lefttosolve.com/p/oeis-a245046)

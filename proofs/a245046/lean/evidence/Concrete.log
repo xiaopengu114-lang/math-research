@@ -1,0 +1,3 @@
+'A245046.via_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245046.direct_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245046.surface_models_of_binet' depends on axioms: [propext, Classical.choice, Quot.sound]

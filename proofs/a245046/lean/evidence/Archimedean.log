@@ -1,0 +1,2 @@
+'A245046.height_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245046.power_height' depends on axioms: [propext, Classical.choice, Quot.sound]

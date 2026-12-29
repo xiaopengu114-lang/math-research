@@ -1,0 +1,3 @@
+'A245046.fixed_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+A245046.fixed_models (v : A245046.Truncated) (s : A245046.FieldSurface) (c : A245046.FieldCurve) (n : ℕ) :
+  1 ≤ n → (A245046.catalogue n).Finite

@@ -1,0 +1,2 @@
+'A245046.alpha_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245046.binet_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
