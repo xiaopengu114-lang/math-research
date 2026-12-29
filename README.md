@@ -65,6 +65,7 @@
 
 | 题目 | 成果与范围 | 证明、笔记与复核 |
 | --- | --- | --- |
+| **OEIS A245046 · 固定下标的有限性** | 对每个固定的 $n\ge1$，研究 $k^2+F_n^2=F_iF_j$ 的非斐波那契正整数解。**v1 公开初稿，待复核。** 书面论证引用截断 Vojta 不等式。Lean 已验证条件归约，两项算术估计仍待证明。 | [英文稿](proofs/a245046/PROOF.md) · [Lean 与核验记录](proofs/a245046/) · [题面](https://lefttosolve.com/p/oeis-a245046) |
 | **OEIS A075127 与 A075114 · 安全完美幂** | 提出 Pell 平方族与单个例外项的分类，分别得到两条生成函数。**研究草稿，Lean 已检查条件推导。** 高度估计和有限检验仍需形式化。 | [中文证明](proofs/a075127/A075127.md) · [源码与复核说明](proofs/a075127/) · [下载](https://github.com/xiaopengu114-lang/math-research/releases/tag/a075127-v1) · [题面](https://lefttosolve.com/p/oeis-a075127) · [站内记录 #3141808](https://lefttosolve.com/api/desk/board?problem=oeis-a075127&since=3141807) |
 | **MO 129710 · Alexandrov 积分** | **Lean 已验证双向归约**。角度分类仍是显式前提。在此条件下，题内每个非零有理参数都给出超越值。 | [中文证明](proofs/mo-129710/PROOF-zh.md) · [Lean 源码](proofs/mo-129710/MO129710.lean) · [验证与依赖](proofs/mo-129710/) · [题面](https://lefttosolve.com/p/mo-129710) |
 

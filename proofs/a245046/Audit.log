@@ -1,0 +1,13 @@
+'A245046.torus_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245046.boundary_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245046.equalGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245046.exponential_zeros_finite_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245046.finite_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245046.fixed_factor_not_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245046.golden_unequalSlope_not_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245046.finite_rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A245046.conditional_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckOriginal.exact_target_with_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+A245046.conditional_main (hc : A245046.CurveEstimate ((1 + √5) / 2))
+  (he : ∀ (n : ℕ), 1 ≤ n → A245046.SurfaceEstimate ((1 + √5) / 2) (Nat.fib n ^ 2)) (n : ℕ) :
+  1 ≤ n → (A245046.solutions n).Finite
