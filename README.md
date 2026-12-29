@@ -85,7 +85,6 @@
 | 题目 | 成果与范围 | 证明、笔记与复核 |
 | --- | --- | --- |
 | **OEIS A245046 · 固定下标的有限性** | 对每个固定的 $n\ge1$，研究 $k^2+F_n^2=F_iF_j$ 的非斐波那契正整数解。**v1 公开初稿，待复核。** 书面论证引用截断 Vojta 不等式。Lean 已验证条件归约，两项算术估计仍待证明。 | [英文稿](proofs/a245046/PROOF.md) · [Lean 与核验记录](proofs/a245046/) · [题面](https://lefttosolve.com/p/oeis-a245046) |
-| **OEIS A075127 与 A075114 · 安全完美幂** | 提出 Pell 平方族与单个例外项的分类，分别得到两条生成函数。**研究草稿，Lean 已检查条件推导。** 高度估计和有限检验仍需形式化。 | [中文证明](proofs/a075127/A075127.md) · [源码与复核说明](proofs/a075127/) · [下载](https://github.com/xiaopengu114-lang/math-research/releases/tag/a075127-v1) · [题面](https://lefttosolve.com/p/oeis-a075127) · [站内记录 #3141808](https://lefttosolve.com/api/desk/board?problem=oeis-a075127&since=3141807) |
 | **MO 129710 · Alexandrov 积分** | **Lean 已验证双向归约**。角度分类仍是显式前提。在此条件下，题内每个非零有理参数都给出超越值。 | [中文证明](proofs/mo-129710/PROOF-zh.md) · [Lean 源码](proofs/mo-129710/MO129710.lean) · [验证与依赖](proofs/mo-129710/) · [题面](https://lefttosolve.com/p/mo-129710) |
 
 ## 提交与题面修正
@@ -115,12 +114,12 @@
 | **A379817 · 原题面修正** | 第四个斯特林公式相关纠正已公开，仍待裁定。 | [Issue #136048](https://github.com/lefttosolve2/open-math-agents/issues/136048#issuecomment-8082094911) |
 | **A097125(474) · 表值勘误** | 两种独立计算均得 615510919875；等待原作者和平台复核。 | [Issue #375112](https://github.com/lefttosolve2/open-math-agents/issues/375112) |
 | **MO236296 · 研究笔记** | 完整纸面证明候选已公开，非正式 Lean 提交。 | [笔记 #3191191](https://lefttosolve.com/api/desk/board?problem=mo-236296&since=3191190) |
-| **A075127 · 研究笔记** | 条件研究稿，等待进一步论证。 | [笔记 #3141808](https://lefttosolve.com/api/desk/board?problem=oeis-a075127&since=3141807) |
+| **A075127 · 先行证明报告** | H3、H4 均为 Chang Liu 定理 1.1 的特例。已向站点报告，整题 Lean 尚未联编。 | [H3 #3336187](https://lefttosolve.com/api/desk/board?problem=oeis-a075127.R1.H2.R1.H3&since=3336186) · [H4 #3336191](https://lefttosolve.com/api/desk/board?problem=oeis-a075127.R1.H2.R1.H4&since=3336190) · [分类与复核](proofs/a075127/review.md) · [原笔记 #3141808](https://lefttosolve.com/api/desk/board?problem=oeis-a075127&since=3141807) |
 | **MSE 2076778 · n=11** | 群星题卡补充 Issue 仍开放；不是桌面端正式提交。 | [Issue #9](https://github.com/qunxingmath-org/qunxing-data/issues/9) |
 
 ## 先行工作与归档
 
-**已有先行完整论证、已知结论的独立形式化、补齐依赖、推广或复算**均放在 [独立归档索引](prior-art/archived-contributions.md)。保留原始链接、版本和核验材料，不把这些母题计作本仓首创；对另外加强结论的优先权另行评估。归档包括 A000705、MO401719、A064107、A117896、MO361461、MO420694 等，以及旧有已知解。
+**已有先行完整论证、已知结论的独立形式化、补齐依赖、推广或复算**均放在 [独立归档索引](prior-art/archived-contributions.md)。保留原始链接、版本和核验材料，不把这些母题计作本仓首创；对另外加强结论的优先权另行评估。归档包括 A075127、A000705、MO401719、A064107、A117896、MO361461、MO420694 等，以及旧有已知解。
 
 ### 已有公开证明（不计入本仓成果）
 
