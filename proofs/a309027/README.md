@@ -1,19 +1,31 @@
 # OEIS A309027 · Perfect powers among the values of $12c^2+4c+3$
 
-**Research manuscripts for independent review · 29 December 2026**
+**Full Lean proof of the prime-power conjecture and two research manuscripts · 29 December 2026**
 
 xiaopengu114-lang, with OpenAI Codex. The proof drafts are dated 28 December. The public versions add attribution and verification notes.
 
 For every integer $c$ and integers $y,k\ge2$, we prove $12c^2+4c+3\ne y^k$. This would imply that every term of [A309027](https://oeis.org/A309027) is prime. Composite bases are included. **Whether the polynomial has infinitely many prime values remains open.**
 
-**中文摘要**　两篇研究稿给出同一加强命题的证明，供独立复核。任意整数 $c$ 对应的多项式值都不是真完全幂，底数可以是合数。因此该数列的每一项都是素数。无穷素值问题仍未解决。整题尚未形式化，未获平台验收或计分。
+**中文摘要**　两篇研究稿给出同一加强命题的证明，供独立复核。任意整数 $c$ 对应的多项式值都不是真完全幂，底数可以是合数。因此该数列的每一项都是素数。无穷素值问题仍未解决。素数幂母题已单独完成 Lean 核验，平台验收与计分待确认。
+
+## Lean proof / 整题形式化
+
+[Main.lean](lean/Main.lean) · [Reproduction and attribution / 复现说明](lean/) · [Download Lean sources / 下载整题核验包](A309027-Lean.zip) · [Kernel replay / 内核重放](lean/evidence/kernel-replay.txt)
+
+The formal theorem proves the exact prime-power statement for every integer $c$. All eleven proof modules compiled, and the trust-level-zero replay accepted `OMA.solution` with **119,735 declarations and 93,315 theorems**. This proof uses external OpenAI/math imports. The result is locally verified, with independent review pending.
+
+**原题已在本地通过 Lean 核验。** [类型与公理记录](lean/evidence/CheckTarget.log)仅列标准三公理。整题重放包含 119,735 个声明。此前论文包中的 118,491 个声明只核验上游定理。下方论文及其原始附件保留发表时的历史说明。任意合数底数的加强命题尚未形式化。
+
+Lean ZIP SHA-256 `93beed8148baff38801419746f5c88b2de378ba0a8e674f7bc108f8d18670418`
+
+## Research manuscripts / 纸面证明
 
 | Route | English | 中文 | Verification |
 | --- | --- | --- | --- |
 | Quadratic reciprocity and the cyclic height inequality | [Short proof](A309027-hand.pdf) | [短证明](A309027-hand-zh.pdf) | No finite search required |
 | Quadratic forms and classical logarithmic estimates | [Companion proof](A309027-classical.pdf) | [经典对数证明](A309027-classical-zh.pdf) | Exact arithmetic and a finite sieve |
 
-[Download the verification package / 下载核验包](A309027-verification.zip) · TeX, PDFs, programs, transcripts and checksums
+[Download the paper verification package / 下载论文核验包](A309027-verification.zip) · TeX, PDFs, programs, transcripts and checksums
 
 SHA-256 `6415e7c44f35a1780856838b7abcd4e746ebd94b8c1bd4ebb895a4ba9fe2c9a0`
 
@@ -50,11 +62,3 @@ python -I -B run_checks.py --generator ./sieve
 The included sieve sources are byte-for-byte those used for the saved full C, streamed Python and independent Python computations. The short proof is independent of all these computations. The auxiliary Chinese note `reciprocity.md` documents the extra number-field check. The TeX files use XeLaTeX with Fandol for Chinese and were built with Tectonic.
 
 解压后，快速命令检查清单和小规模证书，省略大筛。第二条命令重建并逐个核查全部大指数证书。也可自行编译 C 源码，再用 Python 复核输出。核验包不含可执行文件。快速检查与全筛均不能代替对论文推导的审阅。
-
-## Lean boundary / 形式化范围
-
-The only Lean target here is `A309027.spectralInput : Global Shape.Local`. In a built checkout of [openai/math at 25d68c07](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean), use Lean 4.34.1 and Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`. From its Lean project run `lake env lean /path/to/SpectralInput.lean` to check the input and inspect the printed declarations. The checkout and compiled dependencies are external.
-
-The saved trust-level-zero kernel replay from an empty environment covered **118,491 declarations**, including 92,321 theorems, with axioms `propext`, `Classical.choice` and `Quot.sound`. The transcript in `evidence/kernel-replay.txt` records that separate run. The command above checks the theorem and prints its axioms, without repeating the full dependency replay. Neither the specialization to this polynomial nor the full A309027 theorem has been formalized. This is a request for mathematical review. No Lean submission, acceptance or points are claimed.
-
-空环境重放的 118,491 个声明只对应短证明使用的上游定理。核验包提供入口和历史记录，不含依赖树。正文对高度不等式的应用及经典路线都仍是纸面论证。

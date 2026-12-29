@@ -1,0 +1,10 @@
+Combined dependency closure for the selected targets
+Dependency closure contains 119735 declarations and 93315 theorems
+Axioms [Quot.sound, Classical.choice, propext]
+Height theorem present OAI.NumberTheory.Beal.Cyclic.global_of_spectral
+Height theorem present OAI.NumberTheory.Beal.Spectral.inequality
+Height theorem present OAI.NumberTheory.Beal.Cyclic.localBridge
+OAI source modules represented in this closure 783 (21544 declarations)
+Of these, Transcendence.Tensor modules 114 (6343 declarations)
+Starting kernel replay from the empty environment at trust level 0
+Fresh kernel accepted OMA.solution

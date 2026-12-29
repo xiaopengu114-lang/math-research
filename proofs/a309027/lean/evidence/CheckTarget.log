@@ -1,0 +1,2 @@
+OMA.solution : ∀ (c : ℤ) (v : ℕ), ↑v = 12 * c ^ 2 + 4 * c + 3 → IsPrimePow v → Nat.Prime v
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]

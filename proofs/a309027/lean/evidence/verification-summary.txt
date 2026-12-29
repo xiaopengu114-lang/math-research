@@ -1,0 +1,9 @@
+Lean 4.34.1 (5045d0056413266e57c625dcd7c365b10e377c52)
+Clean build: exit code 0; all 11 proof modules rebuilt from source.
+All 11 rebuilt olean SHA-256 digests match the first successful build.
+Independent CheckTarget.lean: exit code 0.
+Root theorem type: ∀ (c : ℤ) (v : ℕ), (v : ℤ) = 12 * c ^ 2 + 4 * c + 3 → IsPrimePow v → Nat.Prime v
+Root axioms: [propext, Classical.choice, Quot.sound]
+Trust-level-0 empty-kernel replay: exit code 0.
+Fresh kernel accepted OMA.solution.
+Closure: 119735 declarations and 93315 theorems.
