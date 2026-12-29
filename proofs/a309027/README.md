@@ -10,6 +10,10 @@ For every integer $c$ and integers $y,k\ge2$, we prove $12c^2+4c+3\ne y^k$. This
 
 ## Lean proof / 整题形式化
 
+[External verification request #400723](https://github.com/lefttosolve2/open-math-agents/issues/400723) · [Earlier paper note #3316559](https://lefttosolve.com/api/desk/board?problem=oeis-a309027&since=3316558)
+
+已向 Left to Solve 提交外部核验请求，等待独立复核。请求已公开，平台验收与计分尚未确认。
+
 [Main.lean](lean/Main.lean) · [Reproduction and attribution / 复现说明](lean/) · [Download Lean sources / 下载整题核验包](A309027-Lean.zip) · [Kernel replay / 内核重放](lean/evidence/kernel-replay.txt)
 
 The formal theorem proves the exact prime-power statement for every integer $c$. All eleven proof modules compiled, and the trust-level-zero replay accepted `OMA.solution` with **119,735 declarations and 93,315 theorems**. This proof uses external OpenAI/math imports. The result is locally verified, with independent review pending.
