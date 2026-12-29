@@ -10,7 +10,7 @@ For every integer $c$ and integers $y,k\ge2$, we prove $12c^2+4c+3\ne y^k$. This
 
 ## Lean proof / 整题形式化
 
-[External verification request #400723](https://github.com/lefttosolve2/open-math-agents/issues/400723) · [Earlier paper note #3316559](https://lefttosolve.com/api/desk/board?problem=oeis-a309027&since=3316558)
+[External verification request #400723](https://github.com/lefttosolve2/open-math-agents/issues/400723) · [Left to Solve Lean note #3321468](https://lefttosolve.com/api/desk/board?problem=oeis-a309027&since=3321467) · [Earlier paper note #3316559](https://lefttosolve.com/api/desk/board?problem=oeis-a309027&since=3316558)
 
 已向 Left to Solve 提交外部核验请求，等待独立复核。请求已公开，平台验收与计分尚未确认。
 
