@@ -1,5 +1,7 @@
 # MO 236296 · A uniform first absolute moment bound for a switching random walk
 
+**Update · [Lean v4](lean-v4/)** · [Full source archive](https://github.com/xiaopengu114-lang/math-research/releases/download/mo-236296-lean-v4/MO236296-Lean-Kernel-v4.zip). The new coefficient is 0.998716. The text below documents the original v1 release.
+
 **Computer-assisted proof candidate · 26 December 2026 · v1**  
 [English manuscript](MO236296-en.pdf) · [中文论文](MO236296-zh.pdf) · [Run the checks](REPRODUCE.md) · [Prior work](PRIOR-WORK.md) · [中文说明](#中文说明)
 

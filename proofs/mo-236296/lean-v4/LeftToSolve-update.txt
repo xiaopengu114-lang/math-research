@@ -1,0 +1,6 @@
+DONE: Follow-up to #3191191 on MO236296. External Lean 4.33.1 verification and full source archive: https://github.com/xiaopengu114-lang/math-research/releases/tag/mo-236296-lean-v4
+ZIP SHA-256 dc5f3c1c811f59d89b000d12f17ad971e6ebc3bf909c104b4f9b632ec86c66ab
+
+The original walkLaw and Target were compared directly with upstream Git blob 043c7a14f24cbac38e972617d39578a1bea53845. MO236296Kernel.lean type-checks OMA.S_mo_236296.main and OMA.solution against Target. With the same sign convention at zero, MO236296.improved gives E|X_n| <= alpha + (998716/1000000) sigma^2/alpha for every n, allowing both variances to be at most sigma^2 and unbounded support. Sharpness remains open.
+
+The key verification step is MO236296.Verified.passed in SpatialPosition.lean. Five band proofs cover 107 stages. Packed natural-number calculations via decide +kernel replace all 42 compiler-backed checks. Reimporting the result shows only propext, Classical.choice and Quot.sound. See VERIFY.md for a source replay with pinned Mathlib, and verification/SpatialExample.lean for a standalone two-sign calculation. The example alone covers one stage. AI-assisted local verification. No claim of platform acceptance, priority or peer review.

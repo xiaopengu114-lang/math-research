@@ -1,0 +1,9 @@
+Standalone Lean example with only the toolchain. SHA256 a8dd652fdac28daef6daf277de1d2cfa6aac2932bc6514c287a4d5decfaa301b
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'MO236296.Fast.Spatial.Word.Safe.of_slice' depends on axioms: [propext, Quot.sound]
+'MO236296.Fast.Spatial.Word.Safe.x' depends on axioms: [propext]
+'MO236296.Fast.Spatial.Word.Safe.y' depends on axioms: [propext]
+'MO236296.Fast.Spatial.Word.TableB0J19.positive' depends on axioms: [propext, Quot.sound]
+'MO236296.Fast.Spatial.Word.TableB0J19.negative' depends on axioms: [propext, Quot.sound]
+'MO236296.Fast.Spatial.Word.TableB0J19.both_directions' depends on axioms: [propext, Quot.sound]
+PASS SpatialExample seconds 250.53

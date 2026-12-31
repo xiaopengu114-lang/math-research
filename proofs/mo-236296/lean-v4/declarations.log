@@ -1,0 +1,6 @@
+Local modules: 2415. Declaration records: 136937. Theorem records: 108246.
+Axiom lists inspected for 108246 theorem records, including 1842 axiom-free records.
+Numerical theorem counts: 10500 rectangles, 3638 cap chunks, 2605 raw encoding checks, 107 basic stages.
+Local axiom records: 0. Records marked unsafe: 0.
+Distinct external references: 2729. External axioms: #[Quot.sound, Classical.choice, propext].
+PASS local declaration and dependency audit.

@@ -11,8 +11,7 @@
 | 核验阶段 | 题目及入口 |
 | --- | --- |
 | 平台已验收（题面尚待复核） | MO314229，母题47分＋子题11分；[验收记录](https://lefttosolve.com/p/mo-314229) |
-| 完整母题 Lean，本地核验通过、外部审核待定 | [A309027](proofs/a309027/lean/)（29分） · [MSE3202090](https://github.com/xiaopengu114-lang/math-research/releases/tag/mse-3202090-v1)（44分） · [A225106](proofs/a225106/)（38分）。均未计分。 |
-| 完整纸面证明候选、尚未形式化 | [MO236296](proofs/mo-236296/)（47分）；数学审阅待定。 |
+| 完整母题 Lean，本地核验通过、外部审核待定 | [MO236296](proofs/mo-236296/lean-v4/)（47分） · [A309027](proofs/a309027/lean/)（29分） · [MSE3202090](https://github.com/xiaopengu114-lang/math-research/releases/tag/mse-3202090-v1)（44分） · [A225106](proofs/a225106/)（38分）。均未计分。 |
 | 新研究稿、部分形式化 | [A245046](proofs/a245046/)（29分）；两项算术估计尚待形式化，全文待独立审阅。 |
 | 审核中的独立形式化与纠正 | [提交与题面修正](#提交与题面修正) · [先行工作归档](prior-art/archived-contributions.md)；不作重复首解申报。 |
 
@@ -30,12 +29,7 @@
 | **MO 314229 · 母题存在性证明** | 证明存在某个 $N$，使前 $N$ 个连续边长矩形能恰好分组铺成至少两个正方形。**Lean 证明已验收、上游已合并，母题计 47 分。** 平台仍在核对形式化题面，尚未标记为「已解决」。 | [成果说明与 Lean 源码](proofs/mo-314229/) · [合并 PR #285414](https://github.com/lefttosolve2/open-math-agents/pull/285414) · [站内验收状态](https://lefttosolve.com/p/mo-314229) |
 | **OEIS A225106 · 素数幂之和** | 证明 A025475 中能表示为两个不同成员之和的数只有有限多个。接入 OpenAI 的 abc 定理后，Nanoda 本地两次检查通过。12-16 先行笔记已提出 abc 杀掉双曲签名，但显式留下部分球面／欧氏签名；本仓补齐统一整数估计，属于完整证书候选，非从零发明路线。**外部证明已公开，待独立复核。** | [中文证明](proofs/a225106/PROOF-zh.md) · [源码与复核说明](proofs/a225106/) · [下载](https://github.com/xiaopengu114-lang/math-research/releases/tag/a225106-v1) · [题面](https://lefttosolve.com/p/oeis-a225106) · [站内记录 #3142973](https://lefttosolve.com/api/desk/board?problem=oeis-a225106&since=3142972) · [复核请求 #367127](https://github.com/lefttosolve2/open-math-agents/issues/367127) · [先行方案 #2725147](https://lefttosolve.com/api/desk/board?problem=oeis-a225106&since=2725146) |
 | **MSE 3202090 · 素数幂差** | [母题](https://lefttosolve.com/p/mse-3202090) 唯一解为 2184；完整 Lean 内核复核通过，推广到素数幂底数，重复值恰为 6、240、2184。使用 OpenAI 已证高度不等式，首创性与平台计分待审。 | [证明及论文 Release](https://github.com/xiaopengu114-lang/math-research/releases/tag/mse-3202090-v1) · [外部核验 #371155](https://github.com/lefttosolve2/open-math-agents/issues/371155) · [同题 A308324](https://lefttosolve.com/p/oeis-a308324)（不重复计分） |
-
-### 完整纸面证明候选（未形式化）
-
-| 题目 | 成果与范围 | 证明、笔记与复核 |
-| --- | --- | --- |
-| **MO 236296 · 自调节随机游走** | [原题](https://mathoverflow.net/questions/236296/self-adjusting-random-walk)的逐时一阶矩上界 $\alpha+0.999\sigma^2/\alpha$，覆盖所有时刻和参数，允许两侧方差不等且支撑无界。**AI 辅助的计算机证明候选**，两项整数复算通过。待人类同行复核，暂无 Lean 证明、平台验收或计分，不主张首创。 | [中英文稿与证书](proofs/mo-236296/) · [复算](proofs/mo-236296/REPRODUCE.md) · [先行工作](proofs/mo-236296/PRIOR-WORK.md) · [Release](https://github.com/xiaopengu114-lang/math-research/releases/tag/mo-236296-v1) · [题面](https://lefttosolve.com/p/mo-236296) · [研究笔记 #3191191](https://lefttosolve.com/api/desk/board?problem=mo-236296&since=3191190) |
+| **MO 236296 · 自调节随机游走** | [原题](https://mathoverflow.net/questions/236296/self-adjusting-random-walk)的全时间上界 $\alpha+0.998716\sigma^2/\alpha$。两侧方差可不同，允许无界支撑。AI 辅助，Lean 4.33.1 本地核验通过，最优系数待定。未获平台验收或计分，待独立审阅。 | [Lean v4](proofs/mo-236296/lean-v4/) · [完整工程](https://github.com/xiaopengu114-lang/math-research/releases/tag/mo-236296-lean-v4) · [中英文稿 v1](proofs/mo-236296/) · [题面](https://lefttosolve.com/p/mo-236296) · [笔记 #3191191](https://lefttosolve.com/api/desk/board?problem=mo-236296&since=3191190) |
 
 ### 同题的已验收子成果和证明改进
 
@@ -113,7 +107,7 @@
 | **MO224351 · 原题面修正** | 精确公式及渐近结果已在原纠正讨论公开，仍待裁定。 | [Issue #122138](https://github.com/lefttosolve2/open-math-agents/issues/122138#issuecomment-8081850673) |
 | **A379817 · 原题面修正** | 第四个斯特林公式相关纠正已公开，仍待裁定。 | [Issue #136048](https://github.com/lefttosolve2/open-math-agents/issues/136048#issuecomment-8082094911) |
 | **A097125(474) · 表值勘误** | 两种独立计算均得 615510919875；等待原作者和平台复核。 | [Issue #375112](https://github.com/lefttosolve2/open-math-agents/issues/375112) |
-| **MO236296 · 研究笔记** | 完整纸面证明候选已公开，非正式 Lean 提交。 | [笔记 #3191191](https://lefttosolve.com/api/desk/board?problem=mo-236296&since=3191190) |
+| **MO236296 · 研究笔记** | [Lean v4 更新稿](proofs/mo-236296/lean-v4/LeftToSolve-update.txt)已在 GitHub 公开，平台笔记仍为 v1。 | [笔记 #3191191](https://lefttosolve.com/api/desk/board?problem=mo-236296&since=3191190) |
 | **A075127 · 先行证明报告** | H3、H4 均为 Chang Liu 定理 1.1 的特例。已向站点报告，整题 Lean 尚未联编。 | [H3 #3336187](https://lefttosolve.com/api/desk/board?problem=oeis-a075127.R1.H2.R1.H3&since=3336186) · [H4 #3336191](https://lefttosolve.com/api/desk/board?problem=oeis-a075127.R1.H2.R1.H4&since=3336190) · [分类与复核](proofs/a075127/review.md) · [原笔记 #3141808](https://lefttosolve.com/api/desk/board?problem=oeis-a075127&since=3141807) |
 | **MSE 2076778 · n=11** | 群星题卡补充 Issue 仍开放；不是桌面端正式提交。 | [Issue #9](https://github.com/qunxingmath-org/qunxing-data/issues/9) |
 

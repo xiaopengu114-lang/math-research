@@ -1,0 +1,5 @@
+PASS walkLaw and Target match the two pinned body digests
+PASS exact comparison to upstream Git blob 043c7a14f24cbac38e972617d39578a1bea53845
+PASS H1 and H2 match their pinned bodies
+PASS direct comparison of H1 and H2 with upstream reduction
+Both type tests present. Replay MO236296Kernel.lean to check them in Lean.
