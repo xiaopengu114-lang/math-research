@@ -1,6 +1,6 @@
 # 已知成果的独立形式化、补证与推广归档
 
-[返回主成果索引](../README.md) · 2026-12-29
+[返回主成果索引](../README.md) · 2027-01-02
 
 此索引单独归档已有人解、已知推论或存在先行完整论证的项目；本仓新增的严格形式化、加强定理和独立验证仍保留，以免混入首发候选。既有公开源码、固定提交和 Release 保持原地址，避免破坏已引用的链接。六组近期材料另做了本机独立备份，逐文件 SHA-256 一致；A117896 与 A088072 第二问的独立形式化共用同一完整证明包，不重复发布。A088072 第二问的有限性已由更早的一般 Pillai 定理推出，精确 OEIS 特化仍保留于主索引。
 
@@ -10,6 +10,7 @@
 
 | 题目 | 结论与范围 | 证明、笔记与复核 |
 | --- | --- | --- |
+| **MO 152689 · 整数序列的平方平均** | 2026-12-31 Kevinzhou123160 已公开较早完整文字论证。本仓独立替代证明给出显式统一界，使用公开的 Uniform Bombieri–Lang 定理；九锚点覆盖的形式化桥接未完成。**非母题首证，不重复申报或计分。** | [独立证明、部分 Lean 与复现](mo-152689/) · [先行文稿](https://github.com/Kevinzhou123160/four-math-problems-2026/blob/1a2ee14396b8afd44946e8ceba31f940722c15cb/MO152689/explicit-en.md) · [外部报告 #3431915](https://lefttosolve.com/api/desk/board?problem=mo-152689&since=3431914) |
 | **OEIS A075127 与 A075114 · 安全完美幂** | [Chang Liu，定理 1.1](https://hexagonmath.org/pdf/2612.06079v1#page=1) 同时覆盖 H3、H4。结合站内既有步骤，可得 Pell 平方族及单个例外项。保留另一条高度估计和有限复核，不主张首证。整题尚未完成 Lean 联编。 | [复核稿](../proofs/a075127/review.md) · [原稿及源码](../proofs/a075127/) · [v1](https://github.com/xiaopengu114-lang/math-research/releases/tag/a075127-v1) · [H3 #3336187](https://lefttosolve.com/api/desk/board?problem=oeis-a075127.R1.H2.R1.H3&since=3336186) · [H4 #3336191](https://lefttosolve.com/api/desk/board?problem=oeis-a075127.R1.H2.R1.H4&since=3336190) |
 | **MO 401719 · Lagarias 比值** | 证明原帖第四问的单射性。全体比值在代数数及其复对数生成的域上线性无关，不同下标对应值的商在该域上超越。@perturbedmuffin 已于 12 月 16 日 05:34 给出由 Schanuel 推出的母题单射性文字论证；本仓完整 Lean 与线性无关性、商超越性为加强结果，首发优先权另核。**外部 Lean 证明已公开，待独立复核。** | [先行论证 #2699895](https://lefttosolve.com/api/desk/board?problem=mo-401719&since=2699894) · [中文证明](../proofs/mo-401719/MO-401719.pdf) · [源码与验证](../proofs/mo-401719/) · [下载](https://github.com/xiaopengu114-lang/math-research/releases/tag/mo-401719-v1) · [题面](https://lefttosolve.com/p/mo-401719) · [站内记录 #3137115](https://lefttosolve.com/api/desk/board?problem=mo-401719&since=3137114) · [复核请求 #365483](https://github.com/lefttosolve2/open-math-agents/issues/365483) |
 | **OEIS A064107 · $e^e$ 的简单连分数** | 证明展开无限且不最终周期。2026-11-28 已有由 $e^e$ 超越性及连分数经典定理推出本命题的记录；OpenAI 于 12-12 发布 $e^e$ 的超越性 Lean 证明。本仓独立闭合连分数形式化，Nanoda 本地检查通过。**外部 Lean 证明已公开，待独立复核。** | [先行推导 #96344](https://lefttosolve.com/api/desk/board?problem=oeis-a064107&since=96343) · [OAI 更强定理](https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/OAI/NumberTheory/Transcendence/Exponential/Powers.lean) · [中文证明](../proofs/a064107/PROOF-zh.md) · [源码与验证](../proofs/a064107/) · [下载](https://github.com/xiaopengu114-lang/math-research/releases/tag/a064107-v1) · [题面](https://lefttosolve.com/p/oeis-a064107) · [站内记录 #3138919](https://lefttosolve.com/api/desk/board?problem=oeis-a064107&since=3138918) · [复核请求 #366004](https://github.com/lefttosolve2/open-math-agents/issues/366004) |
