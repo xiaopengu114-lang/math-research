@@ -1,0 +1,2 @@
+'TriangleKernel.complete' does not depend on any axioms
+'MO450771.finite' depends on axioms: [propext, Classical.choice, Quot.sound]

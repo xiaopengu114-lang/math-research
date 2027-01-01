@@ -1,0 +1,75 @@
+MO450771 | Local verification | 2027-01-01
+
+Exact statement: ∀ n k : ℕ, n.factorial + 1 = k * (k + 1) / 2 → n.factorial + 1 = 3
+Canonical local result: OMA.solution in TriangleMain.lean.
+
+Lean 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52
+Mathlib: d13f23b723b8a846827a245b89c10fc7d3f11612
+OpenAI/math: 25d68c071b4859f800ddbe07a3d51f37830104d2
+Tariolle/brocard-ramanujan: 6522ae7557925a0ee732793bb2fca1a327e5e451
+
+The existing verified434 cache is the earlier, locally checked OAI source bundle associated with the OpenAI revision above. This run copied its compiled OAI files into a local overlay, avoiding a new toolchain or Mathlib download, and compiled DegreeSix and DegreeSixBound, which were missing. The published Tariolle source uses the same Lean and Mathlib pins but a different OpenAI revision. The application was recompiled on the existing local OpenAI revision, not claimed as an exact replay of the earlier Tariolle upstream pins. The normalized 806-source comparison is in source/oai-pinned-blobs.txt. The new application's dependency-closure audit uses Audit.lean at trust level 0.
+
+54/54 new compilation modules passed: 2 OAI modules, 9 analytic/reduction/application modules, and 43 kernel-certificate modules. (TriangleKernel.Base, Part00..Part40, Certificate count as 43.)
+All 41 certificate parts were generated again for 8*n!+9, covering n=3 through 999999 inclusive.
+No additional axioms; no proof gap in the exact local target. The external Left to Solve checker, its pinned environment, and upload/claim workflows were not invoked.
+The independent polygonal extension is not formally verified in Lean; it uses Hotta's Proposition 4.2 and the explicit Rosser–Schoenfeld estimates, plus exact modular and integer computations.
+
+Selected actual compiler output:
+
+[LowJets.log]
+'OAI.NumberTheory.Beal.Cyclic.Brocard.jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.Beal.Cyclic.Brocard.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[HeightBridge.log]
+'OAI.NumberTheory.Beal.Cyclic.Brocard.oriented_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.Beal.Cyclic.Brocard.height_of_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[TriangleReduction.log]
+'MO450771.discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO450771.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO450771.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[TrianglePrimeBook.log]
+'OAI.NumberTheory.Beal.Cyclic.Brocard.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[TriangleEndpoint.log]
+'triangle_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[TriangleKernelSound.log]
+'_private.TriangleKernelSound.0.TriangleKernel.checked' does not depend on any axioms
+'TriangleKernel.Cert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[TriangleKernel.Certificate.log]
+'TriangleKernel.complete' does not depend on any axioms
+
+[TriangleFinite.log]
+'TriangleKernel.complete' does not depend on any axioms
+'MO450771.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[TriangleBound.log]
+'OAI.NumberTheory.Beal.Spectral.inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO450771.triangle_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO450771.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[TriangleMain.log]
+OMA.solution (n k : ℕ) : n.factorial + 1 = k * (k + 1) / 2 → n.factorial + 1 = 3
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Fresh kernel audit]
+Completed.
+Dependency closure contains 120876 declarations and 94619 theorems
+Axioms [Quot.sound, Classical.choice, propext]
+OAI source modules represented in closure 785 (21599 declarations)
+Dependency present OAI.NumberTheory.Beal.Cyclic.global_of_spectral
+Dependency present OAI.NumberTheory.Beal.Spectral.inequality
+Dependency present OAI.NumberTheory.Beal.Cyclic.localBridge
+Dependency present OAI.NumberTheory.Beal.Cyclic.Brocard.height_of_global
+Dependency present OAI.NumberTheory.Beal.Cyclic.Brocard.pair_bound
+Dependency present MO450771.bounded
+Dependency present MO450771.finite
+Dependency present TriangleKernel.complete
+Starting kernel replay from the empty environment at trust level 0
+Fresh kernel accepted OMA.solution
+
+Bundled OpenAI source import closure: 807 modules, selected from the pinned local source checkout. The optional --fresh-oai source rebuild is documented and is not claimed as performed in this run.

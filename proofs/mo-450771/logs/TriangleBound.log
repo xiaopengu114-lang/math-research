@@ -1,0 +1,3 @@
+'OAI.NumberTheory.Beal.Spectral.inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO450771.triangle_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO450771.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]

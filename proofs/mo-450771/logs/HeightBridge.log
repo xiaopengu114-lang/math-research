@@ -1,0 +1,2 @@
+'OAI.NumberTheory.Beal.Cyclic.Brocard.oriented_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.Beal.Cyclic.Brocard.height_of_global' depends on axioms: [propext, Classical.choice, Quot.sound]

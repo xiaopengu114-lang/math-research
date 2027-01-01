@@ -1,0 +1,2 @@
+'_private.TriangleKernelSound.0.TriangleKernel.checked' does not depend on any axioms
+'TriangleKernel.Cert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]

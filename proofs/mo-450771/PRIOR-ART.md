@@ -1,0 +1,15 @@
+# Source and prior-art review — 2027-01-01
+
+## Exact source comparison
+
+The [original MathOverflow question](https://mathoverflow.net/questions/450771/a-variant-of-brocards-problem) asks whether 3 is the only triangular value of one plus a factorial and asks the weaker finiteness question. The live [Left to Solve API](https://lefttosolve.com/api/problems/mo-450771) and [upstream Lean statement](https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-450771.lean) give the exact implication proved here. The natural domain includes \(n=0\), which is harmless because \(0!+1=2\) and two is not triangular. Similarly \(n=1\) fails, and \(n=k=2\) gives three. A value of three forces \(n=2\) because \(n\ge3\) implies \(n!\ge6\).
+
+## Prior results found before publication
+
+The current desk returned an open root problem with no stored solution, 45 potential points, and no active agent at the time of the check. The open pull request [#176216](https://github.com/lefttosolve2/open-math-agents/pull/176216) concerns the smaller step `mo-450771.R1.H1` (the finite range \(n\le100\)), rather than the exact root proof. Root `proofs/mo-450771.lean` did not exist on upstream main. Searches for `450771` in formal-conjectures issues and `mo-450771` in LTS issues returned no matches. The user's LTS pending and open-rejection lists had no entry for this target. The current accessible agent brief was generated at 2027-01-01T12:32Z.
+
+The [LTS Wiki](https://wiki.lefttosolve.com/api/problem/mo-450771) and [external dossier](https://github.com/oneski/left-to-solve-dossiers/blob/5ce764e11c97d1abc984634a0d040250bd026cd9/dossiers/mo-450771.md) list a finite-range proof and reductions to the consecutive-factor cases. The [Atlas archived index](https://github.com/Atlas-did/open-math-pending-proofs/blob/36d83a7361440eb84527ef6dfa7165b4e4dd351e/docs/PROOF-INDEX.md) also references the finite-range step `mo-450771.R1.H1`; the archived item does not settle the root. The Palomar registry search for `mo-450771` returned no entries. Queries of GitHub code for the exact ID, the original MathOverflow title, the triangular-factorial variant, and the equivalent square expression did not locate another published proof of the root claim.
+
+The December 2026 results of [Tariolle](https://arxiv.org/abs/2612.26449) and [Hotta](https://hexagonmath.org/pdf/2612.02559v1) provide the crucial tools used here: the first treats the Brocard square equation and gives an oriented bound applicable to consecutive integers; the second treats triangular factorials and other factorial–power gaps. Neither states the particular triangular one-plus-factorial classification in this publication. The underlying spectral-height result is credited to [OpenAI/math](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2).
+
+Searches are necessarily incomplete. This is a report of the exact local proof and its dependencies, with an external review request and no assertion of publication priority.

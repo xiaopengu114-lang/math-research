@@ -1,0 +1,13 @@
+Dependency closure contains 120876 declarations and 94619 theorems
+Axioms [Quot.sound, Classical.choice, propext]
+OAI source modules represented in closure 785 (21599 declarations)
+Dependency present OAI.NumberTheory.Beal.Cyclic.global_of_spectral
+Dependency present OAI.NumberTheory.Beal.Spectral.inequality
+Dependency present OAI.NumberTheory.Beal.Cyclic.localBridge
+Dependency present OAI.NumberTheory.Beal.Cyclic.Brocard.height_of_global
+Dependency present OAI.NumberTheory.Beal.Cyclic.Brocard.pair_bound
+Dependency present MO450771.bounded
+Dependency present MO450771.finite
+Dependency present TriangleKernel.complete
+Starting kernel replay from the empty environment at trust level 0
+Fresh kernel accepted OMA.solution

@@ -1,0 +1,9 @@
+triangle 8000 [2] last modulus 8123
+triangle 1000000 [2] last modulus 1000253
+polygon cutoff direct comparison 7000..7499: minimum margin > 33.92244190945493
+polygon cutoff monotone from 7500 margin > 8.329224445406167 derivative > 0.07563736155604489
+polygon cutoff monotone from 100000000 margin > 65365685.902778596 derivative > 0.7226575268815769
+large-r growth coefficient 207/4001 positive margin at 10000 136.55501434614476
+polygon paired scan 114308820503 modular survivors 464
+exact square discriminants [(2, 3, '2'), (3, 5, '7/3'), (3, 7, '2'), (4, 4, '5'), (4, 11, '25/9'), (4, 14, '5/2'), (5, 4, '11'), (6, 9, '103/7'), (6, 28, '103/13'), (6, 36, '7'), (7, 4, '71'), (8, 24, '61'), (9, 12, '1349/5')]
+solutions [(2, 3, 2), (3, 7, 2), (4, 4, 5), (5, 4, 11), (6, 36, 7), (7, 4, 71), (8, 24, 61)]

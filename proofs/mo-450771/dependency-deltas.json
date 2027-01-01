@@ -1,0 +1,383 @@
+{
+  "LowJets.lean": {
+    "source": "LowJets.lean",
+    "before": "e438aa016715479ca5b2673182397651e067a5e3e67aa01887585b9d3d94f8e0",
+    "after": "e438aa016715479ca5b2673182397651e067a5e3e67aa01887585b9d3d94f8e0",
+    "edits": []
+  },
+  "HeightBridge.lean": {
+    "source": "HeightBridge.lean",
+    "before": "2ccdb51a59f57b755fd55257c188835c326263cc4f908b829f12d669fba66e77",
+    "after": "2ccdb51a59f57b755fd55257c188835c326263cc4f908b829f12d669fba66e77",
+    "edits": []
+  },
+  "TrianglePrimeBook.lean": {
+    "source": "PrimeBook.lean",
+    "before": "e5494e4ef86341538dd973dc75a0f19e99de04190797637781b5d5f66933b790",
+    "after": "560dafb3e7cfb4a515d7026c144b56e360c6e987e0d74c17d2e1bd5a549b87b2",
+    "edits": [
+      [
+        0,
+        0,
+        [
+          "/- Adapted from Tariolle, PrimeBook.lean, revision 6522ae7557925a0ee732793bb2fca1a327e5e451. -/\n"
+        ]
+      ],
+      [
+        17,
+        20,
+        [
+          "lemma val_mul (h : PrimitiveSum A J 1) (hf : 2 * n.factorial = 9 * (A * J)) (p : ℕ) :\n",
+          "    n.factorial.factorization p + (if p = 2 then 1 else 0) =\n",
+          "    (if p = 3 then 2 else 0) + (A.factorization p + J.factorization p) := by\n"
+        ]
+      ],
+      [
+        22,
+        25,
+        [
+          "  have hv := congrArg (fun m : ℕ => m.factorization p) hf\n",
+          "  rw [Nat.factorization_mul (by decide) (Nat.factorial_ne_zero n),\n",
+          "      Nat.factorization_mul (by decide) (mul_ne_zero ha hj),\n",
+          "      Nat.factorization_mul ha hj, show 9 = 3^2 from rfl,\n",
+          "      Nat.prime_three.factorization_pow, Nat.prime_two.factorization] at hv\n",
+          "  simpa [Finsupp.single_apply, eq_comm, add_comm] using hv\n"
+        ]
+      ],
+      [
+        33,
+        35,
+        [
+          "lemma small_vals (hn : 21 ≤ n) (h : PrimitiveSum A J 1)\n",
+          "    (hf : 2 * n.factorial = 9 * (A * J)) :\n"
+        ]
+      ],
+      [
+        38,
+        41,
+        [
+          "  have h3 := fac_ge (n:=n) (k:=7) Nat.prime_three (by omega)\n",
+          "  have e2 := val_mul h hf 2\n",
+          "  have e3 := val_mul h hf 3\n",
+          "  norm_num at e2 e3\n"
+        ]
+      ],
+      [
+        43,
+        45,
+        [
+          "lemma prime_cost (hn : 21 ≤ n) (h : PrimitiveSum A J 1)\n",
+          "    (hf : 2 * n.factorial = 9 * (A * J)) (p : Nat.Primes) :\n"
+        ]
+      ],
+      [
+        54,
+        54,
+        [
+          "    have pne2 : p.val ≠ 2 := by omega\n",
+          "    have pne3 : p.val ≠ 3 := by omega\n",
+          "    simp [pne2,pne3] at aux\n"
+        ]
+      ],
+      [
+        64,
+        65,
+        [
+          "    have pne3 : p.val ≠ 3 := by\n",
+          "      intro pe\n",
+          "      have hh := (small_vals hn h hf).2\n",
+          "      rw [pe] at h1\n",
+          "      omega\n",
+          "    simp [pne, pne3, h1] at aux\n"
+        ]
+      ],
+      [
+        93,
+        95,
+        [
+          "lemma pair_cost (hn : 21 ≤ n) (h : PrimitiveSum A J 1)\n",
+          "    (hf : 2 * n.factorial = 9 * (A * J)) (p : Nat.Primes) :\n"
+        ]
+      ],
+      [
+        120,
+        122,
+        [
+          "    (hn : 21 ≤ n) (h : PrimitiveSum A J 1)\n",
+          "    (hf : 2 * n.factorial = 9 * (A * J)) :\n"
+        ]
+      ]
+    ]
+  },
+  "TriangleEndpoint.lean": {
+    "source": "BrocardEndpoint.lean",
+    "before": "c8d942574ee2e2ca8dfe27e075b73441e9bb8d3e9293b7f860b414b6ba880430",
+    "after": "8bce6971bc9fd05903ecbdda51aba75cd49fa045e3d60484e94d2e104699e6ee",
+    "edits": [
+      [
+        0,
+        0,
+        [
+          "/- Adapted from Tariolle, BrocardEndpoint.lean, revision 6522ae7557925a0ee732793bb2fca1a327e5e451. -/\n"
+        ]
+      ],
+      [
+        14,
+        15,
+        [
+          "private theorem triangle_fact_log (n : ℕ) :\n"
+        ]
+      ],
+      [
+        33,
+        34,
+        [
+          "private theorem triangle_log_primorial (n : ℕ) :\n"
+        ]
+      ],
+      [
+        43,
+        44,
+        [
+          "private theorem triangle_log_binomial (n : ℕ) :\n"
+        ]
+      ],
+      [
+        60,
+        62,
+        [
+          "theorem triangle_endpoint {n X : ℕ} (hn : 1000000 ≤ n) (hx : 0 < X)\n",
+          "    (hf : 2 * n.factorial = 9 * (X * (X+1))) :\n"
+        ]
+      ],
+      [
+        69,
+        70,
+        [
+          "  have hf' : 2 * (n.factorial:ℝ) = 9 * (X * ((X+1:ℕ):ℝ)) := by exact_mod_cast hf\n"
+        ]
+      ],
+      [
+        73,
+        76,
+        [
+          "  have h1 := triangle_fact_log n\n",
+          "  have hrelation := congrArg Real.log hf'\n",
+          "  rw [Real.log_mul (by norm_num) (by exact_mod_cast n.factorial_ne_zero),\n",
+          "    Real.log_mul (by norm_num) (mul_pos hxp hyp).ne',\n",
+          "    Real.log_mul hxp.ne' hyp.ne'] at hrelation\n"
+        ]
+      ],
+      [
+        77,
+        78,
+        [
+          "  have h3 : log 9 ≤ (3 : ℝ) := by beal_num\n",
+          "  have h4 : 0 ≤ log 2 := Real.log_nonneg (by norm_num)\n"
+        ]
+      ],
+      [
+        79,
+        80,
+        [
+          "    linarith only [h1,h2,h3,h4,hrelation]\n"
+        ]
+      ],
+      [
+        90,
+        92,
+        [
+          "  linarith only [hn', hxy, hyx, hmy, triangle_log_primorial n,\n",
+          "    triangle_log_binomial n, Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 3)]\n"
+        ]
+      ],
+      [
+        93,
+        94,
+        [
+          "#print axioms triangle_endpoint\n"
+        ]
+      ]
+    ]
+  },
+  "TriangleKernelSound.lean": {
+    "source": "KernelSound.lean",
+    "before": "972943a59788ab791135e7e6ec087ec22154c810596b228bfce7ae4ce5388c6c",
+    "after": "26a5d287c744e6c237285cb12d6b4817b291f773b011293804a9a200374c1b42",
+    "edits": [
+      [
+        0,
+        1,
+        [
+          "/- Adapted from Tariolle/brocard-ramanujan, revision 6522ae7557925a0ee732793bb2fca1a327e5e451. -/\n",
+          "import TriangleKernel.Base\n"
+        ]
+      ],
+      [
+        7,
+        10,
+        [
+          "   A digit produces w² ≡ -(8*n!+9) mod p with p prime, p ≡ 3 mod 4, w ≠ 0.\n",
+          "   A second square 8*n!+9 would make -1 a square modulo p. -/\n",
+          "namespace TriangleKernel\n"
+        ]
+      ],
+      [
+        52,
+        53,
+        [
+          "    (he : 8 * i.factorial + 9 = m^2) : False := by\n"
+        ]
+      ],
+      [
+        57,
+        58,
+        [
+          "  change (((8 * (i.factorial % bigM) + 9 + a*a) % p == 0) && (0 < a && a < p)) = true at h\n"
+        ]
+      ],
+      [
+        66,
+        67,
+        [
+          "    rw [Nat.cast_add,Nat.cast_add,Nat.cast_mul,hc,← Nat.cast_mul,← Nat.cast_add,he,Nat.cast_pow,Nat.cast_mul,← sq] at hh\n"
+        ]
+      ],
+      [
+        75,
+        76,
+        [
+          "      ∀ {i m : ℕ}, start ≤ i → i < stop → 8 * i.factorial + 9 ≠ m^2\n"
+        ]
+      ],
+      [
+        115,
+        116,
+        [
+          "end TriangleKernel\n"
+        ]
+      ],
+      [
+        117,
+        117,
+        [
+          "\n"
+        ]
+      ]
+    ]
+  },
+  "make_certificate.py": {
+    "source": "make_certificate.py",
+    "before": "b5251f03d17c0b18f6e9093cece072cbb19a877de4abf57c2fa69a1a6bc5d5dd",
+    "after": "c2099695f888d6ffe62d6f27a18509e937ee9a6e4137847f7bfdcf0ae0e42689",
+    "edits": [
+      [
+        0,
+        1,
+        [
+          "# Adapted from Tariolle/brocard-ramanujan, commit 6522ae7557925a0ee732793bb2fca1a327e5e451.\n",
+          "\"\"\"Generate modular certificate Lean files for MO450771 (3 <= n < 10^6).\n"
+        ]
+      ],
+      [
+        10,
+        11,
+        [
+          "START_N = 3\n"
+        ]
+      ],
+      [
+        31,
+        32,
+        [
+          "    out_dir = Path(\"TriangleKernel\")\n"
+        ]
+      ],
+      [
+        43,
+        44,
+        [
+          "The next 20 bits give a nonzero square root of the negative of 8*n!+9.\n"
+        ]
+      ],
+      [
+        45,
+        46,
+        [
+          "namespace TriangleKernel\n"
+        ]
+      ],
+      [
+        52,
+        53,
+        [
+          "  ((8*f + 9 + a*a) % p == 0) && (0 < a && a < p)\n"
+        ]
+      ],
+      [
+        63,
+        64,
+        [
+          "end TriangleKernel\n"
+        ]
+      ],
+      [
+        78,
+        79,
+        [
+          "            \"import TriangleKernel.Base\",\n"
+        ]
+      ],
+      [
+        81,
+        82,
+        [
+          "            \"namespace TriangleKernel\",\n"
+        ]
+      ],
+      [
+        92,
+        94,
+        [
+          "                    root = pow((-8*fact_mod - 9) % p, (p + 1) // 4, p)\n",
+          "                    if root and (root * root + 8*fact_mod + 9) % p == 0:\n"
+        ]
+      ],
+      [
+        115,
+        116,
+        [
+          "            \"end TriangleKernel\\n\"\n"
+        ]
+      ],
+      [
+        120,
+        121,
+        [
+          "        imports += f\"import TriangleKernel.Part{prefix}\\n\"\n"
+        ]
+      ],
+      [
+        125,
+        126,
+        [
+          "namespace TriangleKernel\n"
+        ]
+      ],
+      [
+        129,
+        130,
+        [
+          "end TriangleKernel\n"
+        ]
+      ],
+      [
+        140,
+        140,
+        [
+          "\n"
+        ]
+      ]
+    ]
+  }
+}

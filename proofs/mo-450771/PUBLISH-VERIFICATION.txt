@@ -1,0 +1,12 @@
+MO450771 — publication preparation, 2027-01-01
+
+Original local proof and fresh kernel audit completed successfully on Lean 4.34.1.
+Exact public reproduction check (executed against pinned Tariolle source):
+
+Generated 41 parts; final residue 822148691049087833959184931804743994976543573507262595469776492151481302255796039461823051648154824869500809158340571914624989183667380070178248106897897634735154462001803555339296174556205344
+PASS: 861 exact Lean/source file hashes checked (LF line endings)
+
+The 861 checks include the 807 OAI source modules, all local application and generated certificate source files, the audit source and the certificate generator. The recorded underlying proof already passed the full compile and empty kernel replay. The publication rebuild wrapper was tested through exact source materialization. It was not necessary to repeat the original lengthy proof compilation and audit merely to package these identical sources.
+
+Current LTS checker pin (read from formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53): leanprover/lean4:v4.33.1.
+Current LTS proof rule: one file with the given statement import plus Mathlib imports. The external package requires the multi-module OAI and Tariolle graph and Lean 4.34.1. No incompatible placeholder will be sent to the automatic checker. The publication requests independent validation of the complete external proof.
