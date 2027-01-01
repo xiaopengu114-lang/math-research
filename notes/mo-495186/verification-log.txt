@@ -1,0 +1,52 @@
+MO495186 independent replay
+2027-01-02T00:49:32.8786479+08:00
+
+Lean version
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+exit=0
+
+Python exact interval certificate
+alpha [0.268599895565789743494706939798, 0.268599895565789743494706939800] L [0.093262613036159187966424564730, 0.093262613036159187966424564732]
+return-table inequalities and all excluded steps 1..14 verified
+d,e,w,u,v: [0.07439958226315897397, 0.07439958226315897398] [0.04540114877631282155, 0.04540114877631282156] [0.01886303077300021398, 0.01886303077300021399] [0.01259571819737948328, 0.01259571819737948329] [0.01640271528946666913, 0.01640271528946666914]
+first 37 blocks: ABCBAAABAAABCBA ABCBAAABAAABCBA ABCBAAB
+original-paper mismatched rows: [21, 22, 28, 29]
+row 7 A [311, 322, 337, 348, 363, 374, 378]
+row 21 A [1037, 1048, 1063, 1074, 1089, 1100, 1104]
+row 22 A [1104, 1115, 1130, 1141, 1156, 1167, 1171]
+row 28 C [1454, 1465, 1476, 1480]
+row 29 B [1480, 1491, 1506, 1517, 1521]
+row 37 B [1897, 1908, 1923, 1934, 1938]
+first shift-793 indicator mismatch: 1145 1938
+exact triangle: (6, 25, 29)
+exact triangle: (31320, 104449, 108121)
+exact triangle: (52039230474, 283640722825, 326369344541)
+direct |st| at n=1078: [1.088364346086880537850456915673, 1.088364346086880537850456915674]
+all 1949 direct group-law classifications agree with rotation
+PASS
+exit=0
+
+PARI/GP exact curve calculations
+minimal coefficients = [1, 1, 1, -285, -438]
+conductor = 6135
+torsion = [4, [4], [[-8, 41]]]
+ellrank = [1, 1, 0, [[-57/4, 303/8]]]
+generator lookup = ["6135c1", [1, 1, 1, -285, -438], [[22, 56]]]
+z(2Q+U) = 43681/10900; v2 = -2
+PASS
+exit=0
+
+Lean theorem and axiom checks
+'MO495186Review.firstReturnFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO495186Review.firstReturnEleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO495186Review.firstReturnFifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO495186Review.firstReturnExhaustive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO495186Review.blockA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO495186Review.blockB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO495186Review.blockC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO495186Review.blockBoundaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO495186Review.originalRow21Error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO495186Review.shift793Mismatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
+
+PASS: all ten Lean theorems use only standard axioms; source has no sorry/admit/axiom.
