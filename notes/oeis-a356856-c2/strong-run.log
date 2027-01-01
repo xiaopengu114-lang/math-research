@@ -1,0 +1,86 @@
+Core masks: 52310 count types: 708
+Processed types 25 / 708 product types 170
+Processed types 50 / 708 product types 360
+Processed types 75 / 708 product types 530
+Processed types 100 / 708 product types 750
+Processed types 125 / 708 product types 930
+Processed types 150 / 708 product types 1100
+Processed types 175 / 708 product types 1330
+Processed types 200 / 708 product types 1520
+Processed types 225 / 708 product types 1710
+Processed types 250 / 708 product types 1780
+Processed types 275 / 708 product types 1780
+Processed types 300 / 708 product types 1792
+Processed types 325 / 708 product types 1828
+Processed types 350 / 708 product types 1852
+Processed types 375 / 708 product types 1876
+Processed types 400 / 708 product types 1900
+Processed types 425 / 708 product types 1930
+Processed types 450 / 708 product types 1966
+Processed types 475 / 708 product types 1966
+Processed types 500 / 708 product types 1966
+Processed types 525 / 708 product types 1966
+Processed types 550 / 708 product types 1996
+Processed types 575 / 708 product types 2032
+Processed types 600 / 708 product types 2038
+Processed types 625 / 708 product types 2050
+Processed types 650 / 708 product types 2080
+Processed types 675 / 708 product types 2092
+Processed types 700 / 708 product types 2092
+Processed types 708 / 708 product types 2092
+Euler products 50 / 2092
+Euler products 100 / 2092
+Euler products 150 / 2092
+Euler products 200 / 2092
+Euler products 250 / 2092
+Euler products 300 / 2092
+Euler products 350 / 2092
+Euler products 400 / 2092
+Euler products 450 / 2092
+Euler products 500 / 2092
+Euler products 550 / 2092
+Euler products 600 / 2092
+Euler products 650 / 2092
+Euler products 700 / 2092
+Euler products 750 / 2092
+Euler products 800 / 2092
+Euler products 850 / 2092
+Euler products 900 / 2092
+Euler products 950 / 2092
+Euler products 1000 / 2092
+Euler products 1050 / 2092
+Euler products 1100 / 2092
+Euler products 1150 / 2092
+Euler products 1200 / 2092
+Euler products 1250 / 2092
+Euler products 1300 / 2092
+Euler products 1350 / 2092
+Euler products 1400 / 2092
+Euler products 1450 / 2092
+Euler products 1500 / 2092
+Euler products 1550 / 2092
+Euler products 1600 / 2092
+Euler products 1650 / 2092
+Euler products 1700 / 2092
+Euler products 1750 / 2092
+Euler products 1800 / 2092
+Euler products 1850 / 2092
+Euler products 1900 / 2092
+Euler products 1950 / 2092
+Euler products 2000 / 2092
+Euler products 2050 / 2092
+Euler products 2092 / 2092
+Euler products: 2092
+0 interval floors 0.5480694938220616619312526 0.5480694938220616619312526
+1 interval floors 0.0000663760401695213664568 0.0000663760401695213664568
+2 interval floors 0.0000783993568357611521210 0.0000783993568357611521210
+3 interval floors 0.0001114077819638425502167 0.0001114077819638425502167
+4 interval floors 0.0000231619135764625104954 0.0000231619135764625104954
+5 interval floors 0.0000197069003657053086545 0.0000197069003657053086545
+6 interval floors 0.0000260936429122324546488 0.0000260936429122324546488
+7 interval floors 0.0000181433950262416186938 0.0000181433950262416186938
+8 interval floors 0.0000152590844292011602583 0.0000152590844292011602583
+9 interval floors 0.0000164403254924059091324 0.0000164403254924059091324
+coarse density lower/upper floors: 0.5480594938220616619312526 0.5484544822628330359619308
+sharpened density lower/upper floors: 0.5480644937720611619262526 0.5484494823128335359669308
+PASS: exact strong interval 0.5480594 < delta < 0.5484529

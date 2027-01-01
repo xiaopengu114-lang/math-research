@@ -1,0 +1,47 @@
+Local verification record, 2027-01-01
+
+Working runner:
+[local absolute path omitted]
+
+Lean --version (actual output):
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+Mathlib revision read from local lake-manifest.json:
+0df444a360eaa60ab8c11dca51a86af692955474
+Cache root:
+[local absolute path omitted]
+
+Command (from the staging workspace):
+lean DensityReduction.lean
+Final exit code: 0
+Actual final stdout:
+'A356856Audit.divisor_square_mod_eight_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A356856Audit.not_qualifies_mod_eight_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A356856Audit.generator_iff_prime_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A356856Audit.least_generator_not_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A356856Audit.density_exists_of_truncations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A356856Audit.exact_target_of_truncations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A356856Audit.tendsto_of_finite_approximations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A356856Audit.exact_target_of_short_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Command:
+python generate_lean_arithmetic.py
+lean FiniteArithmetic.lean
+Final exit code: 0
+Actual final stdout:
+'A356856Certificate.rows_checked' does not depend on any axioms
+'A356856Certificate.checked_integer_bounds' does not depend on any axioms
+
+Command:
+lean ErrorBounds.lean
+Final exit code: 0
+Actual final stdout:
+'A356856Audit.roundedProduct_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Compiler work log:
+- Initial all-Mathlib imports were slow and interrupted; targeted imports used thereafter.
+- Initial DensityReduction drafts had a decidability-instance mismatch for Finset.filter, an incorrect spelling of the square-one lemma, and missing p>=2 arithmetic. All corrected. The final check above exits 0. Earlier compiler-error placeholder axioms are absent from the final check.
+- The exact giant-integer Lean Euler product attempt was interrupted. The successful version verifies 165 smaller fixed-point product rows separately via kernel decide and then checks the integer interval bounds, including an explicit error budget.
+- OAI ERH v4.34.1 is not installed in the reused local v4.33.1 cache. Source and third-party verification were inspected; no local OAI kernel replay is claimed.
+- The complete statement OMA.S_oeis_a356856_c2.main is not a verified theorem in this package. DensityReduction's assumptions are explicitly visible in its statements. No complete proof was submitted to the Left to Solve checker.
+

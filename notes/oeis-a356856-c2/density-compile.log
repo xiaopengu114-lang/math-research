@@ -1,0 +1,8 @@
+'A356856Audit.divisor_square_mod_eight_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A356856Audit.not_qualifies_mod_eight_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A356856Audit.generator_iff_prime_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A356856Audit.least_generator_not_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A356856Audit.density_exists_of_truncations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A356856Audit.exact_target_of_truncations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A356856Audit.tendsto_of_finite_approximations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A356856Audit.exact_target_of_short_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
