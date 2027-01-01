@@ -12,7 +12,7 @@
 | --- | --- |
 | 平台已验收（题面尚待复核） | MO314229，母题47分＋子题11分；[验收记录](https://lefttosolve.com/p/mo-314229) |
 | 完整母题 Lean，本地核验通过、外部审核待定 | [MO236296](proofs/mo-236296/lean-v4/)（47分） · [A309027](proofs/a309027/lean/)（29分） · [MSE3202090](https://github.com/xiaopengu114-lang/math-research/releases/tag/mse-3202090-v1)（44分） · [A225106](proofs/a225106/)（38分） · [A245046 v2](proofs/a245046/)（29分） · [MO450771](proofs/mo-450771/)（45分）。均未计分。 |
-| 新研究稿、部分形式化 | [MO495186](notes/mo-495186/)：序列题完整纸面解，10 条关键定理 Lean；平台题面误述，未提交。 · [A356856-c2](notes/oeis-a356856-c2/)（29分）：相对素数密度区间，明确 ERH 外部输入；机检部分有限证书与归约，整题 Lean 未闭合。 |
+| 新研究稿（含部分形式化） | [MO500169](notes/mo-500169/)：有理系数分类及数域推广，独立复核通过，最广范围未闭合，无 Lean。 · [MO495186](notes/mo-495186/)：序列题完整纸面解，10 条关键定理 Lean；平台题面误述，未提交。 · [A356856-c2](notes/oeis-a356856-c2/)（29分）：相对素数密度区间，明确 ERH 外部输入；机检部分有限证书与归约，整题 Lean 未闭合。 |
 | 先行完整论证后的独立证明 | [MO152689](prior-art/mo-152689/)：替代论证与部分 Lean，不作母题首证申报。 |
 | 预印本与独立论文 | [论文与预印本索引](papers/README.md)：区分外部预印本、GitHub 稿及仍需独立审阅的定理。 |
 | 审核中的独立形式化与纠正 | [提交与题面修正](#提交与题面修正) · [先行工作归档](prior-art/archived-contributions.md)；不作重复首解申报。 |
@@ -68,6 +68,7 @@
 
 | 题目 | 成果与范围 | 证明、笔记与复核 |
 | --- | --- | --- |
+| **MO 500169 · Deuring 多项式函数方程** | 在有理系数、任意项数及变量数下给出完整同源类／扭曲／退化值充要分类，推广至任意数域有理权重、二次数域任意权重、任意数域非恒定参数与纯 CM 常值（剩余次数一约化）；高次数域一般非 CM 常值仍未解决。Sol 独立复核通过，42,546 组同源参数复算，尚无 Lean／平台验收，不计分。 | [研究笔记、引用与复现脚本](notes/mo-500169/) · [原题](https://mathoverflow.net/questions/500169/functional-equations-of-deuring-polynomial) · [平台题面审查 #348038](https://github.com/lefttosolve2/open-math-agents/issues/348038) |
 | **MO 311485 · 多项式倒数级数** | **Lean 已验证部分结果（v2）**。任意次数至少为 2 的不可约整系数多项式，其双边和在 $\mathbb Q(\pi)$ 上超越。整数反射对称时正向和也超越。另证无平方因子参数、所有偶次和两种符号整族代数独立。一般正向和仍待证明，研究已暂停。 | [中文证明](proofs/mo-311485/v2/PROOF-zh.md) · [论文](proofs/mo-311485/v2/paper.pdf) · [Lean 定理](proofs/mo-311485/v2/Results.lean) · [复验](proofs/mo-311485/v2/) · [题面](https://lefttosolve.com/p/mo-311485) |
 | **OEIS A178253 · R1.H1.R3.H1.R1** | 把该子题按最大负坐标的大小分成四个情形。**已合并的是归约**，四份叶子证明见下方待审记录。 | [归约 #228128](https://github.com/lefttosolve2/open-math-agents/pull/228128) · [本地检查与源码包](proofs/a178253-r1h1r3h1/) |
 | **MSE 2161989 · Pell 方程记录猜想** | 两份 Lean 归约已合并：原问题仍有明确未解义务，研究已暂停，**无新增计分**。 | [R2.H2.R1 #337849](https://github.com/lefttosolve2/open-math-agents/pull/337849) · [R2.H1.R2 #359246](https://github.com/lefttosolve2/open-math-agents/pull/359246) · [题面](https://lefttosolve.com/p/mse-2161989) |
