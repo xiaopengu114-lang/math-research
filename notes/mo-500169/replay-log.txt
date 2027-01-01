@@ -1,0 +1,8 @@
+Trace, reflection, and isogeny formula checks: {'trace and reflection': 14286, 'degree 2': 14208, 'degree 2 singular': 156, 'degree 3': 14130, 'degree 3 singular': 232, 'degree 4': 14208, 'degree 4 singular': 232}
+Cubic-field rank checks (every root, 15 columns): {'rational primes': 54, 'degree-one reductions': 80}
+Picard-Fuchs denominator clearing and block folding: 120 cases, 330 blocks, 330 nonzero boundary residuals
+Symbolic division-polynomial, Velu scaling, and degree-4 composition: PASS
+Exact Ore projector example: two operators, k=0,1, order <= 7: PASS
+ALL CHECKS PASSED
+Python 3.12.14
+SymPy 1.14.0
