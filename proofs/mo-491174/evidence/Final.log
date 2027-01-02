@@ -1,0 +1,17 @@
+Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Dependency HEAD 0ab1014590b54c25ad1ccee5bb29ad43281ac785
+SHA256 22B40C57CC7811847F60DFE3F0C8EF7D3536D5722B7DFD5C52D3003C064A4FB8 Final.lean
+OMA.S_mo_491174.main (f : ℕ → ℤ) :
+  (∀ (a b : ℕ), 0 < a → 0 < b → f (a * b) = f a + f b) →
+    (∀ (z : ℤ), ∃ m, 0 < m ∧ f m = z) → OMA.S_mo_491174.Balanced fun j => ∑ i ∈ Finset.Icc 1 j, f i
+OMA.R_mo_491174_R1.H2_proved : OMA.R_mo_491174_R1.H2
+'New.grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineElliott.Registration.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineElliott.fixed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.registered_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.separation_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.factors_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_mo_491174.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_mo_491174_R1.H2_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_EXIT_CODE=0

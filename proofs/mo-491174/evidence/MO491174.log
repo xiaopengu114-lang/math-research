@@ -1,0 +1,191 @@
+Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Dependency HEAD 0ab1014590b54c25ad1ccee5bb29ad43281ac785
+SHA256 6CDC7C3DC60314119C0AE5F99D81B3A1E34134C31094B3C9B0E6B05FF6F6F1BC MO491174.lean
+MO491174.lean:32:21: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+'MO491174Review.char_orthogonality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174Review.collision_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174Review.collision_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174Review.collision_bound_of_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174Review.vanishingWindowLimits_of_zero_correlations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174Review.vanishing_of_limsup_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174Review.R1_H2_of_window_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174Review.main_of_window_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO491174.lean:605:26: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'MO491174Elliott437.ordinary_ascFactorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174Elliott437.char_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174Elliott437.char_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174Elliott437.char_nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174Elliott437.char_finite_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174Elliott437.strong_char_correlations' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO491174.lean:743:6: warning: `Complex.exp_nat_mul` has been deprecated: Use `Complex.exp_natCast_mul` instead
+
+Hint: Replace the deprecated name:
+  Complex.exp_natC̲a̲s̲t̲_mul
+MO491174.lean:788:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'MO491174.finite_order_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.strong_or_static' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.static_to_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.strong_or_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.energy_is_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.window_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+def OMA.S_mo_491174.MainTarget : Prop :=
+∀ (f : ℕ → ℤ),
+  (∀ (a b : ℕ), 0 < a → 0 < b → f (a * b) = f a + f b) →
+    (∀ (z : ℤ), ∃ m, 0 < m ∧ f m = z) → OMA.S_mo_491174.Balanced fun j => ∑ i ∈ Finset.Icc 1 j, f i
+def OMA.R_mo_491174_R1.H2 : Prop :=
+∀ (q : ℕ),
+  1 < q →
+    ∀ (g : ℕ → ZMod q),
+      (∀ (a b : ℕ), 0 < a → 0 < b → g (a * b) = g a + g b) →
+        (∃ m, 0 < m ∧ g m = 1) →
+          {p | Nat.Prime p ∧ g p ≠ 0}.Infinite →
+            ∀ (ε : ℝ),
+              0 < ε →
+                ∃ H,
+                  0 < H ∧
+                    ∀ᶠ (N : ℕ) in Filter.atTop,
+                      ↑N * ↑H +
+                          2 *
+                            ∑ j ∈ Finset.range H,
+                              (↑H - (↑j + 1)) * ↑{t ∈ Finset.range N | g ((t + 1).ascFactorial (j + 1)) = 0}.card ≤
+                        ↑N * ↑H ^ 2 * (1 / ↑q + ε)
+'MO491174.checkMain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.checkH2' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO491174.mother_reduction (ordinary : RegisteredOrdinary) (gap : FixedGap) (sparse : SparseInput) :
+  OMA.S_mo_491174.MainTarget
+MO491174.h2_reduction (ordinary : RegisteredOrdinary) (gap : FixedGap) (sparse : SparseInput) : OMA.R_mo_491174_R1.H2
+'MO491174.factorial_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.sparse_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.per_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.mother_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.h2_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.mixed_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.mixed_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.cross_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.gap_specialization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.approx_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.approx_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.approx_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.periodic_av' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.block_av_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO491174.lean:1704:12: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+MO491174.lean:1704:12: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'MO491174.block_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.asc_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.total_mass_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.uniform_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.sparse_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO491174.sparse_correlations {b : ℕ → ℂ} (hm : CM b) (hu : ∀ (n : ℕ), 0 < n → ‖b n‖ = 1) (hs : SparseCharacter b) :
+  ∃ L, Correlations b L
+MO491174.mother_of_local (ordinary : RegisteredOrdinary) (ext : GapAfterGRH) (hloc : LocalInput) :
+  OMA.S_mo_491174.MainTarget
+MO491174.H2_of_local (ordinary : RegisteredOrdinary) (ext : GapAfterGRH) (hloc : LocalInput) : OMA.R_mo_491174_R1.H2
+'MO491174.sparse_correlations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.sparse_from_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.mother_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.H2_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO491174.mother_of_finite (ordinary : RegisteredOrdinary) (ext : GapAfterGRH) (hf : FiniteInput) :
+  OMA.S_mo_491174.MainTarget
+MO491174.H2_of_finite (ordinary : RegisteredOrdinary) (ext : GapAfterGRH) (hf : FiniteInput) : OMA.R_mo_491174_R1.H2
+'MO491174.table_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.local_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.mother_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.H2_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.strict_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.pair_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.repeated_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.crt_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.sum_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.aggregate_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO491174.lean:2288:10: warning: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.
+'MO491174.av_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.fiber_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.pairCost_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.local_of_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.residue_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.residue_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.independent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO491174.targets_of_factors (ordinary : RegisteredOrdinary) (ext : GapAfterGRH) (h : FactorInput) :
+  OMA.S_mo_491174.MainTarget ∧ OMA.R_mo_491174_R1.H2
+'MO491174.bound_of_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.local_of_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.targets_of_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.principal_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.fixed_of_arch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.targets_arch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.away_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.from_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.sum_error_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.mul_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.Law.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.Law.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.Law.cycle_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.Law.cycle_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.Law.cycle_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.Law.cycle_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.wt_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.split_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.wt_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.primitive_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.split_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.loc_cm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.loc_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.loc_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.loc_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.primitive_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.nontrivial_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO491174.lean:3147:12: warning: This simp argument is unused:
+  norm_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [c, hu i hi, h.unit i hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MO491174.lean:3193:34: warning: This simp argument is unused:
+  norm_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [z, hu p hp.pos, hξ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'MO491174.finish_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.split_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.split_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.split_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.split_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.weight_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.factors_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.factor_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+MO491174.factors_proved : FactorInput
+MO491174.sparse_proved : SparseInput
+MO491174.via_external (ordinary : RegisteredOrdinary) (ext : GapAfterGRH) :
+  OMA.S_mo_491174.MainTarget ∧ OMA.R_mo_491174_R1.H2
+MO491174.via_arch14 (ordinary : RegisteredOrdinary) (ext : Arch14) : OMA.S_mo_491174.MainTarget ∧ OMA.R_mo_491174_R1.H2
+'MO491174.split_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.factors_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.local_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.sparse_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.via_external' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO491174.via_arch14' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_EXIT_CODE=0

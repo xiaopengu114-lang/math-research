@@ -1,0 +1,62 @@
+2027-01-02T14:43:40.1049923+08:00 tracked=4513 olean=555 remaining=3958
+AffineElliott.Model True
+AffineElliott.SmallGap False
+AffineGRH.New.Main False
+AffineElliott.AsymptoticElliott False
+ElliottSolution False
+2027-01-02T14:44:21.2450304+08:00 tracked=4513 olean=582 remaining=3931
+AffineElliott.Model True
+AffineElliott.SmallGap False
+AffineGRH.New.Main False
+AffineElliott.AsymptoticElliott False
+ElliottSolution False
+2027-01-02T14:45:51.3910366+08:00 tracked=4513 olean=639 remaining=3874
+AffineElliott.Model True
+AffineElliott.SmallGap False
+AffineGRH.New.Main False
+AffineElliott.AsymptoticElliott False
+ElliottSolution False
+2027-01-02T14:50:20.9659132+08:00 tracked=4513 olean=807 remaining=3706
+AffineElliott.Model True
+AffineElliott.SmallGap False
+AffineGRH.New.Main False
+AffineElliott.AsymptoticElliott False
+ElliottSolution False
+2027-01-02T14:55:24.5305428+08:00 tracked=4513 olean=1083 remaining=3430
+2027-01-02T15:00:19.3027549+08:00 tracked=4513 olean=1290 remaining=3223
+2027-01-02T15:05:13.0253132+08:00 tracked=4513 olean=1521 remaining=2992
+2027-01-02T15:10:12.4211657+08:00 tracked=4513 olean=1697 remaining=2816
+2027-01-02T15:15:06.3019791+08:00 tracked=4513 olean=1910 remaining=2603
+2027-01-02T15:20:01.5301581+08:00 tracked=4513 olean=2083 remaining=2430
+2027-01-02T15:25:00.9625779+08:00 tracked=4513 olean=2234 remaining=2279
+2027-01-02T15:29:56.2133316+08:00 tracked=4513 olean=2384 remaining=2129
+2027-01-02T15:34:51.3133458+08:00 tracked=4513 olean=2506 remaining=2007
+2027-01-02T15:39:59.4356771+08:00 tracked=4513 olean=2638 remaining=1875
+2027-01-02T15:44:53.2186961+08:00 tracked=4513 olean=2783 remaining=1730
+2027-01-02T15:49:47.4724144+08:00 tracked=4513 olean=2957 remaining=1556
+2027-01-02T15:54:45.6088506+08:00 tracked=4513 olean=3164 remaining=1349
+2027-01-02T15:59:40.5184902+08:00 tracked=4513 olean=3315 remaining=1198
+2027-01-02T16:04:35.5392139+08:00 tracked=4513 olean=3399 remaining=1114
+2027-01-02T16:09:44.3495107+08:00 tracked=4513 olean=3480 remaining=1033
+2027-01-02T16:14:39.9849986+08:00 tracked=4513 olean=3506 remaining=1007
+2027-01-02T16:19:34.9752943+08:00 tracked=4513 olean=3579 remaining=934
+2027-01-02T16:24:33.4204275+08:00 tracked=4513 olean=3658 remaining=855
+2027-01-02T16:29:29.0083154+08:00 tracked=4513 olean=3725 remaining=788
+2027-01-02T16:34:24.2698796+08:00 tracked=4513 olean=3800 remaining=713
+2027-01-02T16:39:22.8581664+08:00 tracked=4513 olean=3874 remaining=639
+2027-01-02T16:44:18.6362273+08:00 tracked=4513 olean=3950 remaining=563
+2027-01-02T16:49:14.2595000+08:00 tracked=4513 olean=4022 remaining=491
+2027-01-02T16:54:20.7426441+08:00 tracked=4513 olean=4081 remaining=432
+2027-01-02T16:59:16.7698558+08:00 tracked=4513 olean=4131 remaining=382
+2027-01-02T17:02:26.8915090+08:00 tracked=4513 olean=4148 remaining=365
+2027-01-02T17:07:54.1812340+08:00 tracked=4513 olean=4150 remaining=363
+2027-01-02T17:13:00.3033850+08:00 tracked=4513 olean=4281 remaining=232
+2027-01-02T17:17:57.1664691+08:00 tracked=4513 olean=4368 remaining=145
+2027-01-02T17:22:52.1109596+08:00 tracked=4513 olean=4449 remaining=64
+2027-01-02T17:27:42.2099822+08:00 tracked=4513 olean=4513 remaining=0
+2027-01-02T17:36:07.3982738+08:00 tracked=4513 olean=4513 remaining=0
+AffineElliott.Model True
+AffineElliott.SmallGap True
+AffineGRH.New.Main True
+AffineElliott.AsymptoticElliott True
+ElliottSolution True

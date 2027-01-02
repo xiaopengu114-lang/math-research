@@ -11,7 +11,7 @@
 | 核验阶段 | 题目及入口 |
 | --- | --- |
 | 平台已验收（题面尚待复核） | MO314229，母题47分＋子题11分；[验收记录](https://lefttosolve.com/p/mo-314229) |
-| 完整母题 Lean，本地核验通过、外部审核待定 | [MO236296](proofs/mo-236296/lean-v4/)（47分） · [A309027](proofs/a309027/lean/)（29分） · [MSE3202090](https://github.com/xiaopengu114-lang/math-research/releases/tag/mse-3202090-v1)（44分） · [A225106](proofs/a225106/)（38分） · [A245046 v2](proofs/a245046/)（29分） · [MO450771](proofs/mo-450771/)（45分）。均未计分。 |
+| 完整母题 Lean，本地核验通过、外部审核待定 | [MO236296](proofs/mo-236296/lean-v4/)（47分） · [A309027](proofs/a309027/lean/)（29分） · [MSE3202090](https://github.com/xiaopengu114-lang/math-research/releases/tag/mse-3202090-v1)（44分） · [A225106](proofs/a225106/)（38分） · [A245046 v2](proofs/a245046/)（29分） · [MO450771](proofs/mo-450771/)（45分） · [MO491174](proofs/mo-491174/)（47分，完整母题与R1.H2，本机通过）。均未计分。 |
 | 新研究稿（含部分形式化） | [MO500169](notes/mo-500169/)：有理系数分类及数域推广，独立复核通过，最广范围未闭合，无 Lean。 · [MO495186](notes/mo-495186/)：序列题完整纸面解，10 条关键定理 Lean；平台题面误述，未提交。 · [A356856-c2](notes/oeis-a356856-c2/)（29分）：相对素数密度区间，明确 ERH 外部输入；机检部分有限证书与归约，整题 Lean 未闭合。 |
 | 先行完整论证后的独立证明 | [MO152689](prior-art/mo-152689/)：替代论证与部分 Lean，不作母题首证申报。 |
 | 预印本与独立论文 | [论文与预印本索引](papers/README.md)：区分外部预印本、GitHub 稿及仍需独立审阅的定理。 |
@@ -35,6 +35,8 @@
 
 | **OEIS A245046 · 固定 Fibonacci 下标的有限性** | 对每个固定 $n\ge1$，满足 $k^2+F_n^2=F_iF_j$、$F_i\ne F_j$ 的非 Fibonacci 自然数 $k$ 构成有限集。**v2 完整 Lean** 已消去原稿两项估计，零信任重放 155,744 个声明；不证明有解的下标集合有限。R3 归约已合并，整题外部审核待定。 | [v2 证明与复现](proofs/a245046/lean/) · [初稿存档](proofs/a245046/PROOF.md) · [外部验证请求 #402601](https://github.com/lefttosolve2/open-math-agents/issues/402601) · [归约 PR #400882](https://github.com/lefttosolve2/open-math-agents/pull/400882) |
 | **MO 450771 · 阶乘加一的三角数** | 证明 $n!+1$ 为三角数仅在 $n=2$ 时成立，**完整母题 Lean 本地通过**；零信任重放 120,876 个声明。利用 Tariolle/Hotta 与 OpenAI 高度结果；多边形数的独立推广为纸面结论，未形式化。尚未计分。 | [Lean、证明及复现](proofs/mo-450771/) · [先行工作](proofs/mo-450771/PRIOR-ART.md) · [公开研究笔记 #3442279](https://lefttosolve.com/api/desk/board?problem=mo-450771&since=3442278) · [平台题面](https://lefttosolve.com/p/mo-450771) |
+
+| **MO 491174 · 完全可加函数的前缀和均匀分布** | 证明任意满射的完全可加整数函数的前缀和模任意整数均匀分布，同时覆盖 R1.H2。**完整 Lean 4.37.0 本机编译通过**，外部 Elliott 依赖 27,480 项构建任务成功，最终无额外前提。未获平台验收、不计分、未保证首创。 | [证明、日志及复现](proofs/mo-491174/) · [核验包](proofs/mo-491174/MO491174-Lean.zip) · [公开笔记 #3469017](https://lefttosolve.com/api/desk/board?problem=mo-491174&since=3469016) · [平台题面](https://lefttosolve.com/p/mo-491174) |
 
 ### 纸面完整候选与部分 Lean
 

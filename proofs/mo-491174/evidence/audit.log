@@ -1,0 +1,12 @@
+Dependency HEAD 0ab1014590b54c25ad1ccee5bb29ad43281ac785
+PASS git diff --quiet HEAD
+Mathlib HEAD b19a33db3379b26e9dd8e640ee93c4f0548fca0a
+SHA256 3650940E28DA04BD389B8D799CAAC219E7F00041F4F55A6F03C4329E1F46E7D4 mo-491174.statement.lean
+SHA256 FACB3B778A0C54B2FD9EABDCBD302B58B69DB02292EB4F6A33CB34D366A67B94 mo-491174.R1.lean
+SHA256 6CDC7C3DC60314119C0AE5F99D81B3A1E34134C31094B3C9B0E6B05FF6F6F1BC MO491174.lean
+SHA256 22B40C57CC7811847F60DFE3F0C8EF7D3536D5722B7DFD5C52D3003C064A4FB8 Final.lean
+PASS Balanced (case sensitive, whitespace ignored)
+PASS main target (case sensitive, whitespace ignored)
+PASS R1.H2 (case sensitive, whitespace ignored)
+PASS MO491174 exit=0 #print axioms=107 allowed=[propext, Classical.choice, Quot.sound]
+PASS Final exit=0 #print axioms=9 allowed=[propext, Classical.choice, Quot.sound]
